@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🏆 狗球求求球杯 · 群接龙数据统计</title>
+
+  <!-- =====================================================================
+       🤖 AGENT 数据配置区 (也可在网页最底部点击「· 更新数据 ·」粘贴文本自动更新)
+       ===================================================================== -->
+  <script id="pageDataScript">
+    window.PAGE_DATA = __PAGE_DATA__;
+    /*
+    window.PAGE_DATA = {
+      meta: {
+        pageTitle: "🏆 狗球求求球杯 · 群接龙数据统计",
+        heroTitle: "🏆 狗球求求球杯 · 群接龙统计",
+        heroSubtitle: "气排球接龙全记录 · 每一场流汗与放鸽子的温暖见证",
+        footerNote: "🏐 狗球求求球杯 · 愿每一次垫球都不落地，每一次接龙都不鸽 🏐",
+        highlightHost: "λ",
+        badges: [
+          { label: "📅 统计跨度", value: "07-24 ~ 11-26" },
+          { label: "👥 群成员", value: "32 人" },
+          { label: "🏐 原生接龙", value: "51 场" }
+        ]
+      },
+
+      summaryStats: [
+        { icon: "📣", label: "发起接龙总数", value: "51", unit: "场", desc: "成团（满10人）28 场 · 54.9%" },
+        { icon: "🙌", label: "最终有效人次", value: "513", unit: "人次", desc: "累计报名 546 · 历史总峰值 524" },
+        { icon: "🔥", label: "平均成团率 (满10人)", value: "80.6%", unit: "热度", desc: "单场平均群响应率 31.4%" },
+        { icon: "⏱️", label: "中位响应时间", value: "2.0", unit: "小时", desc: "剔除发起人 · 平均 12.3 小时" },
+        { icon: "🕊️", label: "累计鸽子次数", value: "23", unit: "次", desc: "涉及 15 场接龙 · 鸽子率 4.3%" }
+      ],
+
+      hostBoard: {
+        title: "👑 球头榜",
+        tag: "发起接龙 Top 10",
+        items: [
+          { name: "八万", count: 13, unit: "场" },
+          { name: "宇", count: 10, unit: "场" },
+          { name: "λ", count: 7, unit: "场" },
+          { name: "Link", count: 7, unit: "场" },
+          { name: "33", count: 6, unit: "场" },
+          { name: "阿江", count: 5, unit: "场" },
+          { name: "翘翘", count: 1, unit: "场" },
+          { name: "蚊子", count: 1, unit: "场" },
+          { name: "静", count: 1, unit: "场" }
+        ]
+      },
+
+      ironBoard: {
+        title: "🦾 铁人榜",
+        tag: "最终留存 / 报名总场次 Top 10",
+        noteHtml: "💡 <strong>全勤满贯选手：</strong>宇（42场全勤零鸽）、λ（42场零鸽）、八万（41场零鸽）、萝卜（27场零鸽）、Link（23场零鸽）、💣（21场零鸽）、阿江（21场零鸽）、Ai（21场零鸽）",
+        items: [
+          { name: "宇", count: "42/42 场" },
+          { name: "λ", count: "42/42 场" },
+          { name: "八万", count: "41/41 场" },
+          { name: "33", count: "35/40 场" },
+          { name: "萝卜", count: "27/27 场" },
+          { name: "彦杏", count: "24/25 场" },
+          { name: "Link", count: "23/23 场" },
+          { name: "💣", count: "21/21 场" },
+          { name: "阿江", count: "21/21 场" },
+          { name: "Ai", count: "21/21 场" }
+        ]
+      },
+
+      fastBoard: {
+        title: "⚡ 闪电秒接榜",
+        tag: "最快前3次均值（≥3场）",
+        items: [
+          { name: "λ", highlight: "最快前3均值 3秒 · 纪录 2秒", fastCount: "17次", joinCount: "32场", median: "2分12秒" },
+          { name: "彦杏", highlight: "最快前3均值 18秒 · 纪录 5秒", fastCount: "6次", joinCount: "23场", median: "38分46秒" },
+          { name: "宇", highlight: "最快前3均值 25秒 · 纪录 22秒", fastCount: "10次", joinCount: "32场", median: "25分18秒" },
+          { name: "33", highlight: "最快前3均值 38秒 · 纪录 24秒", fastCount: "5次", joinCount: "33场", median: "16分7秒" },
+          { name: "蚊子", highlight: "最快前3均值 48秒 · 纪录 10秒", fastCount: "3次", joinCount: "19场", median: "33分32秒" }
+        ]
+      },
+
+      slowBoard: {
+        title: "🦥 佛系慢接榜",
+        tag: "按总中位响应时间",
+        items: [
+          { name: "月德", sub: "（参与 9 场）", score: "总中位 1.4 天", percent: 100 },
+          { name: "Link", sub: "（参与 15 场）", score: "总中位 1.0 天", percent: 71 },
+          { name: "大毛", sub: "（参与 6 场）", score: "总中位 1.0 天", percent: 71 },
+          { name: "Patrick Star", sub: "（参与 8 场）", score: "总中位 23.9 小时", percent: 71 },
+          { name: "长安", sub: "（参与 13 场）", score: "总中位 23.0 小时", percent: 68 }
+        ]
+      },
+
+      pigeonRankBoard: {
+        title: "🕊️ 鸽王排行榜",
+        tag: "接龙后取消 Top 10",
+        items: [
+          { name: "33", badge: "5 次", detail: "案发日期：07-24、09-10、09-19、09-29、10-27" },
+          { name: "朱章杰", badge: "3 次", detail: "案发日期：07-24、08-06、10-27" },
+          { name: "纪哥哥", badge: "2 次", detail: "案发日期：11-09、11-17" },
+          { name: "蚊子", badge: "2 次", detail: "案发日期：10-21、11-06" },
+          { name: "月德", badge: "2 次", detail: "案发日期：10-16、11-03" },
+          { name: "刘果", badge: "2 次", detail: "案发日期：10-20、11-03" },
+          { name: "宇", badge: "1 次", detail: "案发日期：10-27" },
+          { name: "长安", badge: "1 次", detail: "案发日期：08-06" },
+          { name: "彦杏", badge: "1 次", detail: "案发日期：07-24" },
+          { name: "Ai", badge: "1 次", detail: "案发日期：11-20" }
+        ]
+      },
+
+      pigeonLogBoard: {
+        title: "🔎 鸽子案发现场",
+        tag: "共 15 场出现退出记录",
+        items: [
+          { date: "07-24", title: "7.26周日下午3点半 到 6点 天星球局", names: ["朱章杰", "彦杏", "33"] },
+          { date: "08-06", title: "8.9周日下午3点-5点打球", names: ["朱章杰", "长安"] },
+          { date: "09-10", title: "9月13周日，天星2:30~5:00", names: ["33"] },
+          { date: "09-19", title: "周天 天星 19:30-21:30 ？？", names: ["33"] },
+          { date: "09-29", title: "9月最后一场气排🏐！！", names: ["33"] },
+          { date: "10-16", title: "周日下午桂桂的标", names: ["月德", "Hé", "Hé(+1:长安)"] },
+          { date: "10-20", title: "10月22日周四 天星19:30~22:00", names: ["刘果"] },
+          { date: "10-21", title: "10月23日忆天星兄弟", names: ["蚊子"] },
+          { date: "10-27", title: "地💥天⭐，10月最后亿场气排（周三19:30-22）", names: ["朱章杰", "宇(+1:九)", "33"] },
+          { date: "11-03", title: "周四，天⭐，19:30-22", names: ["月德"] },
+          { date: "11-03", title: "周三晚7：30-10：00，", names: ["Patrick Star", "刘果"] },
+          { date: "11-06", title: "11.7周六晚狗求杯，19.30-22点开战！！", names: ["蚊子"] },
+          { date: "11-09", title: "11.12周四，19.30-22.00", names: ["纪哥哥"] },
+          { date: "11-17", title: "周四/11.19，天⭐19:30--22:00", names: ["纪哥哥"] },
+          { date: "11-20", title: "11.21周六晚 狗球大赛19.30-22.00", names: ["Ai(+1:椰树➕1)"] }
+        ]
+      },
+
+      records: [
+        { date: "07-24", desc: "7.26周日下午3点半", host: "Link", ratio: "12/14", pigeon: 3, grouped: true, median: "16分" },
+        { date: "07-30", desc: "看看大家周日中午1330", host: "翘翘", ratio: "16/16", pigeon: 0, grouped: true, median: "21分" },
+        { date: "08-05", desc: "明晚7点半助力狗求杯", host: "Link", ratio: "12/12", pigeon: 0, grouped: true, median: "1.1小时" },
+        { date: "08-06", desc: "8.9周日下午3点-5点", host: "Link", ratio: "11/13", pigeon: 2, grouped: true, median: "19.6小时" },
+        { date: "08-14", desc: "周日下午3-6", host: "八万", ratio: "15/15", pigeon: 0, grouped: true, median: "7.2小时" },
+        { date: "08-28", desc: "周日下午2.30中邨球馆", host: "八万", ratio: "8/8", pigeon: 0, grouped: false, median: "3.7小时" },
+        { date: "09-03", desc: "周日下午三点半，中邨野狗", host: "八万", ratio: "5/5", pigeon: 0, grouped: false, median: "22分" },
+        { date: "09-06", desc: "9.9周三 19.30-", host: "Link", ratio: "14/14", pigeon: 0, grouped: true, median: "18.3小时" },
+        { date: "09-09", desc: "9月10狗求杯天星站", host: "λ", ratio: "5/5", pigeon: 0, grouped: false, median: "10分" },
+        { date: "09-10", desc: "9月13周日，天星2:3", host: "λ", ratio: "14/14", pigeon: 1, grouped: true, median: "1.3天" },
+        { date: "09-16", desc: "9月17日周四，天星7:", host: "λ", ratio: "15/15", pigeon: 0, grouped: true, median: "29分" },
+        { date: "09-19", desc: "下午k！，暂定动物园潮歌", host: "八万", ratio: "6/6", pigeon: 0, grouped: false, median: "2.2小时" },
+        { date: "09-19", desc: "周天 天星 19:30-", host: "宇", ratio: "8/9", pigeon: 1, grouped: false, median: "2分" },
+        { date: "09-21", desc: "9.21 周一 狗球杯大", host: "33", ratio: "11/11", pigeon: 0, grouped: true, median: "18分" },
+        { date: "09-21", desc: "9.23周三 天星 7.", host: "33", ratio: "6/6", pigeon: 0, grouped: false, median: "6分" },
+        { date: "09-25", desc: "9.27中秋假期最后一天", host: "33", ratio: "14/14", pigeon: 0, grouped: true, median: "17分" },
+        { date: "09-27", desc: "10.5天星气排，时间待", host: "阿江", ratio: "7/7", pigeon: 0, grouped: false, median: "14.6小时" },
+        { date: "09-29", desc: "10月第一场气排🏐", host: "33", ratio: "9/9", pigeon: 0, grouped: false, median: "5分" },
+        { date: "09-29", desc: "9月最后一场气排🏐！！", host: "宇", ratio: "3/3", pigeon: 1, grouped: false, median: "10分" },
+        { date: "10-09", desc: "10月10日周六", host: "λ", ratio: "3/3", pigeon: 0, grouped: false, median: "2.1小时" },
+        { date: "10-10", desc: "本周六哈德桂标7-10，", host: "阿江", ratio: "12/12", pigeon: 0, grouped: true, median: "7.7小时" },
+        { date: "10-14", desc: "狗🏐杯", host: "宇", ratio: "13/13", pigeon: 0, grouped: true, median: "2.9小时" },
+        { date: "10-14", desc: "10月15日周四", host: "λ", ratio: "12/12", pigeon: 0, grouped: true, median: "16.9小时" },
+        { date: "10-16", desc: "周日下午桂桂的标", host: "八万", ratio: "10/13", pigeon: 3, grouped: true, median: "1.8天" },
+        { date: "10-19", desc: "今晚天星", host: "八万", ratio: "5/5", pigeon: 0, grouped: false, median: "47分" },
+        { date: "10-20", desc: "10月22日周四 天星1", host: "λ", ratio: "16/17", pigeon: 1, grouped: true, median: "1.1天" },
+        { date: "10-21", desc: "今晚天星", host: "八万", ratio: "5/5", pigeon: 0, grouped: false, median: "1分" },
+        { date: "10-21", desc: "#接龙时序迷局", host: "八万", ratio: "4/4", pigeon: 0, grouped: false, median: "25秒" },
+        { date: "10-21", desc: "10月23日忆天星兄弟", host: "八万", ratio: "7/8", pigeon: 1, grouped: false, median: "10.3小时" },
+        { date: "10-25", desc: "周一放学后", host: "八万", ratio: "4/4", pigeon: 0, grouped: false, median: "3分" },
+        { date: "10-27", desc: "地💥天⭐，10月最后亿场", host: "宇", ratio: "1/1", pigeon: 0, grouped: false, median: "—" },
+        { date: "10-27", desc: "地💥天⭐，10月最后亿场", host: "宇", ratio: "14/14", pigeon: 3, grouped: true, median: "9.9小时" },
+        { date: "10-31", desc: "周六天星7：30~10：", host: "阿江", ratio: "3/3", pigeon: 0, grouped: false, median: "1分" },
+        { date: "11-01", desc: "周天 地💥天⭐，14:3", host: "宇", ratio: "17/17", pigeon: 0, grouped: true, median: "23.1小时" },
+        { date: "11-03", desc: "周四，天⭐，19:30-", host: "宇", ratio: "13/13", pigeon: 1, grouped: true, median: "1.9天" },
+        { date: "11-03", desc: "周三晚7：30-10：0", host: "阿江", ratio: "16/16", pigeon: 2, grouped: true, median: "1.5小时" },
+        { date: "11-06", desc: "11.7周六晚狗求杯，1", host: "Link", ratio: "9/9", pigeon: 1, grouped: false, median: "21.2小时" },
+        { date: "11-06", desc: "11.6周五晚狗求杯，1", host: "静", ratio: "3/3", pigeon: 0, grouped: false, median: "1分" },
+        { date: "11-07", desc: "11.8，天星，14:3", host: "宇", ratio: "6/6", pigeon: 0, grouped: false, median: "12分" },
+        { date: "11-08", desc: "11.9周一，天星，19", host: "Link", ratio: "11/11", pigeon: 0, grouped: true, median: "13.3小时" },
+        { date: "11-09", desc: "11.12周四，19.3", host: "阿江", ratio: "16/16", pigeon: 1, grouped: true, median: "1.8天" },
+        { date: "11-10", desc: "买俩桂标气排球，40左右", host: "λ", ratio: "21/21", pigeon: 0, grouped: true, median: "16分" },
+        { date: "11-14", desc: "周日下午两点天星气排球", host: "蚊子", ratio: "20/20", pigeon: 0, grouped: true, median: "4.7小时" },
+        { date: "11-15", desc: "33家🐉", host: "33", ratio: "8/8", pigeon: 0, grouped: false, median: "—" },
+        { date: "11-15", desc: "广府乡下饭庄", host: "八万", ratio: "13/13", pigeon: 0, grouped: true, median: "1分" },
+        { date: "11-17", desc: "周四/11.19，天⭐1", host: "宇", ratio: "12/12", pigeon: 1, grouped: true, median: "19.3小时" },
+        { date: "11-20", desc: "11.21周六晚 狗球大", host: "33", ratio: "5/6", pigeon: 1, grouped: false, median: "8.1小时" },
+        { date: "11-22", desc: "下午2.30-5点 天星", host: "Link", ratio: "10/10", pigeon: 0, grouped: true, median: "2.1小时" },
+        { date: "11-24", desc: "明晚！", host: "八万", ratio: "12/12", pigeon: 0, grouped: true, median: "18.9小时" },
+        { date: "11-24", desc: "周4️⃣，天⭐，19:3", host: "宇", ratio: "8/8", pigeon: 0, grouped: false, median: "1.0天" },
+        { date: "11-26", desc: "周日下午天星站3.30-", host: "八万", ratio: "13/13", pigeon: 0, grouped: true, median: "12.1小时" }
+      ]
+    };
+    */
+  </script>
+  <script id="runtimeScript">
+    window.DASHBOARD_RUNTIME = __DASHBOARD_RUNTIME__;
+  </script>
+  <script id="payloadScript">
+    window.DASHBOARD_PAYLOADS = __DASHBOARD_PAYLOADS__;
+  </script>
+
+  <style>
+    :root {
+      --bg-cream: #FFFDF6;
+      --bg-warm: #FEF6E0;
+      --card-bg: #FFFFFF;
+      --butter-light: #FFF3CD;
+      --butter-mid: #FDE293;
+      --honey-gold: #F5B041;
+      --honey-deep: #E67E22;
+      --cocoa-dark: #4A3525;
+      --cocoa-mid: #7D634F;
+      --cocoa-light: #A8907D;
+      --mint-soft: #E8F8F0;
+      --mint-text: #27AE60;
+      --peach-soft: #FDEDEC;
+      --peach-text: #E74C3C;
+      --shadow-warm: 0 10px 28px rgba(186, 138, 72, 0.10);
+      --shadow-hover: 0 14px 34px rgba(186, 138, 72, 0.18);
+      --border-warm: 2px solid #F9E7B8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      background-image: 
+        radial-gradient(circle at 12% 8%, rgba(253, 226, 147, 0.35) 0%, transparent 28%),
+        radial-gradient(circle at 88% 22%, rgba(245, 176, 65, 0.18) 0%, transparent 32%),
+        radial-gradient(circle at 50% 90%, rgba(253, 226, 147, 0.28) 0%, transparent 35%);
+      color: var(--cocoa-dark);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Nunito", sans-serif;
+      line-height: 1.6;
+      padding: 28px 16px 64px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* 顶部横幅 */
+    .hero-card {
+      background: linear-gradient(135deg, #FFF7DC 0%, #FFE8A3 100%);
+      border-radius: 32px;
+      padding: 36px 32px;
+      border: 3px solid #FFFFFF;
+      box-shadow: var(--shadow-warm);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .hero-card::after {
+      content: "🏐";
+      position: absolute;
+      right: -18px;
+      bottom: -28px;
+      font-size: 130px;
+      opacity: 0.14;
+      transform: rotate(-18deg);
+      pointer-events: none;
+    }
+
+    .hero-title-group h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--cocoa-dark);
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      user-select: none;
+    }
+
+    .hero-subtitle {
+      margin-top: 8px;
+      color: var(--cocoa-mid);
+      font-size: 0.98rem;
+      font-weight: 500;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      z-index: 1;
+    }
+
+    .pill-badge {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(6px);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--cocoa-dark);
+      border: 1.5px solid #F9E0A2;
+      box-shadow: 0 4px 12px rgba(212, 163, 89, 0.08);
+    }
+
+    .pill-badge span {
+      color: var(--honey-deep);
+    }
+
+    /* 指标网格 */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 22px 24px;
+      border: var(--border-warm);
+      box-shadow: var(--shadow-warm);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .stat-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--butter-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+    }
+
+    .stat-label {
+      font-size: 0.88rem;
+      color: var(--cocoa-light);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--cocoa-dark);
+      margin: 4px 0;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .stat-value small {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--honey-deep);
+    }
+
+    .stat-desc {
+      font-size: 0.82rem;
+      color: var(--cocoa-mid);
+      background: var(--bg-warm);
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-top: 4px;
+    }
+
+    /* 板块标题 */
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--cocoa-dark);
+      margin: 34px 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 10px;
+      height: 24px;
+      background: linear-gradient(180deg, var(--honey-gold), var(--honey-deep));
+      border-radius: 999px;
+    }
+
+    /* 排行榜双栏布局 */
+    .boards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 22px;
+      margin-bottom: 24px;
+    }
+
+    .board-card {
+      background: var(--card-bg);
+      border-radius: 26px;
+      padding: 24px;
+      border: var(--border-warm);
+      box-shadow: var(--shadow-warm);
+    }
+
+    .board-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed #F9E7B8;
+    }
+
+    .board-header h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .board-tag {
+      font-size: 0.78rem;
+      background: var(--butter-light);
+      color: var(--honey-deep);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    /* 列表条目 */
+    .rank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .rank-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-cream);
+      padding: 10px 14px;
+      border-radius: 16px;
+      border: 1px solid #F9ECC8;
+    }
+
+    .rank-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: #F4E6C3;
+      color: var(--cocoa-mid);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .rank-item:nth-child(1) .rank-num {
+      background: linear-gradient(135deg, #FFD54F, #F39C12);
+      color: #FFF;
+      box-shadow: 0 3px 8px rgba(243, 156, 18, 0.3);
+    }
+    .rank-item:nth-child(2) .rank-num {
+      background: linear-gradient(135deg, #F8C471, #E67E22);
+      color: #FFF;
+    }
+    .rank-item:nth-child(3) .rank-num {
+      background: linear-gradient(135deg, #FAD7A0, #D68910);
+      color: #FFF;
+    }
+
+    .rank-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .rank-top-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+    }
+
+    .rank-name {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--cocoa-dark);
+    }
+
+    .rank-score {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--honey-deep);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #F5E9C9;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--butter-mid), var(--honey-gold));
+      border-radius: 999px;
+    }
+
+    /* 铁人榜双列紧凑网格 */
+    .iron-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    .iron-item {
+      background: var(--bg-cream);
+      border: 1.5px solid #F9ECC8;
+      border-radius: 16px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .iron-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .iron-badge {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--cocoa-light);
+    }
+
+    .iron-item:nth-child(1) {
+      background: #FFF7DC;
+      border-color: var(--honey-gold);
+    }
+
+    .iron-count {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--honey-deep);
+      background: var(--butter-light);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .iron-note {
+      margin-top: 16px;
+      background: var(--bg-warm);
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-size: 0.85rem;
+      color: var(--cocoa-mid);
+    }
+
+    /* 秒接榜卡片 */
+    .speed-card {
+      background: var(--bg-cream);
+      border: 1.5px solid #F9ECC8;
+      border-radius: 18px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+    }
+
+    .speed-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .speed-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .speed-name {
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .speed-highlight {
+      background: linear-gradient(90deg, #FFF0B8, #FFE082);
+      color: var(--cocoa-dark);
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .speed-meta {
+      font-size: 0.82rem;
+      color: var(--cocoa-mid);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+    }
+
+    .speed-meta span strong {
+      color: var(--cocoa-dark);
+    }
+
+    /* 鸽子时间轴 */
+    .pigeon-log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pigeon-log-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--bg-cream);
+      border-radius: 16px;
+      border: 1px solid #F9ECC8;
+      font-size: 0.88rem;
+    }
+
+    .pigeon-date-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--cocoa-dark);
+    }
+
+    .date-tag {
+      background: var(--butter-light);
+      color: var(--cocoa-mid);
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+    }
+
+    .pigeon-names {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pigeon-chip {
+      background: var(--peach-soft);
+      color: var(--peach-text);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* 接龙明细表 & 筛选器 */
+    .table-card {
+      background: var(--card-bg);
+      border-radius: 28px;
+      padding: 26px;
+      border: var(--border-warm);
+      box-shadow: var(--shadow-warm);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .filter-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      border: 1.5px solid #F4DC9B;
+      background: var(--bg-cream);
+      color: var(--cocoa-mid);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      background: var(--butter-light);
+    }
+
+    .filter-btn.active {
+      background: var(--honey-gold);
+      border-color: var(--honey-gold);
+      color: #FFFFFF;
+      box-shadow: 0 4px 10px rgba(245, 176, 65, 0.3);
+    }
+
+    .search-input {
+      border: 1.5px solid #F4DC9B;
+      background: var(--bg-cream);
+      color: var(--cocoa-dark);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      outline: none;
+      min-width: 220px;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--honey-gold);
+      background: #FFF;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 18px;
+      border: 1.5px solid #F9E7B8;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 0.92rem;
+    }
+
+    thead {
+      background: #FFF5D6;
+    }
+
+    th {
+      text-align: left;
+      padding: 14px 16px;
+      font-weight: 800;
+      color: var(--cocoa-dark);
+      font-size: 0.86rem;
+      border-bottom: 2px solid #F9E7B8;
+    }
+
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #FBF0D4;
+      color: var(--cocoa-dark);
+    }
+
+    tbody tr:hover {
+      background-color: #FFFDF4;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .initiator-chip {
+      display: inline-block;
+      background: var(--butter-light);
+      color: var(--cocoa-dark);
+      font-weight: 700;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+    }
+
+    .initiator-chip.bobo {
+      background: #FFE8A3;
+      color: #B75D0D;
+    }
+
+    .status-ok {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--mint-soft);
+      color: var(--mint-text);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .status-no {
+      display: inline-block;
+      color: var(--cocoa-light);
+      font-size: 0.82rem;
+    }
+
+    .pigeon-badge {
+      display: inline-block;
+      background: var(--peach-soft);
+      color: var(--peach-text);
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+
+    .count-ratio {
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .count-ratio small {
+      color: var(--cocoa-light);
+      font-weight: 600;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 36px;
+      color: var(--cocoa-light);
+      font-size: 0.85rem;
+    }
+
+    /* 隐形低调更新入口（不影响截图观感） */
+    .stealth-bar {
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    .stealth-trigger {
+      background: none;
+      border: none;
+      color: var(--cocoa-light);
+      font-size: 11px;
+      opacity: 0.42;
+      cursor: pointer;
+      padding: 4px 12px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .stealth-trigger:hover {
+      opacity: 0.95;
+      color: var(--honey-deep);
+      background: var(--butter-light);
+    }
+
+    /* 导入弹窗 */
+    .import-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 53, 37, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .import-modal.open {
+      display: flex;
+    }
+
+    .import-dialog {
+      width: 100%;
+      max-width: 680px;
+      background: var(--card-bg);
+      border-radius: 26px;
+      border: 2px solid #F9E7B8;
+      box-shadow: 0 20px 50px rgba(74, 53, 37, 0.22);
+      padding: 24px;
+    }
+
+    .import-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .import-header h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--cocoa-dark);
+    }
+
+    .import-close {
+      border: none;
+      background: var(--bg-warm);
+      color: var(--cocoa-mid);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .import-tip {
+      font-size: 0.84rem;
+      color: var(--cocoa-mid);
+      margin-bottom: 12px;
+    }
+
+    .import-textarea {
+      width: 100%;
+      height: 240px;
+      border: 1.5px solid #F4DC9B;
+      background: var(--bg-cream);
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--cocoa-dark);
+      resize: vertical;
+      outline: none;
+    }
+
+    .import-textarea:focus {
+      border-color: var(--honey-gold);
+      background: #FFF;
+    }
+
+    .import-status {
+      min-height: 20px;
+      font-size: 0.82rem;
+      margin-top: 8px;
+      color: var(--mint-text);
+      font-weight: 600;
+    }
+
+    .import-status.error {
+      color: var(--peach-text);
+    }
+
+    .import-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .modal-btn {
+      border: 1.5px solid #F4DC9B;
+      background: var(--bg-cream);
+      color: var(--cocoa-mid);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .modal-btn:hover {
+      background: var(--butter-light);
+    }
+
+    .modal-btn.primary {
+      background: var(--honey-gold);
+      border-color: var(--honey-gold);
+      color: #FFF;
+    }
+
+    .modal-btn.primary:hover {
+      background: var(--honey-deep);
+      border-color: var(--honey-deep);
+    }
+
+    @media (max-width: 640px) {
+      .hero-card {
+        padding: 26px 20px;
+      }
+      .hero-title-group h1 {
+        font-size: 1.55rem;
+      }
+      .boards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .dashboard-action-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 12px 24px;
+      background: rgba(255, 253, 246, 0.94);
+      border-bottom: 2px solid #f3dfae;
+      box-shadow: 0 8px 24px rgba(112, 79, 33, 0.10);
+      backdrop-filter: blur(14px);
+    }
+
+    .dashboard-action-title {
+      color: var(--cocoa-dark);
+      font-size: 1rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .dashboard-action-buttons {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .dashboard-action-btn {
+      border: 2px solid #efd58f;
+      border-radius: 999px;
+      padding: 8px 14px;
+      background: #fffaf0;
+      color: var(--cocoa-dark);
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .dashboard-action-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(191, 142, 51, 0.18);
+      background: #fff3cd;
+    }
+
+    .dashboard-action-btn.primary {
+      color: #ffffff;
+      border-color: var(--honey-deep);
+      background: linear-gradient(135deg, var(--honey-gold), var(--honey-deep));
+    }
+
+    .dashboard-action-status {
+      min-height: 1.2em;
+      color: var(--cocoa-mid);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .online-wait-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(74, 53, 37, 0.42);
+      backdrop-filter: blur(6px);
+    }
+
+    .online-wait-overlay[hidden] {
+      display: none;
+    }
+
+    .online-wait-card {
+      width: min(420px, calc(100vw - 40px));
+      padding: 28px 30px;
+      border: 2px solid #f1d991;
+      border-radius: 22px;
+      background: #fffdf6;
+      color: var(--cocoa-dark);
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(74, 53, 37, 0.24);
+    }
+
+    .online-wait-card h3 {
+      margin-bottom: 8px;
+      font-size: 1.25rem;
+    }
+
+    .online-wait-card p {
+      color: var(--cocoa-mid);
+      line-height: 1.65;
+    }
+
+    @media print {
+      .stealth-bar,
+      .import-modal,
+      .dashboard-action-bar {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="dashboard-action-bar" id="dashboardActionBar">
+    <div class="dashboard-action-title">接龙数据看板</div>
+    <div class="dashboard-action-buttons">
+      <span class="dashboard-action-status" id="dashboardActionStatus"></span>
+      <button type="button" class="dashboard-action-btn" id="copyReportBtn">复制统计文本</button>
+      <button type="button" class="dashboard-action-btn" id="copyJsonBtn">复制 JSON</button>
+      <button type="button" class="dashboard-action-btn online-only" id="returnGroupBtn">返回选群</button>
+      <button type="button" class="dashboard-action-btn primary" id="exportHtmlBtn">导出 HTML</button>
+    </div>
+  </div>
+
+  <div class="online-wait-overlay online-only" id="onlineWaitOverlay" hidden>
+    <div class="online-wait-card">
+      <h3>正在返回选群</h3>
+      <p id="onlineWaitText">已通知本机统计工具。选好新的群聊后，这个窗口会直接切换到新看板。</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- 顶部横幅 -->
+    <header class="hero-card" id="heroContainer"></header>
+
+    <!-- 核心汇总指标 -->
+    <section class="stats-grid" id="statsContainer"></section>
+
+    <!-- 球头榜 & 铁人榜 -->
+    <h2 class="section-title">荣誉风云榜</h2>
+    <div class="boards-grid">
+      <div class="board-card" id="hostBoardContainer"></div>
+      <div class="board-card" id="ironBoardContainer"></div>
+    </div>
+
+    <!-- 手速榜 & 慢接榜 -->
+    <h2 class="section-title">手速与反射弧观察室</h2>
+    <div class="boards-grid">
+      <div class="board-card" id="fastBoardContainer"></div>
+      <div class="board-card" id="slowBoardContainer"></div>
+    </div>
+
+    <!-- 鸽子档案馆 -->
+    <h2 class="section-title">咕咕咕档案馆</h2>
+    <div class="boards-grid">
+      <div class="board-card" id="pigeonRankContainer"></div>
+      <div class="board-card" id="pigeonLogContainer"></div>
+    </div>
+
+    <!-- 完整记录表 -->
+    <h2 class="section-title" id="recordsSectionTitle">接龙完整台账</h2>
+    <div class="table-card">
+      <div class="filter-bar">
+        <div class="filter-btns" id="filterBtnsContainer"></div>
+        <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜索描述、日期或发起人..." />
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>日期</th>
+              <th>接龙描述</th>
+              <th>发起人</th>
+              <th>最终 / 峰值</th>
+              <th>鸽子</th>
+              <th>成团</th>
+              <th>中位响应</th>
+            </tr>
+          </thead>
+          <tbody id="recordsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="footer-note" id="footerNote"></p>
+  </div>
+
+  <script>
+    (function () {
+      const RUNTIME = Object.assign(
+        { online: false, token: "", baseUrl: "" },
+        window.DASHBOARD_RUNTIME || {}
+      );
+      const PAYLOADS = window.DASHBOARD_PAYLOADS || {
+        reportText: "",
+        jsonText: ""
+      };
+      const EMBEDDED_DATA = window.PAGE_DATA;
+      let activeData = EMBEDDED_DATA;
+
+      function renderPage(D) {
+        if (!D) return;
+        activeData = D;
+        window.PAGE_DATA = D;
+
+        // 1. 顶部横幅
+        document.title = D.meta.pageTitle || D.meta.heroTitle;
+        const heroEl = document.getElementById("heroContainer");
+        heroEl.innerHTML = `
+          <div class="hero-title-group">
+            <h1 id="heroTitleTrigger">${D.meta.heroTitle}</h1>
+            <p class="hero-subtitle">${D.meta.heroSubtitle}</p>
+          </div>
+          <div class="hero-badges">
+            ${D.meta.badges.map(b => `<div class="pill-badge">${b.label} <span>${b.value}</span></div>`).join("")}
+          </div>
+        `;
+        // 2. 核心汇总指标
+        document.getElementById("statsContainer").innerHTML = D.summaryStats.map(s => `
+          <div class="stat-card">
+            <div class="stat-icon">${s.icon}</div>
+            <div class="stat-label">${s.label}</div>
+            <div class="stat-value">${s.value} <small>${s.unit}</small></div>
+            <div class="stat-desc">${s.desc}</div>
+          </div>
+        `).join("");
+
+        // 3. 球头榜
+        const maxHostCount = Math.max(...D.hostBoard.items.map(i => Number(i.count) || 0), 1);
+        document.getElementById("hostBoardContainer").innerHTML = `
+          <div class="board-header">
+            <h3>${D.hostBoard.title}</h3>
+            <span class="board-tag">${D.hostBoard.tag}</span>
+          </div>
+          <div class="rank-list">
+            ${D.hostBoard.items.map((item, idx) => {
+              const pct = item.percent !== undefined ? item.percent : Math.round((item.count / maxHostCount) * 100);
+              return `
+                <div class="rank-item">
+                  <div class="rank-num">${idx + 1}</div>
+                  <div class="rank-info">
+                    <div class="rank-top-line">
+                      <span class="rank-name">${item.name}</span>
+                      <span class="rank-score">${item.count} ${item.unit || "场"}</span>
+                    </div>
+                    <div class="progress-track"><div class="progress-bar" style="width: ${pct}%"></div></div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+
+        // 4. 铁人榜
+        document.getElementById("ironBoardContainer").innerHTML = `
+          <div class="board-header">
+            <h3>${D.ironBoard.title}</h3>
+            <span class="board-tag">${D.ironBoard.tag}</span>
+          </div>
+          <div class="iron-grid">
+            ${D.ironBoard.items.map((item, idx) => `
+              <div class="iron-item">
+                <div class="iron-left"><span class="iron-badge">#${idx + 1}</span><span class="rank-name">${item.name}</span></div>
+                <span class="iron-count">${item.count}</span>
+              </div>
+            `).join("")}
+          </div>
+          ${D.ironBoard.noteHtml ? `<div class="iron-note">${D.ironBoard.noteHtml}</div>` : ""}
+        `;
+
+        // 5. 闪电秒接榜
+        document.getElementById("fastBoardContainer").innerHTML = `
+          <div class="board-header">
+            <h3>${D.fastBoard.title}</h3>
+            <span class="board-tag">${D.fastBoard.tag}</span>
+          </div>
+          ${D.fastBoard.items.map((item, idx) => `
+            <div class="speed-card">
+              <div class="speed-top">
+                <span class="speed-name"><span class="rank-num" style="display:inline-flex">${idx + 1}</span> ${item.name}</span>
+                <span class="speed-highlight">${item.highlight}</span>
+              </div>
+              <div class="speed-meta">
+                <span>3分钟内秒接 <strong>${item.fastCount}</strong></span>
+                <span>参与 <strong>${item.joinCount}</strong></span>
+                <span>总中位 <strong>${item.median}</strong></span>
+              </div>
+            </div>
+          `).join("")}
+        `;
+
+        // 6. 佛系慢接榜
+        document.getElementById("slowBoardContainer").innerHTML = `
+          <div class="board-header">
+            <h3>${D.slowBoard.title}</h3>
+            <span class="board-tag">${D.slowBoard.tag}</span>
+          </div>
+          <div class="rank-list">
+            ${D.slowBoard.items.map((item, idx) => `
+              <div class="rank-item">
+                <div class="rank-num">${idx + 1}</div>
+                <div class="rank-info">
+                  <div class="rank-top-line">
+                    <span class="rank-name">${item.name} <small style="color:var(--cocoa-light)">${item.sub || ""}</small></span>
+                    <span class="rank-score">${item.score}</span>
+                  </div>
+                  <div class="progress-track"><div class="progress-bar" style="width: ${item.percent || 100}%"></div></div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+
+        // 7. 鸽王排行榜
+        document.getElementById("pigeonRankContainer").innerHTML = `
+          <div class="board-header">
+            <h3>${D.pigeonRankBoard.title}</h3>
+            <span class="board-tag">${D.pigeonRankBoard.tag}</span>
+          </div>
+          <div class="rank-list">
+            ${D.pigeonRankBoard.items.map((item, idx) => `
+              <div class="rank-item">
+                <div class="rank-num">${idx + 1}</div>
+                <div class="rank-info">
+                  <div class="rank-top-line">
+                    <span class="rank-name">${item.name}</span>
+                    <span class="pigeon-badge">${item.badge}</span>
+                  </div>
+                  <div style="font-size: 0.8rem; color: var(--cocoa-mid);">${item.detail}</div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+
+        // 8. 鸽子案发现场
+        document.getElementById("pigeonLogContainer").innerHTML = `
+          <div class="board-header">
+            <h3>${D.pigeonLogBoard.title}</h3>
+            <span class="board-tag">${D.pigeonLogBoard.tag}</span>
+          </div>
+          <div class="pigeon-log-list">
+            ${D.pigeonLogBoard.items.map(item => `
+              <div class="pigeon-log-item">
+                <div class="pigeon-date-title"><span class="date-tag">${item.date}</span> ${item.title}</div>
+                <div class="pigeon-names">
+                  ${item.names.map(n => `<span class="pigeon-chip">${n}</span>`).join("")}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+
+        // 9. 完整记录表与筛选
+        const records = D.records || [];
+        const highlightHost = D.meta.highlightHost || "λ";
+        document.getElementById("recordsSectionTitle").textContent = `${records.length} 场接龙完整台账`;
+        document.getElementById("footerNote").textContent = D.meta.footerNote || "";
+
+        const groupedCount = records.filter(r => r.grouped).length;
+        const pigeonSceneCount = records.filter(r => r.pigeon > 0).length;
+        const hostCount = records.filter(r => r.host === highlightHost).length;
+
+        const filterBtnsContainer = document.getElementById("filterBtnsContainer");
+        filterBtnsContainer.innerHTML = `
+          <button class="filter-btn active" data-filter="all">全部 (${records.length})</button>
+          <button class="filter-btn" data-filter="grouped">✓ 已成团 (${groupedCount})</button>
+          <button class="filter-btn" data-filter="pigeon">🕊️ 有鸽子 (${pigeonSceneCount})</button>
+          <button class="filter-btn" data-filter="host">${highlightHost}发起 (${hostCount})</button>
+        `;
+
+        const tbody = document.getElementById("recordsBody");
+        const filterBtns = filterBtnsContainer.querySelectorAll(".filter-btn");
+        const searchInput = document.getElementById("searchInput");
+
+        let currentFilter = "all";
+        let searchKeyword = searchInput.value.trim();
+
+        function renderTable() {
+          const filtered = records.filter(item => {
+            if (currentFilter === "grouped" && !item.grouped) return false;
+            if (currentFilter === "pigeon" && item.pigeon === 0) return false;
+            if (currentFilter === "host" && item.host !== highlightHost) return false;
+            if (searchKeyword) {
+              const kw = searchKeyword.toLowerCase();
+              return (
+                item.date.toLowerCase().includes(kw) ||
+                item.desc.toLowerCase().includes(kw) ||
+                item.host.toLowerCase().includes(kw)
+              );
+            }
+            return true;
+          });
+
+          tbody.innerHTML = filtered.map(item => {
+            const [finalNum, peakNum] = item.ratio.split("/");
+            const hostClass = item.host === highlightHost ? "initiator-chip bobo" : "initiator-chip";
+            const pigeonHtml = item.pigeon > 0
+              ? `<span class="pigeon-badge">${item.pigeon} 羽</span>`
+              : `<span class="status-no">0</span>`;
+            const groupedHtml = item.grouped
+              ? `<span class="status-ok">✓ 成团</span>`
+              : `<span class="status-no">—</span>`;
+
+            return `
+              <tr>
+                <td><span class="date-tag">${item.date}</span></td>
+                <td style="font-weight: 600;">${item.desc}</td>
+                <td><span class="${hostClass}">${item.host}</span></td>
+                <td class="count-ratio">${finalNum} <small>/ ${peakNum}</small></td>
+                <td>${pigeonHtml}</td>
+                <td>${groupedHtml}</td>
+                <td style="font-weight: 600; color: var(--cocoa-mid);">${item.median}</td>
+              </tr>
+            `;
+          }).join("");
+        }
+
+        filterBtns.forEach(btn => {
+          btn.onclick = () => {
+            filterBtns.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            currentFilter = btn.getAttribute("data-filter");
+            renderTable();
+          };
+        });
+
+        searchInput.oninput = e => {
+          searchKeyword = e.target.value.trim();
+          renderTable();
+        };
+
+        renderTable();
+      }
+
+      // 时长转为秒，用于计算慢接榜比例条
+      function durationToSeconds(str) {
+        let total = 0;
+        const d = str.match(/([\d.]+)\s*天/);
+        const h = str.match(/([\d.]+)\s*小时/);
+        const m = str.match(/([\d.]+)\s*分/);
+        const s = str.match(/([\d.]+)\s*秒/);
+        if (d) total += parseFloat(d[1]) * 86400;
+        if (h) total += parseFloat(h[1]) * 3600;
+        if (m) total += parseFloat(m[1]) * 60;
+        if (s) total += parseFloat(s[1]);
+        return total;
+      }
+
+      // 文本解析器
+      function parseReportText(raw) {
+        const text = raw.replace(/\uFFFC/g, "").replace(/\r\n/g, "\n");
+        const lines = text.split("\n");
+
+        const result = JSON.parse(JSON.stringify(activeData));
+        const records = [];
+        const hostItems = [];
+        const ironItems = [];
+        const fastItems = [];
+        const slowItems = [];
+        const pigeonRankItems = [];
+        const pigeonLogItems = [];
+
+        let section = "header";
+        let inTableBody = false;
+
+        let memberCount = "";
+        let totalCount = "";
+        let nativeCount = "";
+        let groupCount = "";
+        let groupRate = "";
+        let sumApply = "";
+        let sumPeak = "";
+        let sumValid = "";
+        let sumPigeon = "";
+        let sumPigeonGames = "";
+        let sumPigeonRate = "";
+        let avgRespRate = "";
+        let avgGroupRate = "";
+        let medRespVal = "";
+        let medRespUnit = "";
+        let avgRespVal = "";
+        let avgRespUnit = "";
+        let dateSpanText = "";
+
+        let hostTag = result.hostBoard.tag;
+        let fastTag = result.fastBoard.tag;
+        let pigeonRankTag = result.pigeonRankBoard.tag;
+
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i];
+          const trimmed = line.trim();
+          if (!trimmed) continue;
+
+          if (/^-{10,}$/.test(trimmed)) {
+            if (section === "header" || section === "table") {
+              inTableBody = !inTableBody;
+              section = inTableBody ? "table" : "afterTable";
+            }
+            continue;
+          }
+
+          if (inTableBody) {
+            const tailMatch = trimmed.match(/^(\d{2}-\d{2})\s+(.+?)\s+(\d+\/\d+)\s+(\d+)\s+(?:(✓)\s+)?(\S+)$/);
+            if (tailMatch) {
+              const date = tailMatch[1];
+              const middle = tailMatch[2];
+              const ratio = tailMatch[3];
+              const pigeon = parseInt(tailMatch[4], 10);
+              const grouped = Boolean(tailMatch[5]);
+              const median = tailMatch[6];
+
+              let desc = middle;
+              let host = "";
+              const multiSplit = middle.split(/\s{2,}/);
+              if (multiSplit.length >= 2) {
+                host = multiSplit.pop().trim();
+                desc = multiSplit.join(" ").trim();
+              } else {
+                const idx = middle.lastIndexOf(" ");
+                if (idx > 0) {
+                  desc = middle.slice(0, idx).trim();
+                  host = middle.slice(idx + 1).trim();
+                }
+              }
+              records.push({ date, desc, host, ratio, pigeon, grouped, median });
+            }
+            continue;
+          }
+
+          // 识别分区标题
+          if (trimmed.startsWith("汇总:")) { section = "summary"; continue; }
+          if (trimmed.startsWith("鸽子名单")) { section = "pigeonLog"; continue; }
+          if (trimmed.startsWith("球头榜")) {
+            section = "host";
+            const m = trimmed.match(/（(.+?)）/);
+            if (m) hostTag = m[1].replace(/Top(\d+)/i, "Top $1");
+            continue;
+          }
+          if (trimmed.startsWith("铁人榜")) { section = "iron"; continue; }
+          if (trimmed.startsWith("秒接榜")) {
+            section = "fast";
+            const m = trimmed.match(/（(.+?)）/);
+            if (m) fastTag = m[1].replace(/≥(\d+)\s*场/, "≥$1场");
+            continue;
+          }
+          if (trimmed.startsWith("最慢")) { section = "slow"; continue; }
+          if (trimmed.startsWith("鸽子榜")) {
+            section = "pigeonRank";
+            const m = trimmed.match(/（(.+?)）/);
+            if (m) pigeonRankTag = m[1].replace(/Top(\d+)/i, "Top $1");
+            continue;
+          }
+
+          // 按分区解析内容
+          if (section === "header") {
+            const mSpan = trimmed.match(/时间范围:\s*(.+?)\s{2,}/);
+            if (mSpan) dateSpanText = mSpan[1].trim();
+            const mMem = trimmed.match(/群成员:\s*(\d+\s*人)/);
+            if (mMem) memberCount = mMem[1].replace(/\s+/g, " ");
+            const mNat = trimmed.match(/原生\s*(\d+)/);
+            if (mNat) nativeCount = mNat[1];
+          } else if (section === "summary") {
+            const mTot = trimmed.match(/发起接龙总数\s+(\d+)\s*场（([^）]+)）.*?(\d+)\s*场（([\d.]+%)）/);
+            if (mTot) {
+              totalCount = mTot[1];
+              const mN = mTot[2].match(/原生\s*(\d+)/);
+              if (mN) nativeCount = mN[1];
+              groupCount = mTot[3];
+              groupRate = mTot[4];
+            }
+            const mCum = trimmed.match(/累计接龙人次\s+(\d+).*?历史总峰值人次\s+(\d+)/);
+            if (mCum) {
+              sumApply = mCum[1];
+              sumPeak = mCum[2];
+            }
+            const mVal = trimmed.match(/最终有效人次\s+(\d+)/);
+            if (mVal) sumValid = mVal[1];
+            const mPig = trimmed.match(/鸽子（接龙后取消）\s+(\d+)\s*次，涉及\s*(\d+)\s*场（鸽子率\s*([\d.]+%)）/);
+            if (mPig) {
+              sumPigeon = mPig[1];
+              sumPigeonGames = mPig[2];
+              sumPigeonRate = mPig[3];
+            }
+            const mResp = trimmed.match(/平均响应率\s+([\d.]+%)/);
+            if (mResp) avgRespRate = mResp[1];
+            const mAvgGrp = trimmed.match(/平均成团率\(满10\)\s+([\d.]+%)/);
+            if (mAvgGrp) avgGroupRate = mAvgGrp[1];
+            const mTime = trimmed.match(/中位数\s*([\d.]+)\s*(\S+)\s*\/\s*平均\s*([\d.]+)\s*(\S+)/);
+            if (mTime) {
+              medRespVal = mTime[1];
+              medRespUnit = mTime[2];
+              avgRespVal = mTime[3];
+              avgRespUnit = mTime[4];
+            }
+          } else if (section === "pigeonLog") {
+            const sepIdx = trimmed.lastIndexOf(": ");
+            const mDate = trimmed.match(/^(\d{2}-\d{2})\s+/);
+            if (mDate && sepIdx > 6) {
+              const date = mDate[1];
+              const title = trimmed.slice(date.length, sepIdx).trim();
+              const names = trimmed.slice(sepIdx + 2).split("、").map(s => s.trim()).filter(Boolean);
+              pigeonLogItems.push({ date, title, names });
+            }
+          } else if (section === "host") {
+            const m = trimmed.match(/^\d+\.\s+(.+?)\s+(\d+)\s*场/);
+            if (m) hostItems.push({ name: m[1].trim(), count: parseInt(m[2], 10), unit: "场" });
+          } else if (section === "iron") {
+            const m = trimmed.match(/^\d+\.\s+(.+?)\s+(\d+\/\d+\s*场)/);
+            if (m) ironItems.push({ name: m[1].trim(), count: m[2].replace(/\s+/g, " ") });
+          } else if (section === "fast") {
+            const m = trimmed.match(/^\d+\.\s+(.+?)\s+最快前3均值\s+(\S+)\s*\|\s*最快纪录\s+(\S+)\s*\|\s*3分钟内秒接\s+(\S+)\s*（共参与\s*(\d+\s*场)，总中位\s*([^）]+)）/);
+            if (m) {
+              fastItems.push({
+                name: m[1].trim(),
+                highlight: `最快前3均值 ${m[2]} · 纪录 ${m[3]}`,
+                fastCount: m[4].trim(),
+                joinCount: m[5].replace(/\s+/g, ""),
+                median: m[6].trim()
+              });
+            }
+          } else if (section === "slow") {
+            const m = trimmed.match(/^\d+\.\s+(.+?)\s+总中位\s+([^\s（]+)\s*（(\d+)\s*场）/);
+            if (m) {
+              const scoreRaw = m[2].trim();
+              const scoreFormatted = scoreRaw.replace(/([\d.]+)(天|小时|分|秒)/, "$1 $2");
+              slowItems.push({
+                name: m[1].trim(),
+                sub: `（参与 ${m[3]} 场）`,
+                score: `总中位 ${scoreFormatted}`,
+                seconds: durationToSeconds(scoreRaw)
+              });
+            }
+          } else if (section === "pigeonRank") {
+            const m = trimmed.match(/^\d+\.\s+(.+?)\s+(\d+\s*次)（([^）]+)）/);
+            if (m) {
+              pigeonRankItems.push({
+                name: m[1].trim(),
+                badge: m[2].replace(/\s+/g, " "),
+                detail: `案发日期：${m[3].trim()}`
+              });
+            }
+          }
+        }
+
+        if (records.length === 0) {
+          throw new Error("没有识别到接龙台账表格，请检查是否粘贴了完整统计文本");
+        }
+
+        // 计算日期跨度
+        let finalSpan = dateSpanText;
+        if (!finalSpan || finalSpan.includes("最早")) {
+          finalSpan = `${records[0].date} ~ ${records[records.length - 1].date}`;
+        }
+
+        result.meta.badges = [
+          { label: "📅 统计跨度", value: finalSpan },
+          { label: "👥 群成员", value: memberCount || result.meta.badges[1].value },
+          { label: "🏐 原生接龙", value: `${nativeCount || totalCount || records.length} 场` }
+        ];
+
+        result.summaryStats = [
+          { icon: "📣", label: "发起接龙总数", value: totalCount || String(records.length), unit: "场", desc: `成团（满10人）${groupCount || records.filter(r => r.grouped).length} 场 · ${groupRate || "-"}` },
+          { icon: "🙌", label: "最终有效人次", value: sumValid || "-", unit: "人次", desc: `累计报名 ${sumApply || "-"} · 历史总峰值 ${sumPeak || "-"}` },
+          { icon: "🔥", label: "平均成团率 (满10人)", value: avgGroupRate || "-", unit: "热度", desc: `单场平均群响应率 ${avgRespRate || "-"}` },
+          { icon: "⏱️", label: "中位响应时间", value: medRespVal || "-", unit: medRespUnit || "小时", desc: `剔除发起人 · 平均 ${avgRespVal || "-"} ${avgRespUnit || "小时"}` },
+          { icon: "🕊️", label: "累计鸽子次数", value: sumPigeon || "0", unit: "次", desc: `涉及 ${sumPigeonGames || "0"} 场接龙 · 鸽子率 ${sumPigeonRate || "0%"}` }
+        ];
+
+        if (hostItems.length) {
+          result.hostBoard = { title: "👑 球头榜", tag: hostTag, items: hostItems };
+        }
+        if (ironItems.length) {
+          const fullList = [];
+          ironItems.forEach((it, idx) => {
+            const m = it.count.match(/(\d+)\/(\d+)/);
+            if (m && m[1] === m[2]) {
+              fullList.push(`${it.name}（${m[1]}场${idx === 0 ? "全勤" : ""}零鸽）`);
+            }
+          });
+          result.ironBoard = {
+            title: "🦾 铁人榜",
+            tag: "最终留存 / 报名总场次 Top 10",
+            noteHtml: fullList.length ? `💡 <strong>全勤满贯选手：</strong>${fullList.join("、")}` : "",
+            items: ironItems
+          };
+        }
+        if (fastItems.length) {
+          result.fastBoard = { title: "⚡ 闪电秒接榜", tag: fastTag, items: fastItems };
+        }
+        if (slowItems.length) {
+          const maxSec = Math.max(...slowItems.map(s => s.seconds), 1);
+          result.slowBoard = {
+            title: "🦥 佛系慢接榜",
+            tag: "按总中位响应时间",
+            items: slowItems.map(s => ({
+              name: s.name,
+              sub: s.sub,
+              score: s.score,
+              percent: Math.round((s.seconds / maxSec) * 100)
+            }))
+          };
+        }
+        if (pigeonRankItems.length) {
+          result.pigeonRankBoard = { title: "🕊️ 鸽王排行榜", tag: pigeonRankTag, items: pigeonRankItems };
+        }
+        if (pigeonLogItems.length) {
+          result.pigeonLogBoard = {
+            title: "🔎 鸽子案发现场",
+            tag: `共 ${pigeonLogItems.length} 场出现退出记录`,
+            items: pigeonLogItems
+          };
+        }
+        result.records = records;
+
+        return result;
+      }
+
+      const actionStatus = document.getElementById("dashboardActionStatus");
+      const copyReportBtn = document.getElementById("copyReportBtn");
+      const copyJsonBtn = document.getElementById("copyJsonBtn");
+      const returnGroupBtn = document.getElementById("returnGroupBtn");
+      const exportHtmlBtn = document.getElementById("exportHtmlBtn");
+      const waitOverlay = document.getElementById("onlineWaitOverlay");
+      const waitText = document.getElementById("onlineWaitText");
+
+      function setActionStatus(message) {
+        if (actionStatus) actionStatus.textContent = message;
+      }
+
+      function apiUrl(path) {
+        return `${path}?token=${encodeURIComponent(RUNTIME.token)}`;
+      }
+
+      function scriptJson(value) {
+        return JSON.stringify(value, null, 2)
+          .replace(/</g, "\\u003c")
+          .replace(/>/g, "\\u003e")
+          .replace(/&/g, "\\u0026")
+          .replace(/\u2028/g, "\\u2028")
+          .replace(/\u2029/g, "\\u2029");
+      }
+
+      async function copyText(text, successMessage) {
+        if (!text) {
+          setActionStatus("当前没有可复制的内容");
+          return;
+        }
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const helper = document.createElement("textarea");
+            helper.value = text;
+            helper.style.position = "fixed";
+            helper.style.opacity = "0";
+            document.body.appendChild(helper);
+            helper.select();
+            const copied = document.execCommand("copy");
+            document.body.removeChild(helper);
+            if (!copied) throw new Error("copy command failed");
+          }
+          setActionStatus(successMessage);
+        } catch (err) {
+          setActionStatus("复制失败，请手动选择页面内容后复制");
+        }
+      }
+
+      function exportStaticHtml() {
+        const clone = document.documentElement.cloneNode(true);
+        [
+          "heroContainer", "statsContainer", "hostBoardContainer", "ironBoardContainer",
+          "fastBoardContainer", "slowBoardContainer", "pigeonRankContainer", "pigeonLogContainer",
+          "filterBtnsContainer", "recordsBody"
+        ].forEach(id => {
+          const el = clone.querySelector("#" + id);
+          if (el) el.innerHTML = "";
+        });
+        clone.querySelectorAll(".online-only").forEach(el => el.remove());
+
+        const dataScript = clone.querySelector("#pageDataScript");
+        if (dataScript) {
+          dataScript.textContent =
+            "\n    window.PAGE_DATA = " + scriptJson(activeData) + ";\n  ";
+        }
+        const runtimeScript = clone.querySelector("#runtimeScript");
+        if (runtimeScript) {
+          runtimeScript.textContent =
+            "\n    window.DASHBOARD_RUNTIME = " +
+            scriptJson({ online: false, token: "", baseUrl: "" }) +
+            ";\n  ";
+        }
+        const payloadScript = clone.querySelector("#payloadScript");
+        if (payloadScript) {
+          payloadScript.textContent =
+            "\n    window.DASHBOARD_PAYLOADS = " +
+            scriptJson(PAYLOADS) +
+            ";\n  ";
+        }
+
+        const htmlContent = "<!DOCTYPE html>\n" + clone.outerHTML;
+        const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        const safeTitle = String(
+          (activeData.meta && activeData.meta.heroTitle) || "群接龙统计"
+        ).replace(/[\\/:*?"<>|]/g, "_");
+        a.href = url;
+        a.download = `${safeTitle}_接龙统计.html`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        setActionStatus("已导出独立 HTML，数据已固化，可脱离本机服务使用");
+      }
+
+      copyReportBtn.onclick = () => {
+        copyText(PAYLOADS.reportText || "", "已复制完整统计文本");
+      };
+      copyJsonBtn.onclick = () => {
+        copyText(PAYLOADS.jsonText || "", "已复制完整 JSON");
+      };
+      exportHtmlBtn.onclick = exportStaticHtml;
+
+      if (!RUNTIME.online) {
+        if (returnGroupBtn) returnGroupBtn.remove();
+        if (waitOverlay) waitOverlay.remove();
+      } else {
+        const heartbeat = () => {
+          fetch(apiUrl("/heartbeat"), {
+            method: "POST",
+            cache: "no-store",
+            keepalive: true
+          }).catch(() => {});
+        };
+
+        const pollHandoff = async () => {
+          try {
+            const response = await fetch(apiUrl("/handoff"), { cache: "no-store" });
+            const payload = await response.json();
+            if (payload.status === "navigate" && payload.url) {
+              window.location.replace(payload.url);
+              return;
+            }
+            if (payload.status === "close") {
+              window.location.replace("about:blank");
+              window.close();
+              return;
+            }
+          } catch (err) {}
+          setTimeout(pollHandoff, 700);
+        };
+
+        returnGroupBtn.onclick = async () => {
+          if (waitOverlay) waitOverlay.hidden = false;
+          setActionStatus("正在通知本机统计工具返回选群");
+          try {
+            await fetch(apiUrl("/back"), {
+              method: "POST",
+              cache: "no-store",
+              keepalive: true
+            });
+          } catch (err) {
+            if (waitText) waitText.textContent = "通知本机工具失败，请关闭窗口后重新打开。";
+            return;
+          }
+          window.close();
+          setTimeout(pollHandoff, 180);
+        };
+
+        heartbeat();
+        setInterval(heartbeat, 3000);
+        window.addEventListener("pageshow", () => {
+          if (waitOverlay) waitOverlay.hidden = true;
+          heartbeat();
+        });
+        window.addEventListener("pagehide", () => {
+          navigator.sendBeacon(apiUrl("/pagehide"), new Blob([]));
+        });
+      }
+
+      renderPage(activeData);
+    })();
+  </script>
+</body>
+</html>

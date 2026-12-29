@@ -1,3222 +1,2772 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=750, initial-scale=1">
-  <title>2026 狗球求求球杯 · 年度战报</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🏆 狗球求求球杯 · 群接龙数据统计</title>
+
+  <!-- =====================================================================
+       🤖 AGENT 数据配置区 (也可在网页最底部点击「· 更新数据 ·」粘贴文本自动更新)
+       ===================================================================== -->
+  <script id="pageDataScript">
+    window.PAGE_DATA = {
+  "meta": {
+    "pageTitle": "🏆狗球求求球杯 · 群接龙数据统计",
+    "heroTitle": "🏆狗球求求球杯 · 群接龙统计",
+    "heroSubtitle": "自动生成的接龙数据看板 · 球局、榜单与鸽子记录",
+    "footerNote": "🏐 🏆狗球求求球杯 · 数据由本地微信记录自动统计",
+    "highlightHost": "八万",
+    "badges": [
+      {
+        "label": "📅 统计跨度",
+        "value": "07-24 ~ 12-24"
+      },
+      {
+        "label": "👥 群成员",
+        "value": "32 人"
+      },
+      {
+        "label": "🏐 原生接龙",
+        "value": "60 场"
+      }
+    ]
+  },
+  "summaryStats": [
+    {
+      "icon": "📣",
+      "label": "发起接龙总数",
+      "value": 60,
+      "unit": "场",
+      "desc": "成团（满10人）33 场 · 55.0%"
+    },
+    {
+      "icon": "🙌",
+      "label": "最终有效人次",
+      "value": 594,
+      "unit": "人次",
+      "desc": "累计报名 628 · 历史总峰值 607"
+    },
+    {
+      "icon": "🔥",
+      "label": "平均成团率 (满10人)",
+      "value": "79.8%",
+      "unit": "热度",
+      "desc": "单场平均群响应率 28.3%"
+    },
+    {
+      "icon": "⏱️",
+      "label": "中位响应时间",
+      "value": "2.1",
+      "unit": "小时",
+      "desc": "剔除发起人 · 平均 12.6小时"
+    },
+    {
+      "icon": "🕊️",
+      "label": "累计鸽子次数",
+      "value": 26,
+      "unit": "次",
+      "desc": "涉及 20 场接龙 · 鸽子率 4.6%"
+    }
+  ],
+  "hostBoard": {
+    "title": "👑 球头榜",
+    "tag": "发起接龙 Top 10",
+    "items": [
+      {
+        "name": "八万",
+        "count": 15,
+        "unit": "场"
+      },
+      {
+        "name": "宇",
+        "count": 10,
+        "unit": "场"
+      },
+      {
+        "name": "Link",
+        "count": 10,
+        "unit": "场"
+      },
+      {
+        "name": "λ",
+        "count": 8,
+        "unit": "场"
+      },
+      {
+        "name": "33",
+        "count": 7,
+        "unit": "场"
+      },
+      {
+        "name": "阿江",
+        "count": 6,
+        "unit": "场"
+      },
+      {
+        "name": "翘翘",
+        "count": 1,
+        "unit": "场"
+      },
+      {
+        "name": "蚊子",
+        "count": 1,
+        "unit": "场"
+      },
+      {
+        "name": "Ai",
+        "count": 1,
+        "unit": "场"
+      },
+      {
+        "name": "静",
+        "count": 1,
+        "unit": "场"
+      }
+    ]
+  },
+  "ironBoard": {
+    "title": "🦾 铁人榜",
+    "tag": "最终留存 / 报名总场次 Top 10",
+    "noteHtml": "💡 \u003cstrong\u003e全勤满贯选手：\u003c/strong\u003eλ（49场全勤）、八万（49场全勤）、宇（46场全勤）、萝卜（31场全勤）、Link（29场全勤）、彦杏（29场全勤）、💣（27场全勤）、Ai（27场全勤）",
+    "items": [
+      {
+        "name": "λ",
+        "count": "49/49 场"
+      },
+      {
+        "name": "八万",
+        "count": "49/49 场"
+      },
+      {
+        "name": "宇",
+        "count": "46/46 场"
+      },
+      {
+        "name": "33",
+        "count": "41/46 场"
+      },
+      {
+        "name": "萝卜",
+        "count": "31/31 场"
+      },
+      {
+        "name": "Link",
+        "count": "29/29 场"
+      },
+      {
+        "name": "彦杏",
+        "count": "29/29 场"
+      },
+      {
+        "name": "💣",
+        "count": "27/27 场"
+      },
+      {
+        "name": "Ai",
+        "count": "27/27 场"
+      },
+      {
+        "name": "阿江",
+        "count": "26/27 场"
+      }
+    ]
+  },
+  "fastBoard": {
+    "title": "⚡ 闪电秒接榜",
+    "tag": "最快前3次均值（≥3场）",
+    "items": [
+      {
+        "name": "λ",
+        "highlight": "最快前3均值 3秒 · 纪录 2秒",
+        "fastCount": "18次",
+        "joinCount": "41场",
+        "median": "4分51秒"
+      },
+      {
+        "name": "蚊子",
+        "highlight": "最快前3均值 16秒 · 纪录 10秒",
+        "fastCount": "4次",
+        "joinCount": "22场",
+        "median": "35分57秒"
+      },
+      {
+        "name": "彦杏",
+        "highlight": "最快前3均值 18秒 · 纪录 5秒",
+        "fastCount": "7次",
+        "joinCount": "29场",
+        "median": "42分55秒"
+      },
+      {
+        "name": "宇",
+        "highlight": "最快前3均值 25秒 · 纪录 22秒",
+        "fastCount": "10次",
+        "joinCount": "36场",
+        "median": "24分4秒"
+      },
+      {
+        "name": "阿江",
+        "highlight": "最快前3均值 37秒 · 纪录 19秒",
+        "fastCount": "4次",
+        "joinCount": "21场",
+        "median": "13分12秒"
+      }
+    ]
+  },
+  "slowBoard": {
+    "title": "🦥 佛系慢接榜",
+    "tag": "按总中位响应时间",
+    "items": [
+      {
+        "name": "月德",
+        "sub": "（参与 9 场）",
+        "score": "总中位 1.4天",
+        "percent": 100
+      },
+      {
+        "name": "大毛",
+        "sub": "（参与 7 场）",
+        "score": "总中位 1.0天",
+        "percent": 74
+      },
+      {
+        "name": "Patrick Star",
+        "sub": "（参与 12 场）",
+        "score": "总中位 23.9小时",
+        "percent": 70
+      },
+      {
+        "name": "长安",
+        "sub": "（参与 15 场）",
+        "score": "总中位 23.0小时",
+        "percent": 68
+      },
+      {
+        "name": "Link",
+        "sub": "（参与 19 场）",
+        "score": "总中位 22.6小时",
+        "percent": 67
+      }
+    ]
+  },
+  "pigeonRankBoard": {
+    "title": "🕊️ 鸽王排行榜",
+    "tag": "接龙后取消 Top 10",
+    "items": [
+      {
+        "name": "33",
+        "badge": "6 次",
+        "detail": "案发日期：07-24、09-10、09-19、09-29、10-27、12-20"
+      },
+      {
+        "name": "朱章杰",
+        "badge": "3 次",
+        "detail": "案发日期：07-24、08-06、10-27"
+      },
+      {
+        "name": "蚊子",
+        "badge": "3 次",
+        "detail": "案发日期：10-21、11-06、12-05"
+      },
+      {
+        "name": "刘果￼",
+        "badge": "3 次",
+        "detail": "案发日期：10-20、11-03、12-24"
+      },
+      {
+        "name": "纪哥哥",
+        "badge": "2 次",
+        "detail": "案发日期：11-09、11-17"
+      },
+      {
+        "name": "月德",
+        "badge": "2 次",
+        "detail": "案发日期：10-16、11-03"
+      },
+      {
+        "name": "宇",
+        "badge": "1 次",
+        "detail": "案发日期：10-27"
+      },
+      {
+        "name": "长安",
+        "badge": "1 次",
+        "detail": "案发日期：08-06"
+      },
+      {
+        "name": "Ai",
+        "badge": "1 次",
+        "detail": "案发日期：11-20"
+      },
+      {
+        "name": "静",
+        "badge": "1 次",
+        "detail": "案发日期：12-07"
+      }
+    ]
+  },
+  "pigeonLogBoard": {
+    "title": "🔎 鸽子案发现场",
+    "tag": "共 20 场出现退出记录",
+    "items": [
+      {
+        "date": "07-24",
+        "title": "7.26周日下午3点半 到 6点 天星球局",
+        "names": [
+          "朱章杰",
+          "33"
+        ]
+      },
+      {
+        "date": "08-06",
+        "title": "8.9周日下午3点-5点打球",
+        "names": [
+          "朱章杰",
+          "长安"
+        ]
+      },
+      {
+        "date": "09-10",
+        "title": "9月13周日，天星2:30~5:00 路障僵尸坐高铁去太平洋捞海参，捞到了一个桂标气排球问你周日来不来打",
+        "names": [
+          "33"
+        ]
+      },
+      {
+        "date": "09-19",
+        "title": "周天 天星 19:30-21:30 ？？",
+        "names": [
+          "33"
+        ]
+      },
+      {
+        "date": "09-29",
+        "title": "9月最后一场气排🏐！！ 地💥天⭐暂定时间19:30-22:00",
+        "names": [
+          "33"
+        ]
+      },
+      {
+        "date": "10-16",
+        "title": "周日下午桂桂的标",
+        "names": [
+          "月德",
+          "Hé"
+        ]
+      },
+      {
+        "date": "10-20",
+        "title": "10月22日周四 天星19:30~22:00 （一段很抽象的文案）",
+        "names": [
+          "刘果￼"
+        ]
+      },
+      {
+        "date": "10-21",
+        "title": "10月23日忆天星兄弟",
+        "names": [
+          "蚊子"
+        ]
+      },
+      {
+        "date": "10-27",
+        "title": "地💥天⭐，10月最后亿场气排（周三19:30-22）",
+        "names": [
+          "朱章杰",
+          "宇",
+          "33"
+        ]
+      },
+      {
+        "date": "11-03",
+        "title": "周四，天⭐，19:30-22",
+        "names": [
+          "月德"
+        ]
+      },
+      {
+        "date": "11-03",
+        "title": "周三晚7：30-10：00， 天星3场无界版~",
+        "names": [
+          "Patrick Star",
+          "刘果￼"
+        ]
+      },
+      {
+        "date": "11-06",
+        "title": "11.7周六晚狗求杯，19.30-22点开战！！",
+        "names": [
+          "蚊子"
+        ]
+      },
+      {
+        "date": "11-09",
+        "title": "11.12周四，19.30-22.00 迎帆启航，地爆天星！！",
+        "names": [
+          "纪哥哥"
+        ]
+      },
+      {
+        "date": "11-17",
+        "title": "周四/11.19，天⭐19:30--22:00",
+        "names": [
+          "纪哥哥"
+        ]
+      },
+      {
+        "date": "11-20",
+        "title": "11.21周六晚 狗球大赛19.30-22.00",
+        "names": [
+          "Ai"
+        ]
+      },
+      {
+        "date": "11-26",
+        "title": "周日下午天星站3.30-6.30，诚邀各位莅临",
+        "names": [
+          "阿江"
+        ]
+      },
+      {
+        "date": "12-05",
+        "title": "周日下午3点-5.30来一下要不",
+        "names": [
+          "蚊子"
+        ]
+      },
+      {
+        "date": "12-07",
+        "title": "周三 天星7.40- 9.40+",
+        "names": [
+          "静"
+        ]
+      },
+      {
+        "date": "12-20",
+        "title": "周天下午怎么说",
+        "names": [
+          "33"
+        ]
+      },
+      {
+        "date": "12-24",
+        "title": "周日下午happy cooooow",
+        "names": [
+          "刘果￼"
+        ]
+      }
+    ]
+  },
+  "records": [
+    {
+      "date": "07-24",
+      "desc": "7.26周日下午3点半 到 6点 天星球局",
+      "host": "Link",
+      "ratio": "12/14",
+      "pigeon": 2,
+      "grouped": true,
+      "median": "9分"
+    },
+    {
+      "date": "07-30",
+      "desc": "看看大家周日中午1330-1630有没有空打球😃",
+      "host": "翘翘",
+      "ratio": "16/16",
+      "pigeon": 0,
+      "grouped": true,
+      "median": "21分"
+    },
+    {
+      "date": "08-05",
+      "desc": "明晚7点半助力狗求杯",
+      "host": "Link",
+      "ratio": "12/12",
+      "pigeon": 0,
+      "grouped": true,
+      "median": "1.1小时"
+    },
+    {
+      "date": "08-06",
+      "desc": "8.9周日下午3点-5点打球",
+      "host": "Link",
+      "ratio": "11/13",
+      "pigeon": 2,
+      "grouped": true,
+      "median": "19.6小时"
+    },
+    {
+      "date": "08-14",
+      "desc": "周日下午3-6",
+      "host": "八万",
+      "ratio": "15/15",
+      "pigeon": 0,
+      "grouped": true,
+      "median": "7.2小时"
+    },
+    {
+      "date": "08-18",
+      "desc": "波的面包人招来 周日天星下午2:30到5点",
+      "host": "λ",
+      "ratio": "16/16",
+      "pigeon": 0,
+      "grouped": true,
+      "median": "11.3小时"
+    },
+    {
+      "date": "08-28",
+      "desc": "周日下午2.30中邨球馆",
+      "host": "八万",
+      "ratio": "8/8",
+      "pigeon": 0,
+      "grouped": false,
+      "median": "3.7小时"
+    },
+    {
+      "date": "09-03",
+      "desc": "周日下午三点半，中邨野狗杯",
+      "host": "八万",
+      "ratio": "5/5",
+      "pigeon": 0,
+      "grouped": false,
+      "median": "22分"
+    },
+    {
+      "date": "09-06",
+      "desc": "9.9周三 19.30-22.00狗求杯极速挑战",
+      "host": "Link",
+      "ratio": "14/14",
+      "pigeon": 0,
+      "grouped": true,
+      "median": "18.3小时"
+    },
+    {
+      "date": "09-09",
+      "desc": "9月10狗求杯天星站",
+      "host": "λ",
+      "ratio": "5/5",
+      "pigeon": 0,
+      "grouped": false,
+      "median": "10分"
+    },
+    {
+      "date": "09-10",
+      "desc": "9月13周日，天星2:30~5:00 路障僵尸坐高铁去太平洋捞海参，捞到了一个桂标气排球问你周日来不来打",
+      "host": "λ",
+      "ratio": "14/14",
+      "pigeon": 1,
+      "grouped": true,
+      "median": "1.3天"
+    },
+    {
+      "date": "09-16",
+      "desc": "9月17日周四，天星7:30~9:30(10:00) 兵马俑连夜买站票逃离博物馆，在服务区捡到一个桂标气排球大力跳发",
+      "host": "λ",
+      "ratio": "15/15",
+      "pigeon": 0,
+      "grouped": true,
+      "median": "29分"
+    },
+    {
+      "date": "09-19",
+      "desc": "下午k！，暂定动物园潮歌party3-6",
+      "host": "八万",
+      "ratio": "6/6",
+      "pigeon": 0,
+      "grouped": false,
+      "median": "14分"
+    },
+    {
+      "date": "09-19",
+      "desc": "周天 天星 19:30-21:30 ？？",
+      "host": "宇",
+      "ratio": "8/9",
+      "pigeon": 1,
+      "grouped": false,
+      "median": "2分"
+    },
+    {
+      "date": "09-21",
+      "desc": "9.21 周一 狗球杯大赛",
+      "host": "33",
+      "ratio": "11/11",
+      "pigeon": 0,
+      "grouped": true,
+      "median": "18分"
+    },
+    {
+      "date": "09-21",
+      "desc": "9.23周三 天星 7.30-9.30/10. 怒💢打",
+      "host": "33",
+      "ratio": "6/6",
+      "pigeon": 0,
+      "grouped": false,
+      "median": "6分"
+    },
+    {
+      "date": "09-25",
+      "desc": "9.27中秋假期最后一天 天星赤脚大战等你报名 暂定时间下午5点-7点30/8点",
+      "host": "33",
+      "ratio": "14/14",
+      "pigeon": 0,
+      "grouped": true,
+      "median": "17分"
+    },
+    {
+      "date": "09-27",
+      "desc": "10.5天星气排，时间待定~",
+      "host": "阿江",
+      "ratio": "7/7",
+      "pigeon": 0,
+      "grouped": false,
+      "median": "8分"
+    },
+    {
+      "date": "09-29",
+      "desc": "10月第一场气排🏐 哈德哈德哈德-10月1日-暂定时间15-17",
+      "host": "33",
+      "ratio": "9/9",
+      "pigeon": 0,
+      "grouped": false,
+      "median": "5分"
+    },
+    {
+      "date": "09-29",
+      "desc": "9月最后一场气排🏐！！ 地💥天⭐暂定时间19:30-22:00",
+      "host": "宇",
+      "ratio": "3/3",
+      "pigeon": 1,
+      "grouped": false,
+      "median": "10分"
+    },
+    {
+      "date": "10-09",
+      "desc": "10月10日周六 VNL天星巡回赛😠💢",
+      "host": "λ",
+      "ratio": "3/3",
+      "pigeon": 0,
+      "grouped": false,
+      "median": "2.1小时"
+    },
+    {
+      "date": "10-10",
+      "desc": "本周六哈德桂标7-10，今天接龙够10个，我就联系哈德那边去要场~",
+      "host": "阿江",
+      "ratio": "12/12",
+      "pigeon": 0,
+      "grouped": true,
+      "median": "7.7小时"
+    },
+    {
+      "date": "10-14",
+      "desc": "狗🏐杯 地💥天⭐ 暂定时间今晚19:30-22:00",
+      "host": "宇",
+      "ratio": "13/13",
+      "pigeon": 0,
+      "grouped": true,
+      "median": "2.9小时"
+    },
+    {
+      "date": "10-14",
+      "desc": "10月15日周四 VNL天星巡回公开赛 19:30~22:00 敢不敢接龙",
+      "host": "λ",
+      "ratio": "12/12",
+      "pigeon": 0,
+      "grouped": true,
+      "median": "16.9小时"
+    },
+    {
+      "date": "10-16",
+      "desc": "周日下午桂桂的标",
+      "host": "八万",
+      "ratio": "10/13",
+      "pigeon": 2,
+      "grouped": true,
+      "median": "1.8天"
+    },
+    {
+      "date": "10-19",
+      "desc": "今晚天星",
+      "host": "八万",
+      "ratio": "5/5",
+      "pigeon": 0,
+      "grouped": false,
+      "median": "47分"
+    },
+    {
+      "date": "10-20",
+      "desc": "10月22日周四 天星19:30~22:00 （一段很抽象的文案）",
+      "host": "λ",
+      "ratio": "16/17",
+      "pigeon": 1,
+      "grouped": true,
+      "median": "1.1天"
+    },
+    {
+      "date": "10-21",
+      "desc": "今晚天星",
+      "host": "八万",
+      "ratio": "5/5",
+      "pigeon": 0,
+      "grouped": false,
+      "median": "1分"
+    },
+    {
+      "date": "10-21",
+      "desc": "#接龙时序迷局",
+      "host": "八万",
+      "ratio": "4/4",
+      "pigeon": 0,
+      "grouped": false,
+      "median": "25秒"
+    },
+    {
+      "date": "10-21",
+      "desc": "10月23日忆天星兄弟",
+      "host": "八万",
+      "ratio": "7/8",
+      "pigeon": 1,
+      "grouped": false,
+      "median": "10.3小时"
+    },
+    {
+      "date": "10-25",
+      "desc": "周一放学后 ⤵❌❌⤵❌",
+      "host": "八万",
+      "ratio": "4/4",
+      "pigeon": 0,
+      "grouped": false,
+      "median": "3分"
+    },
+    {
+      "date": "10-27",
+      "desc": "地💥天⭐，10月最后亿场气排",
+      "host": "宇",
+      "ratio": "1/1",
+      "pigeon": 0,
+      "grouped": false,
+      "median": "—"
+    },
+    {
+      "date": "10-27",
+      "desc": "地💥天⭐，10月最后亿场气排（周三19:30-22）",
+      "host": "宇",
+      "ratio": "14/14",
+      "pigeon": 3,
+      "grouped": true,
+      "median": "9.9小时"
+    },
+    {
+      "date": "10-31",
+      "desc": "周六天星7：30~10：00",
+      "host": "阿江",
+      "ratio": "3/3",
+      "pigeon": 0,
+      "grouped": false,
+      "median": "1分"
+    },
+    {
+      "date": "11-01",
+      "desc": "周天 地💥天⭐，14:30--17:00",
+      "host": "宇",
+      "ratio": "17/17",
+      "pigeon": 0,
+      "grouped": true,
+      "median": "1.4小时"
+    },
+    {
+      "date": "11-03",
+      "desc": "周四，天⭐，19:30-22",
+      "host": "宇",
+      "ratio": "13/13",
+      "pigeon": 1,
+      "grouped": true,
+      "median": "1.9天"
+    },
+    {
+      "date": "11-03",
+      "desc": "周三晚7：30-10：00， 天星3场无界版~",
+      "host": "阿江",
+      "ratio": "16/16",
+      "pigeon": 2,
+      "grouped": true,
+      "median": "1.5小时"
+    },
+    {
+      "date": "11-06",
+      "desc": "11.7周六晚狗求杯，19.30-22点开战！！",
+      "host": "Link",
+      "ratio": "9/9",
+      "pigeon": 1,
+      "grouped": false,
+      "median": "21.2小时"
+    },
+    {
+      "date": "11-06",
+      "desc": "11.6周五晚狗求杯，19.30-22点开战！！（真假）",
+      "host": "静",
+      "ratio": "3/3",
+      "pigeon": 0,
+      "grouped": false,
+      "median": "1分"
+    },
+    {
+      "date": "11-07",
+      "desc": "11.8，天星，14:30-17！！！",
+      "host": "宇",
+      "ratio": "6/6",
+      "pigeon": 0,
+      "grouped": false,
+      "median": "12分"
+    },
+    {
+      "date": "11-08",
+      "desc": "11.9周一，天星，19.30-22.00！！",
+      "host": "Link",
+      "ratio": "11/11",
+      "pigeon": 0,
+      "grouped": true,
+      "median": "13.3小时"
+    },
+    {
+      "date": "11-09",
+      "desc": "11.12周四，19.30-22.00 迎帆启航，地爆天星！！",
+      "host": "阿江",
+      "ratio": "16/16",
+      "pigeon": 1,
+      "grouped": true,
+      "median": "1.8天"
+    },
+    {
+      "date": "11-10",
+      "desc": "买俩桂标气排球，40左右",
+      "host": "λ",
+      "ratio": "21/21",
+      "pigeon": 0,
+      "grouped": true,
+      "median": "16分"
+    },
+    {
+      "date": "11-14",
+      "desc": "周日下午两点天星气排球 一球99级！ 是兄弟姐妹你就来",
+      "host": "蚊子",
+      "ratio": "20/20",
+      "pigeon": 0,
+      "grouped": true,
+      "median": "4.7小时"
+    },
+    {
+      "date": "11-15",
+      "desc": "33家🐉",
+      "host": "33",
+      "ratio": "8/8",
+      "pigeon": 0,
+      "grouped": false,
+      "median": "—"
+    },
+    {
+      "date": "11-15",
+      "desc": "广府乡下饭庄",
+      "host": "八万",
+      "ratio": "13/13",
+      "pigeon": 0,
+      "grouped": true,
+      "median": "1分"
+    },
+    {
+      "date": "11-17",
+      "desc": "周四/11.19，天⭐19:30--22:00",
+      "host": "宇",
+      "ratio": "12/12",
+      "pigeon": 1,
+      "grouped": true,
+      "median": "19.3小时"
+    },
+    {
+      "date": "11-20",
+      "desc": "11.21周六晚 狗球大赛19.30-22.00",
+      "host": "33",
+      "ratio": "5/6",
+      "pigeon": 1,
+      "grouped": false,
+      "median": "8.1小时"
+    },
+    {
+      "date": "11-22",
+      "desc": "下午2.30-5点 天星来一把",
+      "host": "Link",
+      "ratio": "10/10",
+      "pigeon": 0,
+      "grouped": true,
+      "median": "2.1小时"
+    },
+    {
+      "date": "11-24",
+      "desc": "明晚！",
+      "host": "八万",
+      "ratio": "12/12",
+      "pigeon": 0,
+      "grouped": true,
+      "median": "18.9小时"
+    },
+    {
+      "date": "11-24",
+      "desc": "周4️⃣，天⭐，19:30--22:00",
+      "host": "宇",
+      "ratio": "8/8",
+      "pigeon": 0,
+      "grouped": false,
+      "median": "1.0天"
+    },
+    {
+      "date": "11-26",
+      "desc": "周日下午天星站3.30-6.30，诚邀各位莅临",
+      "host": "八万",
+      "ratio": "15/15",
+      "pigeon": 1,
+      "grouped": true,
+      "median": "12.6小时"
+    },
+    {
+      "date": "12-02",
+      "desc": "周四晚上战一下19.30-22.00",
+      "host": "Link",
+      "ratio": "11/11",
+      "pigeon": 0,
+      "grouped": true,
+      "median": "2.2小时"
+    },
+    {
+      "date": "12-05",
+      "desc": "周日下午3点-5.30来一下要不",
+      "host": "Link",
+      "ratio": "11/11",
+      "pigeon": 1,
+      "grouped": true,
+      "median": "3.3小时"
+    },
+    {
+      "date": "12-07",
+      "desc": "周三 天星7.40- 9.40+",
+      "host": "33",
+      "ratio": "13/13",
+      "pigeon": 1,
+      "grouped": true,
+      "median": "28分"
+    },
+    {
+      "date": "12-12",
+      "desc": "明天周日有局吗，15.30-17.30或者18.00",
+      "host": "Link",
+      "ratio": "5/5",
+      "pigeon": 0,
+      "grouped": false,
+      "median": "34分"
+    },
+    {
+      "date": "12-15",
+      "desc": "周三晚",
+      "host": "八万",
+      "ratio": "2/2",
+      "pigeon": 0,
+      "grouped": false,
+      "median": "2分"
+    },
+    {
+      "date": "12-20",
+      "desc": "周天下午怎么说",
+      "host": "Ai",
+      "ratio": "7/8",
+      "pigeon": 1,
+      "grouped": false,
+      "median": "1.6小时"
+    },
+    {
+      "date": "12-23",
+      "desc": "周4️⃣，天⭐，19:30--22:00",
+      "host": "阿江",
+      "ratio": "3/3",
+      "pigeon": 0,
+      "grouped": false,
+      "median": "1.4小时"
+    },
+    {
+      "date": "12-24",
+      "desc": "周日下午happy cooooow",
+      "host": "八万",
+      "ratio": "11/12",
+      "pigeon": 1,
+      "grouped": true,
+      "median": "22.8小时"
+    }
+  ]
+};
+    
+  </script>
+  <script id="runtimeScript">
+    window.DASHBOARD_RUNTIME = {
+  "online": false,
+  "token": "",
+  "baseUrl": ""
+};
+  </script>
+  <script id="payloadScript">
+    window.DASHBOARD_PAYLOADS = {
+  "reportText": "",
+  "jsonText": ""
+};
+  </script>
+
   <style>
     :root {
-      --ink: #2C221E;
-      --ink-soft: #594942;
-      --paper: #FBF4E4;
-      --cream: #F4E8CD;
-      --white: #FFFDF7;
-      --red: #E04F33;
-      --gold: #F2B705;
-      --blue: #2F5D8A;
-      --teal: #2A8C82;
-      --purple: #6B4E9B;
-      --sage: #7DA369;
-      --shadow: 4px 4px 0px #2C221E;
-      --shadow-sm: 3px 3px 0px #2C221E;
-      --border: 1.5px solid #2C221E;
-      --border-lg: 2px solid #2C221E;
+      --bg-cream: #FFFDF6;
+      --bg-warm: #FEF6E0;
+      --card-bg: #FFFFFF;
+      --butter-light: #FFF3CD;
+      --butter-mid: #FDE293;
+      --honey-gold: #F5B041;
+      --honey-deep: #E67E22;
+      --cocoa-dark: #4A3525;
+      --cocoa-mid: #7D634F;
+      --cocoa-light: #A8907D;
+      --mint-soft: #E8F8F0;
+      --mint-text: #27AE60;
+      --peach-soft: #FDEDEC;
+      --peach-text: #E74C3C;
+      --shadow-warm: 0 10px 28px rgba(186, 138, 72, 0.10);
+      --shadow-hover: 0 14px 34px rgba(186, 138, 72, 0.18);
+      --border-warm: 2px solid #F9E7B8;
     }
 
-    * { box-sizing: border-box; }
-    html, body {
+    * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      background: #DFD2B8;
-      color: var(--ink);
-      font-family: "Microsoft YaHei", "Noto Sans SC", "PingFang SC", sans-serif;
-      -webkit-font-smoothing: antialiased;
     }
 
-    .report {
-      width: 750px;
-      margin: 0 auto;
-      padding: 0;
-      background: #DFD2B8;
-    }
-
-    /* ---- 卡片基底：细腻噪点 + 球场网格 ---- */
-    .export-card {
-      position: relative;
-      width: 750px;
-      overflow: hidden;
-      background-color: var(--paper);
-      background-image:
-        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"),
-        linear-gradient(to right, rgba(44,34,30,.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(44,34,30,.045) 1px, transparent 1px);
-      background-size: 200px 200px, 28px 28px, 28px 28px;
-      padding: 36px 38px 28px;
-      border-top: 3px solid var(--ink);
-      border-bottom: 3px solid var(--ink);
-    }
-    .export-card.theme-cream {
-      background-color: #F6ECD6;
-    }
-    .export-card + .export-card { margin-top: 20px; }
-
-    .court-lines {
-      position: absolute;
-      inset: 14px;
-      border: 1px dashed rgba(44,34,30,.12);
-      pointer-events: none;
-      z-index: 0;
-    }
-    .bg-watermark {
-      position: absolute;
-      right: 20px;
-      top: 8px;
-      font-family: "Arial Black", "Impact", sans-serif;
-      font-size: 138px;
-      font-weight: 900;
-      line-height: 1;
-      color: rgba(44,34,30,.045);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .card-head, .card-body, .card-foot { position: relative; z-index: 1; }
-
-    /* ---- 统一杂志页头 ---- */
-    .card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      padding-bottom: 18px;
-      margin-bottom: 22px;
-      border-bottom: 2px solid var(--ink);
-    }
-    .kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .kicker-num {
-      background: var(--ink);
-      color: var(--gold);
-      font-family: "Arial Black", sans-serif;
-      font-size: 11px;
-      font-weight: 900;
-      padding: 3px 9px;
-      letter-spacing: .08em;
-    }
-    .kicker-text {
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: .16em;
-      color: var(--red);
-    }
-    .card-head h2 {
-      margin: 0 0 8px;
-      font-size: 32px;
-      font-weight: 900;
-      line-height: 1.15;
-      letter-spacing: -.02em;
-      color: var(--ink);
-    }
-    .card-sub {
-      margin: 0;
-      font-size: 13.5px;
+    body {
+      background-color: var(--bg-cream);
+      background-image: 
+        radial-gradient(circle at 12% 8%, rgba(253, 226, 147, 0.35) 0%, transparent 28%),
+        radial-gradient(circle at 88% 22%, rgba(245, 176, 65, 0.18) 0%, transparent 32%),
+        radial-gradient(circle at 50% 90%, rgba(253, 226, 147, 0.28) 0%, transparent 35%);
+      color: var(--cocoa-dark);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Nunito", sans-serif;
       line-height: 1.6;
-      color: var(--ink-soft);
-      font-weight: 500;
-      max-width: 575px;
-    }
-    .jersey-stamp {
-      width: 54px;
-      height: 54px;
-      flex: none;
-      border: var(--border);
-      background: var(--gold);
-      padding: 8px;
-      box-shadow: var(--shadow-sm);
-      transform: rotate(6deg);
-    }
-    .jersey-stamp svg {
-      width: 100%;
-      height: 100%;
-      fill: none;
-      stroke: var(--ink);
-      stroke-width: 3;
+      padding: 28px 16px 64px;
     }
 
-    /* ---- 统一页脚 ---- */
-    .card-foot {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-top: 24px;
-      padding-top: 12px;
-      border-top: 1.5px solid var(--ink);
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: .12em;
-      color: var(--ink-soft);
-    }
-    .foot-dots {
-      flex: 1;
-      height: 2px;
-      border-bottom: 1.5px dotted rgba(44,34,30,.35);
-    }
-    .foot-right { color: var(--ink); }
-
-    /* ---- 通用小标题横条 ---- */
-    .sub-banner {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin: 20px 0 12px;
-      padding: 6px 12px;
-      background: var(--ink);
-      color: var(--paper);
-      box-shadow: var(--shadow-sm);
-    }
-    .sub-banner span {
-      font-size: 13px;
-      font-weight: 900;
-      letter-spacing: .06em;
-    }
-    .sub-banner small {
-      font-size: 10.5px;
-      color: var(--gold);
-      font-weight: 600;
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
     }
 
-    /* ---- 通用双栏面板 ---- */
-    .split-panels {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-    .split-panels.bonds-split {
-      grid-template-columns: 1.45fr 1fr;
-    }
-    .nb-panel {
-      background: var(--white);
-      border: var(--border);
-      box-shadow: var(--shadow);
-      padding: 16px;
-    }
-    .panel-head {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1.5px dashed rgba(44,34,30,.28);
-    }
-    .panel-head h3 {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 900;
-    }
-    .ph-tag {
-      font-size: 9px;
-      font-weight: 900;
-      padding: 2px 6px;
-      letter-spacing: .08em;
-      color: #FFF;
-      background: var(--ink);
-    }
-    .ph-tag.red { background: var(--red); }
-    .ph-tag.blue { background: var(--blue); }
-    .ph-tag.gold { background: var(--gold); color: var(--ink); }
-    .ph-tag.dark { background: var(--ink); }
-
-    /* ============================================================
-       01 封面 · 复古运动杂志封面
-    ============================================================ */
-    .cover {
-      min-height: 920px;
-      padding: 36px 40px 38px;
-      background-color: #F6C23E;
-      background-image:
-        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"),
-        linear-gradient(to right, rgba(44,34,30,.07) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(44,34,30,.07) 1px, transparent 1px);
-      background-size: 200px 200px, 32px 32px, 32px 32px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .cover-stripe {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 0;
-      height: 12px;
-      background: repeating-linear-gradient(-45deg, var(--ink) 0 14px, var(--red) 14px 28px);
-      z-index: 2;
-    }
-    .cover-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 12px;
-      border-bottom: 2px solid var(--ink);
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: .12em;
+    /* 顶部横幅 */
+    .hero-card {
+      background: linear-gradient(135deg, #FFF7DC 0%, #FFE8A3 100%);
+      border-radius: 32px;
+      padding: 36px 32px;
+      border: 3px solid #FFFFFF;
+      box-shadow: var(--shadow-warm);
       position: relative;
-      z-index: 2;
-      margin-top: 8px;
-    }
-    .cover-hero {
-      position: relative;
-      z-index: 2;
-      margin: 46px 0 34px;
-    }
-    .cover-kicker-row {
+      overflow: hidden;
+      margin-bottom: 28px;
       display: flex;
-      gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 22px;
-    }
-    .pill-sticker {
-      padding: 5px 12px;
-      border: var(--border);
-      box-shadow: var(--shadow-sm);
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: .08em;
-      background: var(--white);
-      color: var(--ink);
-    }
-    .pill-sticker.dark { background: var(--ink); color: var(--paper); }
-    .pill-sticker.yellow { background: var(--paper); color: var(--ink); }
-    .pill-sticker.red { background: var(--red); color: #FFF; }
-    .cover-year-wrap { position: relative; }
-    .cover-year {
-      font-family: "Arial Black", "Impact", sans-serif;
-      font-size: 164px;
-      font-weight: 900;
-      line-height: .82;
-      letter-spacing: -.05em;
-      color: rgba(255,253,247,.55);
-      -webkit-text-stroke: 2px rgba(44,34,30,.22);
-      margin-bottom: -18px;
-    }
-    .cover h1 {
-      margin: 0;
-      font-size: 68px;
-      font-weight: 900;
-      line-height: 1.04;
-      letter-spacing: -.03em;
-      color: var(--ink);
-      text-shadow: 4px 4px 0px #FFFDF7;
-    }
-    .cover h1 span {
-      color: var(--red);
-      text-shadow: 4px 4px 0px var(--ink);
-    }
-    .cover-sub {
-      margin: 24px 0 0;
-      max-width: 560px;
-      padding: 14px 18px;
-      background: var(--white);
-      border: var(--border-lg);
-      box-shadow: var(--shadow);
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 1.65;
-    }
-    .cover-ball {
-      position: absolute;
-      right: 24px;
-      top: 195px;
-      width: 210px;
-      height: 210px;
-      opacity: .16;
-      z-index: 1;
-      transform: rotate(18deg);
-    }
-    .cover-ball svg {
-      width: 100%;
-      height: 100%;
-      fill: none;
-      stroke: var(--ink);
-      stroke-width: 5;
-    }
-    .cover-ticket-strip {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border: var(--border-lg);
-      background: var(--white);
-      box-shadow: 6px 6px 0px var(--ink);
-    }
-    .ct-item {
-      padding: 18px 10px;
-      text-align: center;
-      border-right: 1.5px solid var(--ink);
-    }
-    .ct-item:last-child { border-right: 0; }
-    .ct-item.accent { background: var(--red); color: #FFF; }
-    .ct-val {
-      font-family: "Arial Black", sans-serif;
-      font-size: 32px;
-      font-weight: 900;
-      line-height: 1.05;
-    }
-    .ct-lbl {
-      margin-top: 6px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: .04em;
-    }
-    .cover-bottom {
-      position: relative;
-      z-index: 2;
-      display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      margin-top: 30px;
-      padding-top: 16px;
-      border-top: 2px solid var(--ink);
-    }
-    .barcode-box { display: flex; flex-direction: column; gap: 4px; }
-    .barcode-lines {
-      width: 150px;
-      height: 28px;
-      background: repeating-linear-gradient(
-        to right,
-        var(--ink) 0 2px, transparent 2px 5px,
-        var(--ink) 5px 9px, transparent 9px 11px,
-        var(--ink) 11px 12px, transparent 12px 16px,
-        var(--ink) 16px 20px, transparent 20px 23px
-      );
-    }
-    .barcode-box span {
-      font-family: Consolas, monospace;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .12em;
-    }
-    .cover-venues { text-align: right; }
-    .cover-venues b {
-      display: block;
-      font-size: 11px;
-      letter-spacing: .14em;
-      color: var(--red);
-      margin-bottom: 3px;
-    }
-    .cover-venues span {
-      font-size: 13px;
-      font-weight: 900;
-    }
-
-    /* ============================================================
-       02 年度总览 · 赛事记分牌 + 球馆入场券
-    ============================================================ */
-    .scoreboard {
-      background: #1F2421;
-      color: var(--paper);
-      border: var(--border-lg);
-      box-shadow: 6px 6px 0px var(--red);
-      padding: 18px 22px 22px;
-    }
-    .sb-top {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-      border-bottom: 1px dashed rgba(251,244,228,.28);
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: .14em;
-    }
-    .sb-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--red);
-    }
-    .sb-status {
-      margin-left: auto;
-      padding: 2px 8px;
-      background: var(--gold);
-      color: var(--ink);
-      font-size: 9.5px;
-      font-weight: 900;
-    }
-    .sb-main {
-      display: grid;
-      grid-template-columns: 220px 2px 1fr;
       gap: 20px;
-      align-items: center;
-    }
-    .sb-big { text-align: center; }
-    .sb-num {
-      font-family: "Arial Black", "Impact", sans-serif;
-      font-size: 112px;
-      font-weight: 900;
-      line-height: .88;
-      color: var(--gold);
-      text-shadow: 4px 4px 0px rgba(224,79,51,.55);
-    }
-    .sb-unit {
-      margin-top: 8px;
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: .18em;
-      color: rgba(251,244,228,.8);
-    }
-    .sb-divider {
-      width: 2px;
-      height: 120px;
-      background: repeating-linear-gradient(to bottom, rgba(251,244,228,.35) 0 6px, transparent 6px 12px);
-    }
-    .sb-side {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .sb-stat {
-      background: rgba(255,253,247,.07);
-      border: 1px solid rgba(251,244,228,.2);
-      padding: 12px 14px;
-    }
-    .sb-s-val {
-      font-family: "Arial Black", sans-serif;
-      font-size: 28px;
-      font-weight: 900;
-      color: #FFFDF7;
-      line-height: 1.05;
-    }
-    .sb-s-lbl {
-      margin-top: 4px;
-      font-size: 11px;
-      color: rgba(251,244,228,.75);
-      font-weight: 600;
     }
 
-    .ticket-stub {
+    .hero-card::after {
+      content: "🏐";
+      position: absolute;
+      right: -18px;
+      bottom: -28px;
+      font-size: 130px;
+      opacity: 0.14;
+      transform: rotate(-18deg);
+      pointer-events: none;
+    }
+
+    .hero-title-group h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--cocoa-dark);
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      user-select: none;
+    }
+
+    .hero-subtitle {
+      margin-top: 8px;
+      color: var(--cocoa-mid);
+      font-size: 0.98rem;
+      font-weight: 500;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      z-index: 1;
+    }
+
+    .pill-badge {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(6px);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--cocoa-dark);
+      border: 1.5px solid #F9E0A2;
+      box-shadow: 0 4px 12px rgba(212, 163, 89, 0.08);
+    }
+
+    .pill-badge span {
+      color: var(--honey-deep);
+    }
+
+    /* 指标网格 */
+    .stats-grid {
       display: grid;
-      grid-template-columns: 1fr 18px 156px;
-      margin-top: 20px;
-      background: var(--gold);
-      border: var(--border-lg);
-      box-shadow: var(--shadow);
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 18px;
+      margin-bottom: 32px;
     }
-    .ticket-left { padding: 18px 20px; }
-    .tk-tag {
-      display: inline-block;
-      background: var(--ink);
-      color: var(--gold);
-      font-size: 10px;
-      font-weight: 900;
-      padding: 3px 8px;
-      letter-spacing: .1em;
+
+    .stat-card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 22px 24px;
+      border: var(--border-warm);
+      box-shadow: var(--shadow-warm);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      overflow: hidden;
     }
-    .tk-title {
-      margin: 10px 0 12px;
-      font-size: 22px;
-      font-weight: 900;
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
     }
-    .tk-meta {
+
+    .stat-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--butter-light);
       display: flex;
-      gap: 16px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .ticket-perf {
-      border-left: 2px dashed var(--ink);
-      background: repeating-linear-gradient(to bottom, transparent 0 10px, rgba(44,34,30,.08) 10px 14px);
-    }
-    .ticket-right {
-      display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      padding: 14px 10px;
-      background: #FFFDF7;
-    }
-    .tk-off-num {
-      font-family: "Arial Black", sans-serif;
-      font-size: 42px;
-      font-weight: 900;
-      line-height: .95;
-      color: var(--red);
-    }
-    .tk-off-lbl {
-      font-size: 12px;
-      font-weight: 900;
-      margin: 4px 0 8px;
-    }
-    .tk-stamp {
-      border: 1.5px solid var(--red);
-      color: var(--red);
-      padding: 3px 7px;
-      font-size: 10px;
-      font-weight: 900;
-      line-height: 1.3;
+      font-size: 1.3rem;
+      margin-bottom: 12px;
     }
 
-    .zine-callout {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-top: 18px;
-      padding: 14px 18px;
-      background: var(--white);
-      border: var(--border);
-      box-shadow: var(--shadow-sm);
-    }
-    .zine-callout.coral { background: #FFF0EA; }
-    .zc-badge {
-      flex: none;
-      background: var(--red);
-      color: #FFF;
-      font-size: 11px;
-      font-weight: 900;
-      padding: 5px 10px;
-      letter-spacing: .06em;
-    }
-    .zine-callout p {
-      margin: 0;
-      font-size: 13px;
-      line-height: 1.55;
+    .stat-label {
+      font-size: 0.88rem;
+      color: var(--cocoa-light);
       font-weight: 600;
     }
 
-    /* ============================================================
-       03 接龙风云榜 · 领奖台 + 能量槽 + 获奖人视觉中心卡
-    ============================================================ */
-    .podium {
-      display: grid;
-      grid-template-columns: 1fr 1.12fr 1fr;
-      gap: 8px;
-      align-items: end;
-      margin-bottom: 14px;
-      padding-top: 8px;
-    }
-    .podium-step { text-align: center; }
-    .podium-crown {
-      font-size: 18px;
-      color: var(--gold);
-      line-height: 1;
-      margin-bottom: 2px;
-      text-shadow: 1px 1px 0 var(--ink);
-    }
-    .podium-name {
-      font-size: 14px;
-      font-weight: 900;
-      margin-bottom: 6px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .podium-step.gold .podium-name { font-size: 17px; color: var(--red); }
-    .podium-bar {
-      border: var(--border);
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 4px;
-    }
-    .podium-step.gold .podium-bar { height: 78px; background: var(--gold); }
-    .podium-step.silver .podium-bar { height: 60px; background: #DDE5EC; }
-    .podium-step.bronze .podium-bar { height: 50px; background: #EED0B5; }
-    .podium-rank {
-      font-family: "Arial Black", sans-serif;
-      font-size: 10px;
-      font-weight: 900;
-      opacity: .75;
-    }
-    .podium-count {
-      font-family: "Arial Black", sans-serif;
-      font-size: 20px;
-      font-weight: 900;
-      line-height: 1;
-    }
-    .podium-count small {
-      font-size: 10px;
-      margin-left: 2px;
-      font-family: "Microsoft YaHei", sans-serif;
-    }
-
-    .charge-list { display: flex; flex-direction: column; gap: 9px; }
-    .charge-row {
-      display: grid;
-      grid-template-columns: 28px 54px 1fr 44px;
-      gap: 6px;
-      align-items: center;
-      font-size: 12px;
-    }
-    .charge-rank {
-      font-family: Consolas, monospace;
-      font-size: 11px;
-      font-weight: 900;
-      color: var(--ink-soft);
-    }
-    .charge-name {
+    .stat-value {
+      font-size: 1.85rem;
       font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      color: var(--cocoa-dark);
+      margin: 4px 0;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
     }
-    .charge-track {
-      position: relative;
-      height: 14px;
-      border: 1.5px solid var(--ink);
-      background: var(--paper);
-      overflow: hidden;
-    }
-    .charge-fill {
-      height: 100%;
-      background: var(--red);
-    }
-    .charge-row.blue .charge-fill { background: var(--blue); }
-    .charge-ticks {
-      position: absolute;
-      inset: 0;
-      background: repeating-linear-gradient(
-        to right,
-        transparent 0 18%,
-        rgba(44,34,30,.28) 18% 20%
-      );
-    }
-    .charge-val { text-align: right; }
-    .charge-val b { font-size: 13px; font-weight: 900; }
-    .charge-val small { font-size: 9px; color: var(--ink-soft); margin-left: 1px; }
 
-    /* ---- 获奖人视觉中心卡 ---- */
-    .award-trio {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 16px;
+    .stat-value small {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--honey-deep);
     }
-    .hero-award {
-      position: relative;
-      border: var(--border);
-      box-shadow: var(--shadow);
-      padding: 16px 14px 14px;
-      background: var(--white);
+
+    .stat-desc {
+      font-size: 0.82rem;
+      color: var(--cocoa-mid);
+      background: var(--bg-warm);
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-top: 4px;
+    }
+
+    /* 板块标题 */
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--cocoa-dark);
+      margin: 34px 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 10px;
+      height: 24px;
+      background: linear-gradient(180deg, var(--honey-gold), var(--honey-deep));
+      border-radius: 999px;
+    }
+
+    /* 排行榜双栏布局 */
+    .boards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 22px;
+      margin-bottom: 24px;
+    }
+
+    .board-card {
+      background: var(--card-bg);
+      border-radius: 26px;
+      padding: 24px;
+      border: var(--border-warm);
+      box-shadow: var(--shadow-warm);
+    }
+
+    .board-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed #F9E7B8;
+    }
+
+    .board-header h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .board-tag {
+      font-size: 0.78rem;
+      background: var(--butter-light);
+      color: var(--honey-deep);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    /* 列表条目 */
+    .rank-list {
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-    }
-    .hero-award.gold { background: #FFF2C2; }
-    .hero-award.coral { background: #FFE3DA; }
-    .hero-award.teal { background: #DCF2EE; }
-    .hero-award.purple { background: #ECE5F7; }
-    .ha-badge {
-      background: var(--ink);
-      color: var(--gold);
-      font-size: 10px;
-      font-weight: 900;
-      padding: 3px 8px;
-      letter-spacing: .08em;
-    }
-    .ha-icon {
-      position: absolute;
-      right: 12px;
-      top: 10px;
-      font-size: 20px;
-    }
-    .ha-name {
-      margin-top: 12px;
-      font-size: 28px;
-      font-weight: 900;
-      line-height: 1.05;
-      color: var(--ink);
-      letter-spacing: -.02em;
-    }
-    .ha-role {
-      margin-top: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ink-soft);
-    }
-    .ha-metric {
-      margin-top: 10px;
-      padding: 3px 8px;
-      border: 1.5px solid var(--ink);
-      background: var(--white);
-      font-size: 12px;
-      font-weight: 900;
-      color: var(--red);
+      gap: 12px;
     }
 
-    .banner-quote {
+    .rank-item {
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-top: 16px;
-      padding: 14px 18px;
-      background: var(--ink);
-      color: var(--paper);
-      box-shadow: var(--shadow-sm);
+      background: var(--bg-cream);
+      padding: 10px 14px;
+      border-radius: 16px;
+      border: 1px solid #F9ECC8;
     }
-    .bq-mark {
-      display: grid;
-      place-items: center;
+
+    .rank-num {
       width: 28px;
       height: 28px;
-      background: var(--gold);
-      color: var(--ink);
-      font-family: "Arial Black", sans-serif;
-      font-size: 16px;
-      font-weight: 900;
-      flex: none;
-    }
-    .banner-quote p {
-      margin: 0;
-      font-size: 13.5px;
-      font-weight: 700;
-      line-height: 1.5;
-    }
-    .banner-quote b { color: var(--gold); }
-
-    /* ============================================================
-       04 外挂召唤师
-    ============================================================ */
-    .summoner-trio {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-    .summoner-tile {
-      border: var(--border);
-      box-shadow: var(--shadow);
-      padding: 16px;
-      background: var(--white);
-    }
-    .summoner-tile.fire { background: #FFE6DD; }
-    .summoner-tile.gold { background: #FFF2C2; }
-    .summoner-tile.teal { background: #DCF2EE; }
-    .st-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-    }
-    .st-chip {
-      background: var(--ink);
-      color: var(--paper);
-      font-size: 9.5px;
+      border-radius: 10px;
+      background: #F4E6C3;
+      color: var(--cocoa-mid);
       font-weight: 800;
-      padding: 3px 6px;
-    }
-    .st-count {
-      font-family: "Arial Black", sans-serif;
-      font-size: 38px;
-      font-weight: 900;
-      line-height: .9;
-      color: var(--red);
-    }
-    .st-count small {
-      font-size: 12px;
-      color: var(--ink);
-      font-family: "Microsoft YaHei", sans-serif;
-      margin-left: 1px;
-    }
-    .st-name {
-      margin-top: 12px;
-      font-size: 28px;
-      font-weight: 900;
-      line-height: 1.05;
-    }
-    .st-role {
-      margin-top: 5px;
-      font-size: 12px;
-      font-weight: 900;
-      color: var(--blue);
-    }
-    .st-desc {
-      margin: 6px 0 0;
-      font-size: 11.5px;
-      line-height: 1.5;
-      color: var(--ink-soft);
-    }
-
-    .guest-wall {
+      font-size: 0.85rem;
       display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-      padding: 16px;
-      background: var(--white);
-      border: var(--border);
-      box-shadow: var(--shadow-sm);
-    }
-    .guest-sticker {
-      display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 11px;
-      border: 1.5px solid var(--ink);
-      background: var(--paper);
-      box-shadow: 2px 2px 0 var(--ink);
-      font-size: 12px;
-    }
-    .guest-sticker b { font-weight: 900; }
-    .guest-sticker span {
-      background: var(--gold);
-      padding: 1px 5px;
-      font-size: 10px;
-      font-weight: 900;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
-    .proxy-box {
-      display: grid;
-      grid-template-columns: 190px 1fr;
-      gap: 16px;
-      align-items: center;
-      margin-top: 18px;
-      padding: 18px;
-      background: var(--gold);
-      border: var(--border-lg);
-      box-shadow: var(--shadow);
-    }
-    .pb-badge {
-      display: inline-block;
-      background: var(--red);
+    .rank-item:nth-child(1) .rank-num {
+      background: linear-gradient(135deg, #FFD54F, #F39C12);
       color: #FFF;
-      font-size: 10px;
-      font-weight: 900;
-      padding: 3px 8px;
+      box-shadow: 0 3px 8px rgba(243, 156, 18, 0.3);
     }
-    .pb-left h3 { margin: 8px 0 4px; font-size: 20px; font-weight: 900; }
-    .pb-left p { margin: 0; font-size: 11.5px; line-height: 1.45; }
-    .pb-right {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+    .rank-item:nth-child(2) .rank-num {
+      background: linear-gradient(135deg, #F8C471, #E67E22);
+      color: #FFF;
     }
-    .proxy-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 12px;
-      background: var(--white);
-      border: var(--border);
-      box-shadow: 2px 2px 0 var(--ink);
-      font-size: 13px;
-    }
-    .proxy-pill b { font-weight: 900; }
-    .proxy-pill span {
-      color: var(--red);
-      font-weight: 900;
-      font-size: 12px;
+    .rank-item:nth-child(3) .rank-num {
+      background: linear-gradient(135deg, #FAD7A0, #D68910);
+      color: #FFF;
     }
 
-    /* ============================================================
-       05 鸽子图鉴 · 黄牌通缉令 + 秒表
-    ============================================================ */
-    .pigeon-hero-pair {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 16px;
+    .rank-info {
+      flex: 1;
+      min-width: 0;
     }
-    .stopwatch-card {
-      padding: 16px 20px;
-      background: var(--gold);
-      border: var(--border-lg);
-      box-shadow: var(--shadow);
-    }
-    .stopwatch-card.dark {
-      background: var(--ink);
-      color: var(--paper);
-      box-shadow: 4px 4px 0 var(--red);
-    }
-    .sw-label {
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: .12em;
-    }
-    .stopwatch-card.dark .sw-label { color: var(--gold); }
-    .sw-time {
-      margin: 6px 0;
-      font-family: "Arial Black", "Impact", sans-serif;
-      font-size: 56px;
-      font-weight: 900;
-      line-height: .95;
-      color: var(--red);
-    }
-    .stopwatch-card.dark .sw-time { color: var(--gold); }
-    .sw-time small {
-      font-size: 18px;
-      margin-left: 4px;
-      font-family: "Microsoft YaHei", sans-serif;
-      color: var(--ink);
-    }
-    .stopwatch-card.dark .sw-time small { color: var(--paper); }
-    .sw-who { font-size: 13px; font-weight: 700; }
-    .sw-who b { font-size: 16px; font-weight: 900; }
 
-    .wanted-list { display: flex; flex-direction: column; gap: 8px; }
-    .wanted-row {
-      display: grid;
-      grid-template-columns: 26px 1fr auto;
-      gap: 8px;
-      align-items: center;
-      padding: 9px 10px;
-      border: 1.5px solid var(--ink);
-      background: var(--paper);
-    }
-    .wr-badge {
-      font-family: "Arial Black", sans-serif;
-      font-size: 11px;
-      font-weight: 900;
-      color: var(--red);
-    }
-    .wr-name { font-size: 14px; font-weight: 900; }
-    .wr-ev {
-      font-size: 10px;
-      color: var(--ink-soft);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 155px;
-    }
-    .wr-clock {
-      background: var(--ink);
-      color: var(--gold);
-      font-family: Consolas, "Microsoft YaHei", sans-serif;
-      font-size: 11px;
-      font-weight: 900;
-      padding: 3px 7px;
-      white-space: nowrap;
-    }
-    .wanted-row.late .wr-clock { background: var(--red); color: #FFF; }
-
-    .yellow-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr 1fr;
-      gap: 12px;
-    }
-    .yellow-card {
-      border: var(--border-lg);
-      box-shadow: var(--shadow);
-      padding: 14px;
-      background: var(--white);
-    }
-    .yellow-card.primary { background: #FFD84D; }
-    .yellow-card.secondary { background: #FFE6DD; }
-    .yellow-card.note { background: #EFEAE0; }
-    .yc-top {
+    .rank-top-line {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
-    }
-    .yc-ev {
-      font-family: "Arial Black", sans-serif;
-      font-size: 12px;
-      font-weight: 900;
-      background: var(--ink);
-      color: var(--paper);
-      padding: 2px 7px;
-    }
-    .yc-tag {
-      font-size: 9.5px;
-      font-weight: 900;
-      color: var(--red);
-    }
-    .yc-big {
-      margin: 10px 0 6px;
-      font-size: 20px;
-      font-weight: 900;
-    }
-    .yc-members {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink-soft);
-      line-height: 1.45;
-    }
-
-    /* ============================================================
-       06 球场羁绊
-    ============================================================ */
-    .vs-highlight {
-      background: var(--red);
-      color: #FFF;
-      border: var(--border-lg);
-      box-shadow: var(--shadow);
-      padding: 18px 22px;
-      margin-bottom: 16px;
-      text-align: center;
-    }
-    .vsh-tag {
-      display: inline-block;
-      background: var(--ink);
-      color: var(--gold);
-      font-size: 10px;
-      font-weight: 900;
-      padding: 3px 10px;
-      letter-spacing: .12em;
-    }
-    .vsh-pair {
-      margin: 8px 0 6px;
-      font-size: 38px;
-      font-weight: 900;
-      letter-spacing: .04em;
-      text-shadow: 3px 3px 0 var(--ink);
-    }
-    .vsh-pair span { color: var(--gold); margin: 0 8px; }
-    .vsh-sub { font-size: 13px; font-weight: 700; }
-    .vsh-sub b { color: var(--gold); font-size: 15px; }
-
-    .vs-list { display: flex; flex-direction: column; gap: 9px; }
-    .vs-card {
-      display: grid;
-      grid-template-columns: 26px 1fr 48px;
-      gap: 8px;
-      align-items: center;
-      padding: 8px 10px;
-      border: 1.5px solid var(--ink);
-      background: var(--paper);
-    }
-    .vs-rank {
-      font-family: "Arial Black", sans-serif;
-      font-size: 11px;
-      color: var(--blue);
-    }
-    .vs-pair {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
       margin-bottom: 5px;
     }
-    .vs-p { font-weight: 900; }
-    .vs-link { font-size: 9.5px; color: var(--ink-soft); font-weight: 700; }
-    .vs-meter {
-      height: 7px;
-      border: 1px solid var(--ink);
-      background: var(--white);
-    }
-    .vs-fill { height: 100%; background: var(--blue); }
-    .vs-pct {
-      text-align: right;
-      font-family: "Arial Black", sans-serif;
-      font-size: 12px;
-      color: var(--red);
+
+    .rank-name {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--cocoa-dark);
     }
 
-    .miss-list { display: flex; flex-direction: column; gap: 9px; }
-    .miss-card {
-      padding: 11px 12px;
-      border: 1.5px solid var(--ink);
-      background: var(--paper);
-    }
-    .mc-names { font-size: 13px; font-weight: 900; }
-    .mc-names span { color: var(--red); margin: 0 4px; }
-    .mc-stat { margin-top: 4px; font-size: 11px; font-weight: 800; color: var(--blue); }
-    .miss-note {
-      margin-top: 10px;
-      padding: 8px 10px;
-      background: #FFF2C2;
-      border: 1px dashed var(--ink);
-      font-size: 10.5px;
-      line-height: 1.45;
+    .rank-score {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--honey-deep);
     }
 
-    .hg-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .hg-card {
-      display: grid;
-      grid-template-columns: 1fr 24px 1fr;
-      align-items: center;
-      gap: 6px;
-      padding: 12px 14px;
-      background: var(--white);
-      border: var(--border);
-      box-shadow: var(--shadow-sm);
-    }
-    .hg-role {
-      display: block;
-      font-size: 9px;
-      font-weight: 900;
-      color: var(--ink-soft);
-      letter-spacing: .06em;
-    }
-    .hg-host b, .hg-guard b {
-      display: block;
-      font-size: 16px;
-      font-weight: 900;
-      margin: 2px 0;
-    }
-    .hg-guard b { color: var(--red); }
-    .hg-host small, .hg-guard small { font-size: 10px; color: var(--ink-soft); }
-    .hg-arrow {
-      text-align: center;
-      font-size: 16px;
-      font-weight: 900;
-      color: var(--blue);
-    }
-    .hg-guard { text-align: right; }
-
-    /* ============================================================
-       07 群聊生态 · 深海声呐潜水艇榜
-    ============================================================ */
-    .chat-quad {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    .chat-quad .ha-name { font-size: 24px; }
-    .chat-quad .hero-award { padding: 14px 12px; }
-
-    .sonar-panel {
-      position: relative;
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #F5E9C9;
+      border-radius: 999px;
       overflow: hidden;
-      background: #14323F;
-      color: #E8F6F8;
-      border: var(--border-lg);
-      box-shadow: 6px 6px 0 var(--teal);
-      padding: 20px;
     }
-    .sonar-grid-bg {
-      position: absolute;
-      inset: 0;
-      background-image:
-        radial-gradient(circle at 82% 28%, rgba(74, 214, 198, .22) 0 46px, transparent 47px),
-        radial-gradient(circle at 82% 28%, rgba(74, 214, 198, .15) 0 92px, transparent 93px),
-        radial-gradient(circle at 82% 28%, rgba(74, 214, 198, .09) 0 140px, transparent 141px);
-      pointer-events: none;
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--butter-mid), var(--honey-gold));
+      border-radius: 999px;
     }
-    .sonar-head {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      padding-bottom: 14px;
-      margin-bottom: 14px;
-      border-bottom: 1px dashed rgba(232,246,248,.3);
-    }
-    .sonar-tag {
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: .12em;
-      color: #5EEAD4;
-    }
-    .sonar-head h3 {
-      margin: 4px 0 0;
-      font-size: 22px;
-      font-weight: 900;
-    }
-    .sonar-hero {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 14px;
-      background: rgba(94, 234, 212, .14);
-      border: 1.5px solid #5EEAD4;
-    }
-    .sh-name { font-size: 36px; line-height: 1; }
-    .sh-desc { font-size: 11.5px; line-height: 1.45; }
-    .sh-desc b { color: #5EEAD4; font-size: 14px; }
-    .sonar-list {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .sonar-row {
+
+    /* 铁人榜双列紧凑网格 */
+    .iron-grid {
       display: grid;
-      grid-template-columns: 12px 130px 90px 1fr;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
       gap: 10px;
-      align-items: center;
+    }
+
+    .iron-item {
+      background: var(--bg-cream);
+      border: 1.5px solid #F9ECC8;
+      border-radius: 16px;
       padding: 10px 12px;
-      background: rgba(255,255,255,.06);
-      border: 1px solid rgba(232,246,248,.22);
-      font-size: 12px;
-    }
-    .sonar-row.top-sub {
-      background: rgba(94, 234, 212, .18);
-      border-color: #5EEAD4;
-    }
-    .sr-ping {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #5EEAD4;
-    }
-    .sr-name b { font-size: 14px; }
-    .sr-badge {
-      margin-left: 6px;
-      padding: 1px 5px;
-      background: var(--gold);
-      color: var(--ink);
-      font-size: 9px;
-      font-weight: 900;
-    }
-    .sr-msg { text-align: right; color: #BCEBE5; }
-    .sr-msg b { color: #FFF; }
-    .micro-note {
-      margin-top: 12px;
-      text-align: center;
-      font-size: 11px;
-      color: var(--ink-soft);
-    }
-
-    /* ============================================================
-       08 热词贴纸墙 & 仿真微信气泡
-    ============================================================ */
-    .sticker-bomb {
-      position: relative;
-      background: var(--ink);
-      border: var(--border-lg);
-      box-shadow: var(--shadow);
-      padding: 28px 18px 20px;
-    }
-    .sb-corner {
-      position: absolute;
-      left: 12px;
-      top: 8px;
-      font-family: Consolas, monospace;
-      font-size: 9.5px;
-      font-weight: 800;
-      letter-spacing: .12em;
-      color: var(--gold);
-    }
-    .bomb-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 12px 14px;
-    }
-    .bomb-sticker {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 6px;
-      padding: 7px 14px;
-      border: 2px solid var(--ink);
-      box-shadow: 3px 3px 0 rgba(255,253,247,.32);
-      font-weight: 900;
-    }
-    .bomb-sticker span {
-      font-family: "Arial Black", sans-serif;
-      font-size: 12px;
-      opacity: .8;
-    }
-    .bomb-sticker.s-xl { font-size: 32px; padding: 10px 20px; }
-    .bomb-sticker.s-xl span { font-size: 16px; }
-    .bomb-sticker.s-lg { font-size: 24px; padding: 8px 16px; }
-    .bomb-sticker.s-md { font-size: 18px; }
-    .bomb-sticker.s-sm { font-size: 15px; }
-    .bomb-sticker.s-xs { font-size: 13px; padding: 5px 11px; }
-    .bomb-sticker.s-red { background: var(--red); color: #FFF; }
-    .bomb-sticker.s-gold { background: var(--gold); color: var(--ink); }
-    .bomb-sticker.s-blue { background: #93C5FD; color: var(--ink); }
-    .bomb-sticker.s-teal { background: #5EEAD4; color: var(--ink); }
-    .bomb-sticker.s-purple { background: #DDD6FE; color: var(--ink); }
-    .bomb-sticker.s-coral { background: #FDBA74; color: var(--ink); }
-    .bomb-sticker.s-cream { background: var(--paper); color: var(--ink); }
-
-    .wx-window {
-      border: var(--border-lg);
-      box-shadow: var(--shadow);
-      background: #EDEDED;
-      overflow: hidden;
-    }
-    .wx-titlebar {
-      display: flex;
-      justify-content: space-between;
-      padding: 8px 14px;
-      background: #E2E2E2;
-      border-bottom: 1px solid #C8C8C8;
-      font-size: 12px;
-      font-weight: 800;
-    }
-    .wx-stream {
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-    .wx-row {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-    }
-    .wx-row.right { flex-direction: row-reverse; }
-    .wx-avatar {
-      width: 34px;
-      height: 34px;
-      flex: none;
-      display: grid;
-      place-items: center;
-      border: 1.5px solid var(--ink);
-      background: var(--gold);
-      font-size: 14px;
-      font-weight: 900;
-    }
-    .wx-row.right .wx-avatar { background: var(--red); color: #FFF; }
-    .wx-content { max-width: 82%; }
-    .wx-row.right .wx-content { text-align: right; }
-    .wx-meta {
-      font-size: 10px;
-      color: #6B6B6B;
-      margin-bottom: 3px;
-    }
-    .wx-meta em {
-      font-style: normal;
-      background: var(--ink);
-      color: var(--gold);
-      padding: 1px 5px;
-      font-weight: 700;
-    }
-    .wx-bubble {
-      display: inline-block;
-      text-align: left;
-      padding: 9px 13px;
-      border: 1.5px solid var(--ink);
-      background: #FFFFFF;
-      box-shadow: 2px 2px 0 var(--ink);
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1.45;
-    }
-    .wx-row.right .wx-bubble { background: #95EC69; }
-
-    /* ============================================================
-       09 非打球回忆录 · 拍立得相纸 Polaroid
-    ============================================================ */
-    .film-strip {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 8px 14px;
-      margin-bottom: 18px;
-      background: var(--ink);
-      color: var(--gold);
-      font-family: Consolas, monospace;
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: .1em;
-    }
-    .film-holes {
-      width: 64px;
-      height: 10px;
-      background: repeating-linear-gradient(to right, var(--paper) 0 8px, transparent 8px 16px);
-    }
-    .polaroid-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-      padding: 4px 6px;
-    }
-    .polaroid {
-      position: relative;
-      background: #FFFDF7;
-      border: var(--border);
-      box-shadow: 5px 5px 0 var(--ink);
-      padding: 12px 12px 16px;
-    }
-    .pol-tape {
-      position: absolute;
-      left: 50%;
-      top: -9px;
-      width: 66px;
-      height: 16px;
-      transform: translateX(-50%) rotate(-2deg);
-      background: rgba(242, 183, 5, .72);
-      border: 1px solid rgba(44,34,30,.28);
-    }
-    .pol-photo {
-      position: relative;
-      height: 112px;
-      border: 1.5px solid var(--ink);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: #FFF2C2;
-    }
-    .polaroid.p-coral .pol-photo { background: #FFDCD0; }
-    .polaroid.p-teal .pol-photo { background: #D2F1EC; }
-    .polaroid.p-blue .pol-photo { background: #DCE8F8; }
-    .pol-date {
-      position: absolute;
-      left: 8px;
-      top: 6px;
-      font-family: Consolas, monospace;
-      font-size: 10px;
-      font-weight: 900;
-      background: var(--ink);
-      color: var(--paper);
-      padding: 2px 6px;
-    }
-    .pol-emoji { font-size: 40px; line-height: 1; }
-    .pol-tag {
-      margin-top: 6px;
-      font-size: 10.5px;
-      font-weight: 900;
-      letter-spacing: .06em;
-    }
-    .pol-caption h3 {
-      margin: 10px 0 4px;
-      font-size: 15px;
-      font-weight: 900;
-    }
-    .pol-caption p {
-      margin: 0;
-      font-size: 11.5px;
-      color: var(--ink-soft);
-      line-height: 1.4;
-    }
-
-    /* ============================================================
-       10 全员球星卡墙 · 5 大主题配色
-    ============================================================ */
-    .rarity-bar {
-      display: flex;
-      flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 14px;
+      white-space: nowrap;
     }
-    .rarity-pill {
-      padding: 4px 10px;
-      border: 1.5px solid var(--ink);
-      font-size: 10.5px;
-      font-weight: 900;
-      box-shadow: 2px 2px 0 var(--ink);
-    }
-    .rarity-pill.legend { background: #3D2B56; color: #F9D45C; }
-    .rarity-pill.fire { background: #FFE2D6; color: #A62B17; }
-    .rarity-pill.stealth { background: #193A47; color: #7EE8DC; }
-    .rarity-pill.meme { background: #FFF0B3; color: #2C221E; }
-    .rarity-pill.ssr { background: #F5E6FF; color: #6B21A8; }
 
-    .medal-wall {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 11px;
-    }
-    .medal-card {
-      border: var(--border);
-      box-shadow: var(--shadow-sm);
-      padding: 12px 13px 11px;
+    .iron-left {
       display: flex;
-      flex-direction: column;
-      background: var(--white);
+      align-items: center;
+      gap: 8px;
     }
-    .mc-top {
+
+    .iron-badge {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--cocoa-light);
+    }
+
+    .iron-item:nth-child(1) {
+      background: #FFF7DC;
+      border-color: var(--honey-gold);
+    }
+
+    .iron-count {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--honey-deep);
+      background: var(--butter-light);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .iron-note {
+      margin-top: 16px;
+      background: var(--bg-warm);
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-size: 0.85rem;
+      color: var(--cocoa-mid);
+    }
+
+    /* 秒接榜卡片 */
+    .speed-card {
+      background: var(--bg-cream);
+      border: 1.5px solid #F9ECC8;
+      border-radius: 18px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+    }
+
+    .speed-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .speed-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
       margin-bottom: 6px;
     }
-    .mc-code {
-      font-family: Consolas, monospace;
-      font-size: 9px;
-      font-weight: 900;
-      padding: 2px 6px;
-      letter-spacing: .06em;
-    }
-    .mc-icon { font-size: 16px; line-height: 1; }
-    .mc-player {
-      font-size: 20px;
-      font-weight: 900;
-      line-height: 1.1;
-      letter-spacing: -.01em;
-    }
-    .mc-title {
-      margin: 4px 0 6px;
-      font-size: 12.5px;
-      font-weight: 900;
-    }
-    .mc-verdict {
-      margin: 0;
-      font-size: 10.5px;
-      line-height: 1.5;
-      flex: 1;
-    }
-    .mc-stats {
+
+    .speed-name {
+      font-weight: 800;
+      font-size: 1rem;
       display: flex;
-      gap: 12px;
-      margin-top: 9px;
-      padding-top: 7px;
-      border-top: 1px dashed rgba(44,34,30,.28);
-      font-size: 10px;
+      align-items: center;
+      gap: 8px;
     }
 
-    /* 5 种主题卡配色 */
-    .medal-card.legend {
-      background: #2C213D;
-      color: #FBF4E4;
-      box-shadow: 3px 3px 0 var(--gold);
+    .speed-highlight {
+      background: linear-gradient(90deg, #FFF0B8, #FFE082);
+      color: var(--cocoa-dark);
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 3px 10px;
+      border-radius: 999px;
     }
-    .medal-card.legend .mc-code { background: var(--gold); color: var(--ink); }
-    .medal-card.legend .mc-player { color: #FFF; }
-    .medal-card.legend .mc-title { color: #F9D45C; }
-    .medal-card.legend .mc-verdict { color: #DDD3EA; }
-    .medal-card.legend .mc-stats { border-top-color: rgba(249,212,92,.35); color: #DDD3EA; }
 
-    .medal-card.fire { background: #FFF2EC; }
-    .medal-card.fire .mc-code { background: var(--red); color: #FFF; }
-    .medal-card.fire .mc-title { color: #C2361F; }
-
-    .medal-card.stealth {
-      background: #173440;
-      color: #E8F6F8;
-      box-shadow: 3px 3px 0 var(--teal);
+    .speed-meta {
+      font-size: 0.82rem;
+      color: var(--cocoa-mid);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
     }
-    .medal-card.stealth .mc-code { background: #5EEAD4; color: var(--ink); }
-    .medal-card.stealth .mc-title { color: #7EE8DC; }
-    .medal-card.stealth .mc-verdict { color: #C5E4E8; }
-    .medal-card.stealth .mc-stats { border-top-color: rgba(94,234,212,.35); color: #C5E4E8; }
 
-    .medal-card.meme { background: #FFF5C8; }
-    .medal-card.meme .mc-code { background: var(--ink); color: var(--gold); }
-    .medal-card.meme .mc-title { color: #B45309; }
-
-    .medal-card.ssr {
-      background: linear-gradient(135deg, #FBF0FF 0%, #FFEAF3 100%);
-      box-shadow: 3px 3px 0 #7C3AED;
+    .speed-meta span strong {
+      color: var(--cocoa-dark);
     }
-    .medal-card.ssr .mc-code { background: #7C3AED; color: #FFF; }
-    .medal-card.ssr .mc-title { color: #6D28D9; }
 
-    .medal-card.ssr:last-child {
-      grid-column: span 2;
-      background: linear-gradient(120deg, #F8ECFF 0%, #FFE8F2 55%, #FFF4CC 100%);
-      border-width: 2px;
-      box-shadow: 4px 4px 0 #7C3AED;
+    /* 鸽子时间轴 */
+    .pigeon-log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
-    .wall-outro {
+
+    .pigeon-log-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--bg-cream);
+      border-radius: 16px;
+      border: 1px solid #F9ECC8;
+      font-size: 0.88rem;
+    }
+
+    .pigeon-date-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--cocoa-dark);
+    }
+
+    .date-tag {
+      background: var(--butter-light);
+      color: var(--cocoa-mid);
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+    }
+
+    .pigeon-names {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pigeon-chip {
+      background: var(--peach-soft);
+      color: var(--peach-text);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* 接龙明细表 & 筛选器 */
+    .table-card {
+      background: var(--card-bg);
+      border-radius: 28px;
+      padding: 26px;
+      border: var(--border-warm);
+      box-shadow: var(--shadow-warm);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .filter-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      border: 1.5px solid #F4DC9B;
+      background: var(--bg-cream);
+      color: var(--cocoa-mid);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      background: var(--butter-light);
+    }
+
+    .filter-btn.active {
+      background: var(--honey-gold);
+      border-color: var(--honey-gold);
+      color: #FFFFFF;
+      box-shadow: 0 4px 10px rgba(245, 176, 65, 0.3);
+    }
+
+    .search-input {
+      border: 1.5px solid #F4DC9B;
+      background: var(--bg-cream);
+      color: var(--cocoa-dark);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      outline: none;
+      min-width: 220px;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--honey-gold);
+      background: #FFF;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 18px;
+      border: 1.5px solid #F9E7B8;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 0.92rem;
+    }
+
+    thead {
+      background: #FFF5D6;
+    }
+
+    th {
+      text-align: left;
+      padding: 14px 16px;
+      font-weight: 800;
+      color: var(--cocoa-dark);
+      font-size: 0.86rem;
+      border-bottom: 2px solid #F9E7B8;
+    }
+
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #FBF0D4;
+      color: var(--cocoa-dark);
+    }
+
+    tbody tr:hover {
+      background-color: #FFFDF4;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .initiator-chip {
+      display: inline-block;
+      background: var(--butter-light);
+      color: var(--cocoa-dark);
+      font-weight: 700;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+    }
+
+    .initiator-chip.bobo {
+      background: #FFE8A3;
+      color: #B75D0D;
+    }
+
+    .status-ok {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--mint-soft);
+      color: var(--mint-text);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .status-no {
+      display: inline-block;
+      color: var(--cocoa-light);
+      font-size: 0.82rem;
+    }
+
+    .pigeon-badge {
+      display: inline-block;
+      background: var(--peach-soft);
+      color: var(--peach-text);
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+
+    .count-ratio {
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .count-ratio small {
+      color: var(--cocoa-light);
+      font-weight: 600;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 36px;
+      color: var(--cocoa-light);
+      font-size: 0.85rem;
+    }
+
+    /* 隐形低调更新入口（不影响截图观感） */
+    .stealth-bar {
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    .stealth-trigger {
+      background: none;
+      border: none;
+      color: var(--cocoa-light);
+      font-size: 11px;
+      opacity: 0.42;
+      cursor: pointer;
+      padding: 4px 12px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .stealth-trigger:hover {
+      opacity: 0.95;
+      color: var(--honey-deep);
+      background: var(--butter-light);
+    }
+
+    /* 导入弹窗 */
+    .import-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 53, 37, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .import-modal.open {
+      display: flex;
+    }
+
+    .import-dialog {
+      width: 100%;
+      max-width: 680px;
+      background: var(--card-bg);
+      border-radius: 26px;
+      border: 2px solid #F9E7B8;
+      box-shadow: 0 20px 50px rgba(74, 53, 37, 0.22);
+      padding: 24px;
+    }
+
+    .import-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 18px;
-      padding: 15px 20px;
-      background: var(--ink);
-      color: var(--paper);
-      box-shadow: var(--shadow);
+      margin-bottom: 10px;
     }
-    .wall-outro b {
-      font-family: "Arial Black", sans-serif;
-      font-size: 13px;
-      color: var(--gold);
-      letter-spacing: .1em;
+
+    .import-header h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--cocoa-dark);
     }
-    .wall-outro span {
-      font-size: 14px;
-      font-weight: 900;
+
+    .import-close {
+      border: none;
+      background: var(--bg-warm);
+      color: var(--cocoa-mid);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .import-tip {
+      font-size: 0.84rem;
+      color: var(--cocoa-mid);
+      margin-bottom: 12px;
+    }
+
+    .import-textarea {
+      width: 100%;
+      height: 240px;
+      border: 1.5px solid #F4DC9B;
+      background: var(--bg-cream);
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--cocoa-dark);
+      resize: vertical;
+      outline: none;
+    }
+
+    .import-textarea:focus {
+      border-color: var(--honey-gold);
+      background: #FFF;
+    }
+
+    .import-status {
+      min-height: 20px;
+      font-size: 0.82rem;
+      margin-top: 8px;
+      color: var(--mint-text);
+      font-weight: 600;
+    }
+
+    .import-status.error {
+      color: var(--peach-text);
+    }
+
+    .import-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .modal-btn {
+      border: 1.5px solid #F4DC9B;
+      background: var(--bg-cream);
+      color: var(--cocoa-mid);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .modal-btn:hover {
+      background: var(--butter-light);
+    }
+
+    .modal-btn.primary {
+      background: var(--honey-gold);
+      border-color: var(--honey-gold);
+      color: #FFF;
+    }
+
+    .modal-btn.primary:hover {
+      background: var(--honey-deep);
+      border-color: var(--honey-deep);
+    }
+
+    @media (max-width: 640px) {
+      .hero-card {
+        padding: 26px 20px;
+      }
+      .hero-title-group h1 {
+        font-size: 1.55rem;
+      }
+      .boards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .dashboard-action-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 12px 24px;
+      background: rgba(255, 253, 246, 0.94);
+      border-bottom: 2px solid #f3dfae;
+      box-shadow: 0 8px 24px rgba(112, 79, 33, 0.10);
+      backdrop-filter: blur(14px);
+    }
+
+    .dashboard-action-title {
+      color: var(--cocoa-dark);
+      font-size: 1rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .dashboard-action-buttons {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .dashboard-action-btn {
+      border: 2px solid #efd58f;
+      border-radius: 999px;
+      padding: 8px 14px;
+      background: #fffaf0;
+      color: var(--cocoa-dark);
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .dashboard-action-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(191, 142, 51, 0.18);
+      background: #fff3cd;
+    }
+
+    .dashboard-action-btn.primary {
+      color: #ffffff;
+      border-color: var(--honey-deep);
+      background: linear-gradient(135deg, var(--honey-gold), var(--honey-deep));
+    }
+
+    .dashboard-action-status {
+      min-height: 1.2em;
+      color: var(--cocoa-mid);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .online-wait-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(74, 53, 37, 0.42);
+      backdrop-filter: blur(6px);
+    }
+
+    .online-wait-overlay[hidden] {
+      display: none;
+    }
+
+    .online-wait-card {
+      width: min(420px, calc(100vw - 40px));
+      padding: 28px 30px;
+      border: 2px solid #f1d991;
+      border-radius: 22px;
+      background: #fffdf6;
+      color: var(--cocoa-dark);
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(74, 53, 37, 0.24);
+    }
+
+    .online-wait-card h3 {
+      margin-bottom: 8px;
+      font-size: 1.25rem;
+    }
+
+    .online-wait-card p {
+      color: var(--cocoa-mid);
+      line-height: 1.65;
     }
 
     @media print {
-      html, body { background: white; }
-      .export-card + .export-card { margin-top: 0; }
+      .stealth-bar,
+      .import-modal,
+      .dashboard-action-bar {
+        display: none !important;
+      }
     }
-    html.scale-2 body { zoom: 2; }
-    </style>
+
+    .annual-report-entry {
+      position: fixed;
+      right: clamp(14px, 2vw, 28px);
+      bottom: max(18px, env(safe-area-inset-bottom));
+      z-index: 1400;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      width: min(292px, calc(100vw - 28px));
+      height: 85px;
+      padding: 13px 15px 13px 13px;
+      border: 1px solid rgba(255, 236, 190, 0.72);
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(255, 210, 120, 0.34), transparent 42%),
+        linear-gradient(145deg, #493323, #704b2f 62%, #9d6635);
+      color: #fff8e8;
+      text-align: left;
+      box-shadow: 0 16px 38px rgba(74, 53, 37, 0.28);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .annual-report-entry:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 44px rgba(74, 53, 37, 0.34);
+    }
+
+    .annual-report-entry:focus-visible,
+    .annual-report-close:focus-visible {
+      outline: 3px solid #f5b041;
+      outline-offset: 3px;
+    }
+
+    .annual-report-entry-year {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border: 1px solid rgba(255, 239, 198, 0.46);
+      border-radius: 17px;
+      background: rgba(255, 248, 226, 0.12);
+      color: #ffe4a6;
+      font-size: 0.92rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+
+    .annual-report-entry-copy {
+      display: grid;
+      min-width: 0;
+      gap: 3px;
+    }
+
+    .annual-report-entry-kicker {
+      color: #f8d58d;
+      font-size: 0.67rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+    }
+
+    .annual-report-entry-title {
+      overflow: hidden;
+      font-size: 0.98rem;
+      font-weight: 900;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .annual-report-entry-arrow {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #ffe4a6;
+      color: #5a3a24;
+      font-weight: 900;
+    }
+
+    .annual-report-dialog {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      background: #17100b;
+    }
+
+    .annual-report-dialog::backdrop {
+      background: rgba(23, 16, 11, 0.82);
+    }
+
+    .annual-report-shell {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      width: 100%;
+      height: 100%;
+    }
+
+    .annual-report-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 56px;
+      padding: 9px max(18px, env(safe-area-inset-right)) 9px max(18px, env(safe-area-inset-left));
+      border-bottom: 1px solid rgba(139, 91, 42, 0.22);
+      background: linear-gradient(90deg, #fff8e1, #f7e1a8);
+      color: #4a3525;
+    }
+
+    .annual-report-toolbar strong {
+      overflow: hidden;
+      font-size: 0.96rem;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .annual-report-close {
+      flex: 0 0 auto;
+      border: 1px solid #dfbd72;
+      border-radius: 999px;
+      padding: 8px 15px;
+      background: #fffaf0;
+      color: #5b3e27;
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .annual-report-frame {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #fffdf6;
+    }
+
+    body.annual-report-open {
+      overflow: hidden;
+    }
+
+    @media (max-width: 640px) {
+      .annual-report-entry {
+        right: 12px;
+        bottom: max(12px, env(safe-area-inset-bottom));
+        width: min(260px, calc(100vw - 24px));
+        height: 66px;
+        gap: 9px;
+        padding: 10px 12px 10px 10px;
+        border-radius: 18px;
+      }
+
+      .annual-report-entry-year {
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        font-size: 0.8rem;
+      }
+
+      .annual-report-toolbar {
+        min-height: 52px;
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+    }
+
+    @media print {
+      .annual-report-entry,
+      .annual-report-dialog {
+        display: none !important;
+      }
+    }
+
+  </style>
 </head>
 <body>
-  <main class="report" id="report">
-    <section class="export-card cover" id="card-cover" data-card="card-cover">
-      <div class="cover-grid" aria-hidden="true"></div>
-      <div class="cover-stripe" aria-hidden="true"></div>
-      <div class="cover-top">
-        <span class="mag-issue">VOL. 2026 // 07.19 — 12.27</span>
-        <span class="mag-price">FREE · 群友限定刊</span>
-      </div>
-      <div class="cover-hero">
-        <div class="cover-kicker-row">
-          <span class="pill-sticker dark">SPECIAL EDITION</span>
-          <span class="pill-sticker yellow">气排球年度战报</span>
-          <span class="pill-sticker red">GUIBIAO CERTIFIED</span>
-        </div>
-        <div class="cover-year-wrap">
-          <div class="cover-year" aria-hidden="true">2026</div>
-          <h1>狗球求求球杯<br><span>· 年度战报</span></h1>
-        </div>
-        <p class="cover-sub">从盛夏第一声“求求”开始，那些在天星、中邨和哈德砸向地板的球，全算数。</p>
-      </div>
-      <div class="cover-ticket-strip">
-        <div class="ct-item">
-          <div class="ct-val">53</div>
-          <div class="ct-lbl">正式气排球局</div>
-        </div>
-        <div class="ct-item accent">
-          <div class="ct-val">31</div>
-          <div class="ct-lbl">活跃球友</div>
-        </div>
-        <div class="ct-item">
-          <div class="ct-val">22,002</div>
-          <div class="ct-lbl">水群消息</div>
-        </div>
-        <div class="ct-item">
-          <div class="ct-val">32</div>
-          <div class="ct-lbl">外援人次</div>
-        </div>
-      </div>
-      <div class="cover-bottom">
-        <div class="barcode-box" aria-hidden="true">
-          <div class="barcode-lines"></div>
-          <span>DBQ-2026-0719-1227</span>
-        </div>
-        <div class="cover-venues">
-          <b>主场地图</b>
-          <span>天星 · 中邨 · 哈德 · 动物园潮歌</span>
-        </div>
-      </div>
-      <div class="cover-ball" aria-hidden="true">
-        <svg viewBox="0 0 180 180">
-          <circle cx="90" cy="90" r="76"/>
-          <path d="M27 36c33 24 51 58 55 117M153 34C118 62 100 98 97 159M14 93c54-3 105 18 148 56M166 86c-55-2-105 19-151 62"/>
-        </svg>
-      </div>
-    </section>
-    
-    <section class="export-card theme-cream" id="card-overview" data-card="card-overview">
-      <div class="court-lines" aria-hidden="true"></div>
-      <div class="bg-watermark" aria-hidden="true">02</div>
-      <header class="card-head">
-        <div class="card-head-main">
-          <div class="kicker">
-            <span class="kicker-num">NO.02</span>
-            <span class="kicker-text">YEAR AT A GLANCE</span>
-          </div>
-          <h2>这一年，我们到底打了多少场？</h2>
-          <p class="card-sub">半年 53 局气排球、2.2 万条水群消息——嘴上喊着累成狗，身体却很诚实地一次次点开接龙。</p>
-        </div>
-        <div class="jersey-stamp" aria-hidden="true">
-          <svg viewBox="0 0 64 64">
-            <circle cx="32" cy="32" r="27"/>
-            <path d="M12 14c11 8 16 19 17 35M52 13C41 22 36 33 35 50M6 32c18-1 35 6 49 19M58 31C40 30 24 37 10 51"/>
-          </svg>
-        </div>
+
+  <button type="button" class="annual-report-entry" id="openAnnualReportBtn" aria-haspopup="dialog">
+    <span class="annual-report-entry-year">2026</span>
+    <span class="annual-report-entry-copy">
+      <span class="annual-report-entry-kicker">年度特别收录</span>
+      <strong class="annual-report-entry-title">2026 狗球年度报告</strong>
+    </span>
+    <span class="annual-report-entry-arrow" aria-hidden="true">↗</span>
+  </button>
+
+  <dialog class="annual-report-dialog" id="annualReportDialog" aria-labelledby="annualReportDialogTitle">
+    <div class="annual-report-shell">
+      <header class="annual-report-toolbar">
+        <strong id="annualReportDialogTitle">2026 狗球年度报告</strong>
+        <button type="button" class="annual-report-close" id="closeAnnualReportBtn">返回接龙统计</button>
       </header>
-      <div class="card-body">
-      <div class="scoreboard">
-        <div class="sb-top">
-          <span class="sb-dot"></span>
-          <span class="sb-label">SEASON SCOREBOARD · 2026 HALF-YEAR</span>
-          <span class="sb-status">LIVE RECORD</span>
-        </div>
-        <div class="sb-main">
-          <div class="sb-big">
-            <div class="sb-num">53</div>
-            <div class="sb-unit">GAMES PLAYED</div>
-          </div>
-          <div class="sb-divider"></div>
-          <div class="sb-side">
-            <div class="sb-stat">
-              <div class="sb-s-val">22,002</div>
-              <div class="sb-s-lbl">群聊水群消息</div>
-            </div>
-            <div class="sb-stat">
-              <div class="sb-s-val">31</div>
-              <div class="sb-s-lbl">在籍活跃球员</div>
-            </div>
-            <div class="sb-stat">
-              <div class="sb-s-val">16</div>
-              <div class="sb-s-lbl">群友代报次数</div>
-            </div>
-            <div class="sb-stat">
-              <div class="sb-s-val">32</div>
-              <div class="sb-s-lbl">场外外援人次</div>
-            </div>
-          </div>
-        </div>
+      <iframe
+        class="annual-report-frame"
+        id="annualReportFrame"
+        data-src="annual-report/index.html"
+        title="2026 狗球年度报告"
+        allow="fullscreen"
+      ></iframe>
+    </div>
+  </dialog>
+
+
+
+  <div class="container">
+    <!-- 顶部横幅 -->
+    <header class="hero-card" id="heroContainer"></header>
+
+    <!-- 核心汇总指标 -->
+    <section class="stats-grid" id="statsContainer"></section>
+
+    <!-- 球头榜 & 铁人榜 -->
+    <h2 class="section-title">荣誉风云榜</h2>
+    <div class="boards-grid">
+      <div class="board-card" id="hostBoardContainer"></div>
+      <div class="board-card" id="ironBoardContainer"></div>
+    </div>
+
+    <!-- 手速榜 & 慢接榜 -->
+    <h2 class="section-title">手速与反射弧观察室</h2>
+    <div class="boards-grid">
+      <div class="board-card" id="fastBoardContainer"></div>
+      <div class="board-card" id="slowBoardContainer"></div>
+    </div>
+
+    <!-- 鸽子档案馆 -->
+    <h2 class="section-title">咕咕咕档案馆</h2>
+    <div class="boards-grid">
+      <div class="board-card" id="pigeonRankContainer"></div>
+      <div class="board-card" id="pigeonLogContainer"></div>
+    </div>
+
+    <!-- 完整记录表 -->
+    <h2 class="section-title" id="recordsSectionTitle">接龙完整台账</h2>
+    <div class="table-card">
+      <div class="filter-bar">
+        <div class="filter-btns" id="filterBtnsContainer"></div>
+        <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜索描述、日期或发起人..." />
       </div>
 
-      <div class="ticket-stub">
-        <div class="ticket-left">
-          <div class="tk-tag">ADMIT ALL · 全年通行票</div>
-          <div class="tk-title">天星 / 中邨 / 哈德 巡回赛</div>
-          <div class="tk-meta">
-            <span>开赛：<b>2026.07.19</b></span>
-            <span>收官：<b>2026.12.27</b></span>
-            <span>最低发车：<b>10人满局</b></span>
-          </div>
-        </div>
-        <div class="ticket-perf" aria-hidden="true"></div>
-        <div class="ticket-right">
-          <div class="tk-off-num">04</div>
-          <div class="tk-off-lbl">非打球<br>线下局</div>
-          <div class="tk-stamp">干饭·K歌<br>凑钱买球</div>
-        </div>
-      </div>
-
-      <div class="zine-callout">
-        <div class="zc-badge">球场黑话</div>
-        <p>只要在群里喊一声“求求”，不管刮风下雨还是刚下班，总有那么一群嘴硬腿快的家伙把接龙顶满 10 个人。</p>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>日期</th>
+              <th>接龙描述</th>
+              <th>发起人</th>
+              <th>最终 / 峰值</th>
+              <th>鸽子</th>
+              <th>成团</th>
+              <th>中位响应</th>
+            </tr>
+          </thead>
+          <tbody id="recordsBody"></tbody>
+        </table>
       </div>
     </div>
-      <footer class="card-foot">
-        <div class="foot-left">DOG-BALL CUP · ISSUE 2026</div>
-        <div class="foot-dots"></div>
-        <div class="foot-right">PAGE 02 / 10</div>
-      </footer>
-    </section>
-    
-    <section class="export-card " id="card-legends" data-card="card-legends">
-      <div class="court-lines" aria-hidden="true"></div>
-      <div class="bg-watermark" aria-hidden="true">03</div>
-      <header class="card-head">
-        <div class="card-head-main">
-          <div class="kicker">
-            <span class="kicker-num">NO.03</span>
-            <span class="kicker-text">COURT LEGENDS</span>
-          </div>
-          <h2>接龙江湖 · 谁在攒局谁在冲</h2>
-          <p class="card-sub">球头在群里卑微“求求”，铁人们风雨无阻全勤打卡，当然还少不了第 10 个进群救活整场的活菩萨。</p>
-        </div>
-        <div class="jersey-stamp" aria-hidden="true">
-          <svg viewBox="0 0 64 64">
-            <circle cx="32" cy="32" r="27"/>
-            <path d="M12 14c11 8 16 19 17 35M52 13C41 22 36 33 35 50M6 32c18-1 35 6 49 19M58 31C40 30 24 37 10 51"/>
-          </svg>
-        </div>
-      </header>
-      <div class="card-body">
-      <div class="split-panels">
-        <div class="nb-panel">
-          <div class="panel-head">
-            <span class="ph-tag red">HOST RANK</span>
-            <h3>👑 球头攒局榜</h3>
-          </div>
-          <div class='podium'>
-            <div class="podium-step silver">
-              
-              <div class="podium-name">Link</div>
-              <div class="podium-bar">
-                <span class="podium-rank">02</span>
-                <b class="podium-count">10<small>局</small></b>
-              </div>
-            </div>
-            
-            <div class="podium-step gold">
-              <div class='podium-crown'>♛</div>
-              <div class="podium-name">八万</div>
-              <div class="podium-bar">
-                <span class="podium-rank">01</span>
-                <b class="podium-count">12<small>局</small></b>
-              </div>
-            </div>
-            
-            <div class="podium-step bronze">
-              
-              <div class="podium-name">宇</div>
-              <div class="podium-bar">
-                <span class="podium-rank">03</span>
-                <b class="podium-count">9<small>局</small></b>
-              </div>
-            </div>
-            </div>
-          <div class="charge-list">
-            
-            <div class="charge-row red">
-              <div class="charge-rank">#01</div>
-              <div class="charge-name">八万</div>
-              <div class="charge-track">
-                <div class="charge-fill" style="width:100.0%"></div>
-                <div class="charge-ticks"></div>
-              </div>
-              <div class="charge-val"><b>12</b><small>局</small></div>
-            </div>
-            
-            <div class="charge-row red">
-              <div class="charge-rank">#02</div>
-              <div class="charge-name">Link</div>
-              <div class="charge-track">
-                <div class="charge-fill" style="width:83.3%"></div>
-                <div class="charge-ticks"></div>
-              </div>
-              <div class="charge-val"><b>10</b><small>局</small></div>
-            </div>
-            
-            <div class="charge-row red">
-              <div class="charge-rank">#03</div>
-              <div class="charge-name">宇</div>
-              <div class="charge-track">
-                <div class="charge-fill" style="width:75.0%"></div>
-                <div class="charge-ticks"></div>
-              </div>
-              <div class="charge-val"><b>9</b><small>局</small></div>
-            </div>
-            
-            <div class="charge-row red">
-              <div class="charge-rank">#04</div>
-              <div class="charge-name">λ</div>
-              <div class="charge-track">
-                <div class="charge-fill" style="width:58.3%"></div>
-                <div class="charge-ticks"></div>
-              </div>
-              <div class="charge-val"><b>7</b><small>局</small></div>
-            </div>
-            
-            <div class="charge-row red">
-              <div class="charge-rank">#05</div>
-              <div class="charge-name">33</div>
-              <div class="charge-track">
-                <div class="charge-fill" style="width:50.0%"></div>
-                <div class="charge-ticks"></div>
-              </div>
-              <div class="charge-val"><b>6</b><small>局</small></div>
-            </div>
-            
-          </div>
-        </div>
-        <div class="nb-panel">
-          <div class="panel-head">
-            <span class="ph-tag blue">IRON MAN</span>
-            <h3>🏐 铁人出勤榜</h3>
-          </div>
-          <div class='podium'>
-            <div class="podium-step silver">
-              
-              <div class="podium-name">宇</div>
-              <div class="podium-bar">
-                <span class="podium-rank">02</span>
-                <b class="podium-count">45<small>场</small></b>
-              </div>
-            </div>
-            
-            <div class="podium-step gold">
-              <div class='podium-crown'>♛</div>
-              <div class="podium-name">八万</div>
-              <div class="podium-bar">
-                <span class="podium-rank">01</span>
-                <b class="podium-count">45<small>场</small></b>
-              </div>
-            </div>
-            
-            <div class="podium-step bronze">
-              
-              <div class="podium-name">λ</div>
-              <div class="podium-bar">
-                <span class="podium-rank">03</span>
-                <b class="podium-count">44<small>场</small></b>
-              </div>
-            </div>
-            </div>
-          <div class="charge-list">
-            
-            <div class="charge-row blue">
-              <div class="charge-rank">#01</div>
-              <div class="charge-name">八万</div>
-              <div class="charge-track">
-                <div class="charge-fill" style="width:100.0%"></div>
-                <div class="charge-ticks"></div>
-              </div>
-              <div class="charge-val"><b>45</b><small>场</small></div>
-            </div>
-            
-            <div class="charge-row blue">
-              <div class="charge-rank">#02</div>
-              <div class="charge-name">宇</div>
-              <div class="charge-track">
-                <div class="charge-fill" style="width:100.0%"></div>
-                <div class="charge-ticks"></div>
-              </div>
-              <div class="charge-val"><b>45</b><small>场</small></div>
-            </div>
-            
-            <div class="charge-row blue">
-              <div class="charge-rank">#03</div>
-              <div class="charge-name">λ</div>
-              <div class="charge-track">
-                <div class="charge-fill" style="width:97.8%"></div>
-                <div class="charge-ticks"></div>
-              </div>
-              <div class="charge-val"><b>44</b><small>场</small></div>
-            </div>
-            
-            <div class="charge-row blue">
-              <div class="charge-rank">#04</div>
-              <div class="charge-name">33</div>
-              <div class="charge-track">
-                <div class="charge-fill" style="width:82.2%"></div>
-                <div class="charge-ticks"></div>
-              </div>
-              <div class="charge-val"><b>37</b><small>场</small></div>
-            </div>
-            
-            <div class="charge-row blue">
-              <div class="charge-rank">#05</div>
-              <div class="charge-name">萝卜</div>
-              <div class="charge-track">
-                <div class="charge-fill" style="width:64.4%"></div>
-                <div class="charge-ticks"></div>
-              </div>
-              <div class="charge-val"><b>29</b><small>场</small></div>
-            </div>
-            
-          </div>
-        </div>
-      </div>
 
-      <div class="award-trio">
-        
-      <div class="hero-award gold">
-        <div class="ha-badge">救场王</div>
-        <div class="ha-icon" aria-hidden="true">🆘</div>
-        <div class="ha-name">Ai</div>
-        <div class="ha-role">第10顺位压哨救主</div>
-        <div class="ha-metric">救场 4 次</div>
-      </div>
-    
-        
-      <div class="hero-award coral">
-        <div class="ha-badge">终结者</div>
-        <div class="ha-icon" aria-hidden="true">🚪</div>
-        <div class="ha-name">朱章杰</div>
-        <div class="ha-role">最后一人压轴入队</div>
-        <div class="ha-metric">关门 7 次</div>
-      </div>
-    
-        
-      <div class="hero-award teal">
-        <div class="ha-badge">捧场王</div>
-        <div class="ha-icon" aria-hidden="true">📣</div>
-        <div class="ha-name">λ</div>
-        <div class="ha-role">抢占前3火速捧场</div>
-        <div class="ha-metric">前排 29 次</div>
-      </div>
-    
-      </div>
+    <p class="footer-note" id="footerNote"></p>
+  </div>
 
-      <div class="banner-quote">
-        <span class="bq-mark">!</span>
-        <p>满 10 人开局是气排球最后的尊严，感谢 <b>Ai</b> 4 次单骑救主，把球局从流产边缘拉回来！</p>
-      </div>
-    </div>
-      <footer class="card-foot">
-        <div class="foot-left">DOG-BALL CUP · ISSUE 2026</div>
-        <div class="foot-dots"></div>
-        <div class="foot-right">PAGE 03 / 10</div>
-      </footer>
-    </section>
-    
-    <section class="export-card theme-cream" id="card-summoners" data-card="card-summoners">
-      <div class="court-lines" aria-hidden="true"></div>
-      <div class="bg-watermark" aria-hidden="true">04</div>
-      <header class="card-head">
-        <div class="card-head-main">
-          <div class="kicker">
-            <span class="kicker-num">NO.04</span>
-            <span class="kicker-text">CALL-A-FRIEND</span>
-          </div>
-          <h2>摇人天团与神秘外援</h2>
-          <p class="card-sub">一人接龙，全家上阵。从实名制带飞到“蚊子+6”神秘大军，还有群友互相代报的过命交情。</p>
-        </div>
-        <div class="jersey-stamp" aria-hidden="true">
-          <svg viewBox="0 0 64 64">
-            <circle cx="32" cy="32" r="27"/>
-            <path d="M12 14c11 8 16 19 17 35M52 13C41 22 36 33 35 50M6 32c18-1 35 6 49 19M58 31C40 30 24 37 10 51"/>
-          </svg>
-        </div>
-      </header>
-      <div class="card-body">
-      <div class="summoner-trio">
-            <div class="summoner-tile fire">
-              <div class="st-top">
-                <span class="st-chip">7 实名 / 0 神秘</span>
-                <div class="st-count">7<small>人</small></div>
-              </div>
-              <div class="st-name">阿江</div>
-              <div class="st-role">实名连号批发商</div>
-              <p class="st-desc">7位外援全部实名制，无一水货</p>
-            </div>
-            
-            <div class="summoner-tile gold">
-              <div class="st-top">
-                <span class="st-chip">6 实名 / 1 神秘</span>
-                <div class="st-count">7<small>人</small></div>
-              </div>
-              <div class="st-name">Ai</div>
-              <div class="st-role">常驻外援主理人</div>
-              <p class="st-desc">带飞 yann 和椰树横扫天星</p>
-            </div>
-            
-            <div class="summoner-tile teal">
-              <div class="st-top">
-                <span class="st-chip">1 实名 / 6 神秘</span>
-                <div class="st-count">7<small>人</small></div>
-              </div>
-              <div class="st-name">蚊子</div>
-              <div class="st-role">百万大军总教头</div>
-              <p class="st-desc">创下单场“蚊子+6”最高摇人纪录</p>
-            </div>
-            </div>
-
-      <div class="sub-banner">
-        <span>场外外援点将台</span>
-        <small>同一场同名已自动去重 · 全年共 32 人次</small>
-      </div>
-      <div class="guest-wall"><div class='guest-sticker'><b>yann</b><span>×3</span></div><div class='guest-sticker'><b>椰树</b><span>×3</span></div><div class='guest-sticker'><b>K</b><span>×2</span></div><div class='guest-sticker'><b>宇乐</b><span>×1</span></div><div class='guest-sticker'><b>张师傅</b><span>×1</span></div><div class='guest-sticker'><b>阿亮</b><span>×1</span></div><div class='guest-sticker'><b>Z-cavalier</b><span>×1</span></div><div class='guest-sticker'><b>gardenia･ᴗ･</b><span>×1</span></div><div class='guest-sticker'><b>饺子</b><span>×1</span></div><div class='guest-sticker'><b>duu</b><span>×1</span></div><div class='guest-sticker'><b>鸭哥</b><span>×1</span></div><div class='guest-sticker'><b>高高手</b><span>×1</span></div></div>
-
-      <div class="proxy-box">
-        <div class="pb-left">
-          <div class="pb-badge">过命交情</div>
-          <h3>代报归队榜</h3>
-          <p>本人还没空摸手机，队友已经先把坑给你占好了</p>
-        </div>
-        <div class="pb-right"><div class='proxy-pill'><b>33</b><span>5次</span></div><div class='proxy-pill'><b>阿江</b><span>4次</span></div><div class='proxy-pill'><b>八万</b><span>2次</span></div><div class='proxy-pill'><b>Hé</b><span>2次</span></div><div class='proxy-pill'><b>529</b><span>1次</span></div></div>
-      </div>
-    </div>
-      <footer class="card-foot">
-        <div class="foot-left">DOG-BALL CUP · ISSUE 2026</div>
-        <div class="foot-dots"></div>
-        <div class="foot-right">PAGE 04 / 10</div>
-      </footer>
-    </section>
-    
-    <section class="export-card " id="card-pigeons" data-card="card-pigeons">
-      <div class="court-lines" aria-hidden="true"></div>
-      <div class="bg-watermark" aria-hidden="true">05</div>
-      <header class="card-head">
-        <div class="card-head-main">
-          <div class="kicker">
-            <span class="kicker-num">NO.05</span>
-            <span class="kicker-text">THE GREAT PIGEON FILES</span>
-          </div>
-          <h2>年度鸽王与极限拉扯图鉴</h2>
-          <p class="card-sub">这群里总有人手滑秒撤，有人卡点跑路。接龙一时爽，退坑火葬场，来看看今年的拉扯名场面。</p>
-        </div>
-        <div class="jersey-stamp" aria-hidden="true">
-          <svg viewBox="0 0 64 64">
-            <circle cx="32" cy="32" r="27"/>
-            <path d="M12 14c11 8 16 19 17 35M52 13C41 22 36 33 35 50M6 32c18-1 35 6 49 19M58 31C40 30 24 37 10 51"/>
-          </svg>
-        </div>
-      </header>
-      <div class="card-body">
-      <div class="pigeon-hero-pair">
-        <div class="stopwatch-card">
-          <div class="sw-label">⚡ 群史最快手滑 · YELLOW CARD</div>
-          <div class="sw-time">36<small>秒</small></div>
-          <div class="sw-who"><b>彦杏</b> · A001 首局光速撤退</div>
-        </div>
-        <div class="stopwatch-card dark">
-          <div class="sw-label">🏃 极限卡点跑路 · LATE SCRATCH</div>
-          <div class="sw-time">68<small>分钟</small></div>
-          <div class="sw-who"><b>彦杏</b> · A001 开场前压线鸽</div>
-        </div>
-      </div>
-
-      <div class="split-panels">
-        <div class="nb-panel">
-          <div class="panel-head">
-            <span class="ph-tag gold">STOPWATCH</span>
-            <h3>极限闪退 Top 3</h3>
-          </div>
-          <div class="wanted-list">
-            <div class="wanted-row">
-              <div class="wr-badge">#1</div>
-              <div class="wr-info">
-                <div class="wr-name">彦杏</div>
-                <div class="wr-ev">A001 · 7.26周日下午3点半 到 6点 天星球局</div>
-              </div>
-              <div class="wr-clock">36秒</div>
-            </div>
-            
-            <div class="wanted-row">
-              <div class="wr-badge">#2</div>
-              <div class="wr-info">
-                <div class="wr-name">33</div>
-                <div class="wr-ev">A020 · 9月最后一场气排🏐！！ 地💥天⭐暂定时间19:30-22:00</div>
-              </div>
-              <div class="wr-clock">1分17秒</div>
-            </div>
-            
-            <div class="wanted-row">
-              <div class="wr-badge">#3</div>
-              <div class="wr-info">
-                <div class="wr-name">月德</div>
-                <div class="wr-ev">A025 · 周日下午桂桂的标</div>
-              </div>
-              <div class="wr-clock">41分55秒</div>
-            </div>
-            </div>
-        </div>
-        <div class="nb-panel">
-          <div class="panel-head">
-            <span class="ph-tag red">LAST MINUTE</span>
-            <h3>临阵脱逃 Top 3</h3>
-          </div>
-          <div class="wanted-list">
-            <div class="wanted-row late">
-              <div class="wr-badge">#1</div>
-              <div class="wr-info">
-                <div class="wr-name">彦杏</div>
-                <div class="wr-ev">A001 · 距开场</div>
-              </div>
-              <div class="wr-clock">前68分钟</div>
-            </div>
-            
-            <div class="wanted-row late">
-              <div class="wr-badge">#2</div>
-              <div class="wr-info">
-                <div class="wr-name">长安</div>
-                <div class="wr-ev">A004 · 距开场</div>
-              </div>
-              <div class="wr-clock">前73分钟</div>
-            </div>
-            
-            <div class="wanted-row late">
-              <div class="wr-badge">#3</div>
-              <div class="wr-info">
-                <div class="wr-name">朱章杰</div>
-                <div class="wr-ev">A001 · 距开场</div>
-              </div>
-              <div class="wr-clock">前123分钟</div>
-            </div>
-            </div>
-        </div>
-      </div>
-
-      <div class="sub-banner">
-        <span>全员恶人局 · 赛场黄牌警告</span>
-        <small>A001 坐实 3 人真退坑；A025 含 Hé 代报长安变动</small>
-      </div>
-      <div class="yellow-grid">
-        <div class="yellow-card primary">
-          <div class="yc-top">
-            <span class="yc-ev">A001</span>
-            <span class="yc-tag">榜首 · 全员恶人局</span>
-          </div>
-          <div class="yc-big">3人真退坑</div>
-          <div class="yc-members">33、彦杏、朱章杰</div>
-        </div>
-        
-        <div class="yellow-card secondary">
-          <div class="yc-top">
-            <span class="yc-ev">A033</span>
-            <span class="yc-tag">10月最后亿场</span>
-          </div>
-          <div class="yc-big">3人真退坑</div>
-          <div class="yc-members">33、朱章杰、橙九</div>
-        </div>
-        
-        <div class="yellow-card note">
-          <div class="yc-top">
-            <span class="yc-ev">A025</span>
-            <span class="yc-tag">注：Hé 代报长安</span>
-          </div>
-          <div class="yc-big">含代报变动</div>
-          <div class="yc-members">月德、长安（Hé代报）</div>
-        </div>
-        </div>
-    </div>
-      <footer class="card-foot">
-        <div class="foot-left">DOG-BALL CUP · ISSUE 2026</div>
-        <div class="foot-dots"></div>
-        <div class="foot-right">PAGE 05 / 10</div>
-      </footer>
-    </section>
-    
-    <section class="export-card theme-cream" id="card-bonds" data-card="card-bonds">
-      <div class="court-lines" aria-hidden="true"></div>
-      <div class="bg-watermark" aria-hidden="true">06</div>
-      <header class="card-head">
-        <div class="card-head-main">
-          <div class="kicker">
-            <span class="kicker-num">NO.06</span>
-            <span class="kicker-text">COURT CHEMISTRY</span>
-          </div>
-          <h2>球搭子锁定 · 谁和谁焊死在同一块场</h2>
-          <p class="card-sub">八万和宇同框了整整 41 场，比见亲戚还勤；而有的人各打了十几场，却完美避开了对方所有档期。</p>
-        </div>
-        <div class="jersey-stamp" aria-hidden="true">
-          <svg viewBox="0 0 64 64">
-            <circle cx="32" cy="32" r="27"/>
-            <path d="M12 14c11 8 16 19 17 35M52 13C41 22 36 33 35 50M6 32c18-1 35 6 49 19M58 31C40 30 24 37 10 51"/>
-          </svg>
-        </div>
-      </header>
-      <div class="card-body">
-      <div class="vs-highlight">
-        <div class="vsh-tag">年度焊死组合</div>
-        <div class="vsh-pair">八万 <span>×</span> 宇</div>
-        <div class="vsh-sub">同框 <b>41</b> 场 / 契合度 <b>83.7%</b> · 比见亲戚还勤</div>
-      </div>
-
-      <div class="split-panels bonds-split">
-        <div class="nb-panel wide">
-          <div class="panel-head">
-            <span class="ph-tag blue">TEAM CHEMISTRY</span>
-            <h3>💞 锁死球搭子 Top 5</h3>
-          </div>
-          <div class="vs-list">
-            <div class="vs-card">
-              <div class="vs-rank">01</div>
-              <div class="vs-main">
-                <div class="vs-pair">
-                  <span class="vs-p">八万</span>
-                  <span class="vs-link">VS / 同场41</span>
-                  <span class="vs-p">宇</span>
-                </div>
-                <div class="vs-meter">
-                  <div class="vs-fill" style="width:83.7%"></div>
-                </div>
-              </div>
-              <div class="vs-pct">83.7%</div>
-            </div>
-            
-            <div class="vs-card">
-              <div class="vs-rank">02</div>
-              <div class="vs-main">
-                <div class="vs-pair">
-                  <span class="vs-p">宇</span>
-                  <span class="vs-link">VS / 同场39</span>
-                  <span class="vs-p">λ</span>
-                </div>
-                <div class="vs-meter">
-                  <div class="vs-fill" style="width:78.0%"></div>
-                </div>
-              </div>
-              <div class="vs-pct">78.0%</div>
-            </div>
-            
-            <div class="vs-card">
-              <div class="vs-rank">03</div>
-              <div class="vs-main">
-                <div class="vs-pair">
-                  <span class="vs-p">八万</span>
-                  <span class="vs-link">VS / 同场37</span>
-                  <span class="vs-p">λ</span>
-                </div>
-                <div class="vs-meter">
-                  <div class="vs-fill" style="width:71.2%"></div>
-                </div>
-              </div>
-              <div class="vs-pct">71.2%</div>
-            </div>
-            
-            <div class="vs-card">
-              <div class="vs-rank">04</div>
-              <div class="vs-main">
-                <div class="vs-pair">
-                  <span class="vs-p">宇</span>
-                  <span class="vs-link">VS / 同场35</span>
-                  <span class="vs-p">33</span>
-                </div>
-                <div class="vs-meter">
-                  <div class="vs-fill" style="width:74.5%"></div>
-                </div>
-              </div>
-              <div class="vs-pct">74.5%</div>
-            </div>
-            
-            <div class="vs-card">
-              <div class="vs-rank">05</div>
-              <div class="vs-main">
-                <div class="vs-pair">
-                  <span class="vs-p">八万</span>
-                  <span class="vs-link">VS / 同场33</span>
-                  <span class="vs-p">33</span>
-                </div>
-                <div class="vs-meter">
-                  <div class="vs-fill" style="width:67.3%"></div>
-                </div>
-              </div>
-              <div class="vs-pct">67.3%</div>
-            </div>
-            </div>
-        </div>
-        <div class="nb-panel narrow">
-          <div class="panel-head">
-            <span class="ph-tag dark">PARALLEL</span>
-            <h3>🎭 擦肩而过</h3>
-          </div>
-          <div class="miss-list">
-        <div class="miss-card">
-          <div class="mc-names"><b>T.O</b> <span>≠</span> <b>纪哥哥</b></div>
-          <div class="mc-stat">仅同框 1 次</div>
-        </div>
-        
-        <div class="miss-card">
-          <div class="mc-names"><b>长安</b> <span>≠</span> <b>无尾</b></div>
-          <div class="mc-stat">仅同框 1 次</div>
-        </div>
-        
-        <div class="miss-card">
-          <div class="mc-names"><b>无尾</b> <span>≠</span> <b>刘果</b></div>
-          <div class="mc-stat">仅同框 1 次</div>
-        </div>
-        </div>
-          <div class="miss-note">各自出勤均 &gt;10 场，却精准避开对方所有档期</div>
-        </div>
-      </div>
-
-      <div class="sub-banner">
-        <span>球头专属护法 · 主从徽章</span>
-        <small>Top 6 球头 · 排除本人 · 至少同场 3 次</small>
-      </div>
-      <div class="hg-grid">
-            <div class="hg-card">
-              <div class="hg-host">
-                <span class="hg-role">球头主将</span>
-                <b>八万</b>
-                <small>发起 12 局</small>
-              </div>
-              <div class="hg-arrow" aria-hidden="true">→</div>
-              <div class="hg-guard">
-                <span class="hg-role">护法副将</span>
-                <b>宇</b>
-                <small>11/12 · 92%</small>
-              </div>
-            </div>
-            
-            <div class="hg-card">
-              <div class="hg-host">
-                <span class="hg-role">球头主将</span>
-                <b>Link</b>
-                <small>发起 10 局</small>
-              </div>
-              <div class="hg-arrow" aria-hidden="true">→</div>
-              <div class="hg-guard">
-                <span class="hg-role">护法副将</span>
-                <b>宇</b>
-                <small>9/10 · 90%</small>
-              </div>
-            </div>
-            
-            <div class="hg-card">
-              <div class="hg-host">
-                <span class="hg-role">球头主将</span>
-                <b>宇</b>
-                <small>发起 9 局</small>
-              </div>
-              <div class="hg-arrow" aria-hidden="true">→</div>
-              <div class="hg-guard">
-                <span class="hg-role">护法副将</span>
-                <b>λ</b>
-                <small>7/9 · 78%</small>
-              </div>
-            </div>
-            
-            <div class="hg-card">
-              <div class="hg-host">
-                <span class="hg-role">球头主将</span>
-                <b>λ</b>
-                <small>发起 7 局</small>
-              </div>
-              <div class="hg-arrow" aria-hidden="true">→</div>
-              <div class="hg-guard">
-                <span class="hg-role">护法副将</span>
-                <b>八万</b>
-                <small>6/7 · 86%</small>
-              </div>
-            </div>
-            
-            <div class="hg-card">
-              <div class="hg-host">
-                <span class="hg-role">球头主将</span>
-                <b>33</b>
-                <small>发起 6 局</small>
-              </div>
-              <div class="hg-arrow" aria-hidden="true">→</div>
-              <div class="hg-guard">
-                <span class="hg-role">护法副将</span>
-                <b>八万</b>
-                <small>6/6 · 100%</small>
-              </div>
-            </div>
-            
-            <div class="hg-card">
-              <div class="hg-host">
-                <span class="hg-role">球头主将</span>
-                <b>阿江</b>
-                <small>发起 6 局</small>
-              </div>
-              <div class="hg-arrow" aria-hidden="true">→</div>
-              <div class="hg-guard">
-                <span class="hg-role">护法副将</span>
-                <b>λ</b>
-                <small>5/6 · 83%</small>
-              </div>
-            </div>
-            </div>
-    </div>
-      <footer class="card-foot">
-        <div class="foot-left">DOG-BALL CUP · ISSUE 2026</div>
-        <div class="foot-dots"></div>
-        <div class="foot-right">PAGE 06 / 10</div>
-      </footer>
-    </section>
-    
-    <section class="export-card " id="card-chat" data-card="card-chat">
-      <div class="court-lines" aria-hidden="true"></div>
-      <div class="bg-watermark" aria-hidden="true">07</div>
-      <header class="card-head">
-        <div class="card-head-main">
-          <div class="kicker">
-            <span class="kicker-num">NO.07</span>
-            <span class="kicker-text">GROUP CHAT ECOLOGY</span>
-          </div>
-          <h2>赛博水群王 vs 球场静音键</h2>
-          <p class="card-sub">有人把微信群聊成了 24 小时茶话会，有人出勤 26 场却在群里惜字如金、人狠话不多。</p>
-        </div>
-        <div class="jersey-stamp" aria-hidden="true">
-          <svg viewBox="0 0 64 64">
-            <circle cx="32" cy="32" r="27"/>
-            <path d="M12 14c11 8 16 19 17 35M52 13C41 22 36 33 35 50M6 32c18-1 35 6 49 19M58 31C40 30 24 37 10 51"/>
-          </svg>
-        </div>
-      </header>
-      <div class="card-body">
-      <div class="chat-quad">
-        
-      <div class="hero-award coral">
-        <div class="ha-badge">话痨王</div>
-        <div class="ha-icon" aria-hidden="true">💬</div>
-        <div class="ha-name">33</div>
-        <div class="ha-role">全年群聊输出榜首</div>
-        <div class="ha-metric">1,607 条</div>
-      </div>
-    
-        
-      <div class="hero-award gold">
-        <div class="ha-badge">斗图王</div>
-        <div class="ha-icon" aria-hidden="true">😂</div>
-        <div class="ha-name">33</div>
-        <div class="ha-role">表情包库存无底洞</div>
-        <div class="ha-metric">494 张</div>
-      </div>
-    
-        
-      <div class="hero-award purple">
-        <div class="ha-badge">修仙王</div>
-        <div class="ha-icon" aria-hidden="true">🦉</div>
-        <div class="ha-name">33</div>
-        <div class="ha-role">深夜时段在线守门</div>
-        <div class="ha-metric">181 次</div>
-      </div>
-    
-        
-      <div class="hero-award teal">
-        <div class="ha-badge">早八王</div>
-        <div class="ha-icon" aria-hidden="true">🌅</div>
-        <div class="ha-name">彦杏</div>
-        <div class="ha-role">最早把群聊叫醒</div>
-        <div class="ha-metric">13 天</div>
-      </div>
-    
-      </div>
-
-      <div class="sonar-panel">
-        <div class="sonar-grid-bg" aria-hidden="true"></div>
-        <div class="sonar-head">
-          <div>
-            <span class="sonar-tag">DEEP SEA RADAR · 场均消息最低</span>
-            <h3>人狠话不多 · 潜水艇榜</h3>
-          </div>
-          <div class="sonar-hero">
-            <div class="sh-name">💣</div>
-            <div class="sh-desc">出勤26场仅54条消息<br><b>场均 2 句话</b></div>
-          </div>
-        </div>
-        <div class="sonar-list">
-            <div class="sonar-row top-sub">
-              <div class="sr-ping"></div>
-              <div class="sr-name"><b>💣</b><span class="sr-badge">潜水王</span></div>
-              <div class="sr-stat">出勤 <b>26</b> 场</div>
-              <div class="sr-msg">仅 <b>54</b> 条 · 场均 2.1 句</div>
-            </div>
-            
-            <div class="sonar-row ">
-              <div class="sr-ping"></div>
-              <div class="sr-name"><b>朱章杰</b></div>
-              <div class="sr-stat">出勤 <b>18</b> 场</div>
-              <div class="sr-msg">仅 <b>188</b> 条 · 场均 10.4 句</div>
-            </div>
-            
-            <div class="sonar-row ">
-              <div class="sr-ping"></div>
-              <div class="sr-name"><b>Link</b></div>
-              <div class="sr-stat">出勤 <b>28</b> 场</div>
-              <div class="sr-msg">仅 <b>225</b> 条 · 场均 8.0 句</div>
-            </div>
-            
-            <div class="sonar-row ">
-              <div class="sr-ping"></div>
-              <div class="sr-name"><b>纪哥哥</b></div>
-              <div class="sr-stat">出勤 <b>16</b> 场</div>
-              <div class="sr-msg">仅 <b>364</b> 条 · 场均 22.8 句</div>
-            </div>
-            </div>
-      </div>
-
-      <div class="micro-note">注：普通文本消息计入发言榜；微信表情包消息单独计入斗图榜。</div>
-    </div>
-      <footer class="card-foot">
-        <div class="foot-left">DOG-BALL CUP · ISSUE 2026</div>
-        <div class="foot-dots"></div>
-        <div class="foot-right">PAGE 07 / 10</div>
-      </footer>
-    </section>
-    
-    <section class="export-card theme-cream" id="card-words" data-card="card-words">
-      <div class="court-lines" aria-hidden="true"></div>
-      <div class="bg-watermark" aria-hidden="true">08</div>
-      <header class="card-head">
-        <div class="card-head-main">
-          <div class="kicker">
-            <span class="kicker-num">NO.08</span>
-            <span class="kicker-text">WORDS WE SCREAMED</span>
-          </div>
-          <h2>群内黑话词典与抽象名场面</h2>
-          <p class="card-sub">95 次“天星”、87 只“鸽子”、还有兵马俑连夜跳发和嫂子批条——没在这个群待过半年根本看不懂的加密通话。</p>
-        </div>
-        <div class="jersey-stamp" aria-hidden="true">
-          <svg viewBox="0 0 64 64">
-            <circle cx="32" cy="32" r="27"/>
-            <path d="M12 14c11 8 16 19 17 35M52 13C41 22 36 33 35 50M6 32c18-1 35 6 49 19M58 31C40 30 24 37 10 51"/>
-          </svg>
-        </div>
-      </header>
-      <div class="card-body">
-      <div class="sticker-bomb">
-        <div class="sb-corner">STICKER BOMB // HIGH FREQ</div>
-        <div class="bomb-wrap"><div class='bomb-sticker s-xl s-red' style='transform:rotate(-2.2deg)'><b>天星</b><span>95</span></div><div class='bomb-sticker s-xl s-gold' style='transform:rotate(1.8deg)'><b>鸽</b><span>87</span></div><div class='bomb-sticker s-lg s-blue' style='transform:rotate(-1.4deg)'><b>接龙</b><span>85</span></div><div class='bomb-sticker s-md s-cream' style='transform:rotate(2.0deg)'><b>气排</b><span>35</span></div><div class='bomb-sticker s-md s-teal' style='transform:rotate(-1.8deg)'><b>桂标</b><span>26</span></div><div class='bomb-sticker s-sm s-purple' style='transform:rotate(1.4deg)'><b>求求</b><span>18</span></div><div class='bomb-sticker s-sm s-coral' style='transform:rotate(-1.2deg)'><b>天⭐</b><span>14</span></div><div class='bomb-sticker s-xs s-cream' style='transform:rotate(2.1deg)'><b>中邨</b><span>6</span></div><div class='bomb-sticker s-xs s-gold' style='transform:rotate(-1.6deg)'><b>地爆天星</b><span>6</span></div><div class='bomb-sticker s-xs s-blue' style='transform:rotate(1.2deg)'><b>野狗</b><span>3</span></div></div>
-      </div>
-
-      <div class="sub-banner">
-        <span>加密通话 · 名场面聊天记录</span>
-        <small>原话摘录 · 建议搭配笑声食用</small>
-      </div>
-      <div class="wx-window">
-        <div class="wx-titlebar">
-          <span>‹ 狗球求求球杯 (32)</span>
-          <span>···</span>
-        </div>
-        <div class="wx-stream">
-            <div class="wx-row left">
-              <div class="wx-avatar">八</div>
-              <div class="wx-content">
-                <div class="wx-meta"><b>八万</b> · <span>2026.10.21</span> · <em>真假狗求杯</em></div>
-                <div class="wx-bubble">#接龙时序迷局</div>
-              </div>
-            </div>
-            
-            <div class="wx-row right">
-              <div class="wx-avatar">H</div>
-              <div class="wx-content">
-                <div class="wx-meta"><b>Hé</b> · <span>2026.12.05</span> · <em>家属批条C位</em></div>
-                <div class="wx-bubble">Hé(+1:准许长安打球)</div>
-              </div>
-            </div>
-            
-            <div class="wx-row right">
-              <div class="wx-avatar">λ</div>
-              <div class="wx-content">
-                <div class="wx-meta"><b>λ</b> · <span>2026.09.16</span> · <em>抽象小作文</em></div>
-                <div class="wx-bubble">兵马俑连夜买站票逃离博物馆，在服务区捡到一个桂标气排球大力跳发</div>
-              </div>
-            </div>
-            
-            <div class="wx-row left">
-              <div class="wx-avatar">λ</div>
-              <div class="wx-content">
-                <div class="wx-meta"><b>λ</b> · <span>2026.09.10</span> · <em>接龙标题</em></div>
-                <div class="wx-bubble">路障僵尸坐高铁去太平洋捞海参，捞到了一个桂标气排球问你周日来不来打</div>
-              </div>
-            </div>
-            
-            <div class="wx-row right">
-              <div class="wx-avatar">宇</div>
-              <div class="wx-content">
-                <div class="wx-meta"><b>宇</b> · <span>2026.10.27</span> · <em>固定保留节目</em></div>
-                <div class="wx-bubble">地💥天⭐，10月最后亿场气排</div>
-              </div>
-            </div>
-            
-            <div class="wx-row left">
-              <div class="wx-avatar">λ</div>
-              <div class="wx-content">
-                <div class="wx-meta"><b>λ</b> · <span>2026.11.14</span> · <em>热血喊麦</em></div>
-                <div class="wx-bubble">一球99级！是兄弟姐妹你就来</div>
-              </div>
-            </div>
-            </div>
-      </div>
-    </div>
-      <footer class="card-foot">
-        <div class="foot-left">DOG-BALL CUP · ISSUE 2026</div>
-        <div class="foot-dots"></div>
-        <div class="foot-right">PAGE 08 / 10</div>
-      </footer>
-    </section>
-    
-    <section class="export-card " id="card-memories" data-card="card-memories">
-      <div class="court-lines" aria-hidden="true"></div>
-      <div class="bg-watermark" aria-hidden="true">09</div>
-      <header class="card-head">
-        <div class="card-head-main">
-          <div class="kicker">
-            <span class="kicker-num">NO.09</span>
-            <span class="kicker-text">OFF-COURT MEMORIES</span>
-          </div>
-          <h2>球场之外 · 干饭唱歌凑钱买球</h2>
-          <p class="card-sub">放下桂标气排球，我们在动物园K歌、去33家聚会、蹲广府乡下饭庄——只要是这群人，干嘛都热闹。</p>
-        </div>
-        <div class="jersey-stamp" aria-hidden="true">
-          <svg viewBox="0 0 64 64">
-            <circle cx="32" cy="32" r="27"/>
-            <path d="M12 14c11 8 16 19 17 35M52 13C41 22 36 33 35 50M6 32c18-1 35 6 49 19M58 31C40 30 24 37 10 51"/>
-          </svg>
-        </div>
-      </header>
-      <div class="card-body">
-      <div class="film-strip" aria-hidden="true">
-        <div class="film-holes"></div>
-        <span>OFF-COURT ARCHIVE · 4 SPECIAL MOMENTS · 35MM</span>
-        <div class="film-holes"></div>
-      </div>
-      <div class="polaroid-grid">
-            <article class="polaroid p-gold" style="transform:rotate(-1.5deg)">
-              <div class="pol-tape" aria-hidden="true"></div>
-              <div class="pol-photo">
-                <div class="pol-date">2026.09.19</div>
-                <div class="pol-emoji" aria-hidden="true">🎤</div>
-                <div class="pol-tag">动物园潮歌 party</div>
-              </div>
-              <div class="pol-caption">
-                <h3>下午k！，暂定动物园潮歌party3-6</h3>
-                <p>下午 K 歌，放下排球换麦克风</p>
-              </div>
-            </article>
-            
-            <article class="polaroid p-coral" style="transform:rotate(1.2deg)">
-              <div class="pol-tape" aria-hidden="true"></div>
-              <div class="pol-photo">
-                <div class="pol-date">2026.11.10</div>
-                <div class="pol-emoji" aria-hidden="true">🏐</div>
-                <div class="pol-tag">众筹装备局</div>
-              </div>
-              <div class="pol-caption">
-                <h3>买俩桂标气排球，40左右</h3>
-                <p>买俩桂标气排球，约 40 块</p>
-              </div>
-            </article>
-            
-            <article class="polaroid p-teal" style="transform:rotate(-1.0deg)">
-              <div class="pol-tape" aria-hidden="true"></div>
-              <div class="pol-photo">
-                <div class="pol-date">2026.11.15</div>
-                <div class="pol-emoji" aria-hidden="true">🏠</div>
-                <div class="pol-tag">线下串门日</div>
-              </div>
-              <div class="pol-caption">
-                <h3>33家🐉</h3>
-                <p>33 家集合，打边炉还是打牌</p>
-              </div>
-            </article>
-            
-            <article class="polaroid p-blue" style="transform:rotate(1.4deg)">
-              <div class="pol-tape" aria-hidden="true"></div>
-              <div class="pol-photo">
-                <div class="pol-date">2026.11.15</div>
-                <div class="pol-emoji" aria-hidden="true">🍚</div>
-                <div class="pol-tag">广府乡下饭庄</div>
-              </div>
-              <div class="pol-caption">
-                <h3>广府乡下饭庄</h3>
-                <p>球网换成饭桌，干饭最积极</p>
-              </div>
-            </article>
-            </div>
-      <div class="zine-callout coral">
-        <div class="zc-badge">特别说明</div>
-        <p>以上 4 场不记胜负、不算出勤、也不计入外援榜——只要是这群人，干嘛都热闹。</p>
-      </div>
-    </div>
-      <footer class="card-foot">
-        <div class="foot-left">DOG-BALL CUP · ISSUE 2026</div>
-        <div class="foot-dots"></div>
-        <div class="foot-right">PAGE 09 / 10</div>
-      </footer>
-    </section>
-    
-    <section class="export-card wall-card" id="card-wall" data-card="card-wall">
-      <div class="court-lines" aria-hidden="true"></div>
-      <div class="bg-watermark" aria-hidden="true">10</div>
-      <header class="card-head">
-        <div class="card-head-main">
-          <div class="kicker">
-            <span class="kicker-num">NO.10</span>
-            <span class="kicker-text">ALL-STAR ROSTER</span>
-          </div>
-          <h2>狗球全明星 · 31 人专属球星卡</h2>
-          <p class="card-sub">31 位活跃球友，每人一张年度限定卡。无论你是全勤战神还是限时返场，今年都有你的高光镜头！</p>
-        </div>
-        <div class="jersey-stamp" aria-hidden="true">
-          <svg viewBox="0 0 64 64">
-            <circle cx="32" cy="32" r="27"/>
-            <path d="M12 14c11 8 16 19 17 35M52 13C41 22 36 33 35 50M6 32c18-1 35 6 49 19M58 31C40 30 24 37 10 51"/>
-          </svg>
-        </div>
-      </header>
-      <div class="card-body">
-      <div class="rarity-bar"><span class='rarity-pill legend'>紫金传奇卡 · 5</span><span class='rarity-pill fire'>红莲火力卡 · 8</span><span class='rarity-pill stealth'>深海隐身卡 · 6</span><span class='rarity-pill meme'>整活彩蛋卡 · 7</span><span class='rarity-pill ssr'>限定SSR卡 · 5</span></div>
-      <div class="medal-wall">
-            <article class="medal-card legend">
-              <div class="mc-top">
-                <span class="mc-code">LEGEND #01</span>
-                <span class="mc-icon" aria-hidden="true">👑</span>
-              </div>
-              <div class="mc-player">八万</div>
-              <h3 class="mc-title">狗球杯首席大球头</h3>
-              <p class="mc-verdict">发起12局、出战45场，不仅自己全勤，还练就了“五五二十五”分身术与1506条水群绝技。</p>
-              <div class="mc-stats">
-                <span>出勤 <b>45</b></span>
-                <span>发言 <b>1506</b></span>
-              </div>
-            </article>
-            
-            <article class="medal-card legend">
-              <div class="mc-top">
-                <span class="mc-code">LEGEND #02</span>
-                <span class="mc-icon" aria-hidden="true">🏆</span>
-              </div>
-              <div class="mc-player">宇</div>
-              <h3 class="mc-title">天星全勤王·卑微求球人</h3>
-              <p class="mc-verdict">45场并列铁人榜首！接龙名里写满一长串许愿名单，为了凑齐10个人真是操碎了心。</p>
-              <div class="mc-stats">
-                <span>出勤 <b>45</b></span>
-                <span>发言 <b>620</b></span>
-              </div>
-            </article>
-            
-            <article class="medal-card legend">
-              <div class="mc-top">
-                <span class="mc-code">LEGEND #03</span>
-                <span class="mc-icon" aria-hidden="true">⚡</span>
-              </div>
-              <div class="mc-player">λ</div>
-              <h3 class="mc-title">秒接龙第一快枪手</h3>
-              <p class="mc-verdict">44场高出勤+29次前排秒接！每次发局都自带兵马俑、路障僵尸抽象小作文，群内首席梗王。</p>
-              <div class="mc-stats">
-                <span>出勤 <b>44</b></span>
-                <span>发言 <b>1212</b></span>
-              </div>
-            </article>
-            
-            <article class="medal-card legend">
-              <div class="mc-top">
-                <span class="mc-code">LEGEND #04</span>
-                <span class="mc-icon" aria-hidden="true">💎</span>
-              </div>
-              <div class="mc-player">33</div>
-              <h3 class="mc-title">群聊永动机·全能六边形</h3>
-              <p class="mc-verdict">1607条发言、494次斗图、181次深夜修仙外加5次帮队友代报，球场上下忙得脚不沾地。</p>
-              <div class="mc-stats">
-                <span>出勤 <b>37</b></span>
-                <span>发言 <b>1607</b></span>
-              </div>
-            </article>
-            
-            <article class="medal-card fire">
-              <div class="mc-top">
-                <span class="mc-code">FIRE #05</span>
-                <span class="mc-icon" aria-hidden="true">🥕</span>
-              </div>
-              <div class="mc-player">萝卜</div>
-              <h3 class="mc-title">没有坑的六边形大腿</h3>
-              <p class="mc-verdict">29场硬核出勤，还曾单场召唤“+3神秘外援”直接把人数奶满，如假包换的靠谱队友。</p>
-              <div class="mc-stats">
-                <span>出勤 <b>29</b></span>
-                <span>发言 <b>365</b></span>
-              </div>
-            </article>
-            
-            <article class="medal-card legend">
-              <div class="mc-top">
-                <span class="mc-code">LEGEND #06</span>
-                <span class="mc-icon" aria-hidden="true">🔥</span>
-              </div>
-              <div class="mc-player">Link</div>
-              <h3 class="mc-title">狗求杯联合创始人</h3>
-              <p class="mc-verdict">累计发起10场硬仗，从下午场到夜场无缝切换，“像🐶一样求你”的接龙后缀深入人心。</p>
-              <div class="mc-stats">
-                <span>出勤 <b>28</b></span>
-                <span>发言 <b>225</b></span>
-              </div>
-            </article>
-            
-            <article class="medal-card meme">
-              <div class="mc-top">
-                <span class="mc-code">MEME #07</span>
-                <span class="mc-icon" aria-hidden="true">⏰</span>
-              </div>
-              <div class="mc-player">彦杏</div>
-              <h3 class="mc-title">早八战神·36秒手滑王</h3>
-              <p class="mc-verdict">13个清晨在群里最早冒泡，却也在首局创下“报名36秒光速撤退”的群史最快手滑纪录。</p>
-              <div class="mc-stats">
-                <span>出勤 <b>27</b></span>
-                <span>发言 <b>1017</b></span>
-              </div>
-            </article>
-            
-            <article class="medal-card stealth">
-              <div class="mc-top">
-                <span class="mc-code">STEALTH #08</span>
-                <span class="mc-icon" aria-hidden="true">🤿</span>
-              </div>
-              <div class="mc-player">💣</div>
-              <h3 class="mc-title">人狠话不多·球场刺客</h3>
-              <p class="mc-verdict">闷声干大事代表！全年硬核出勤26场高居前列，群里却只留下54条消息，把所有力气都留在了扣球上。</p>
-              <div class="mc-stats">
-                <span>出勤 <b>26</b></span>
-                <span>发言 <b>54</b></span>
-              </div>
-            </article>
-            
-            <article class="medal-card fire">
-              <div class="mc-top">
-                <span class="mc-code">FIRE #10</span>
-                <span class="mc-icon" aria-hidden="true">🆘</span>
-              </div>
-              <div class="mc-player">Ai</div>
-              <h3 class="mc-title">天降活菩萨·压哨救场王</h3>
-              <p class="mc-verdict">4次在第10顺位关键入局直接救活整场球！还带着常驻外援 yann 和椰树横扫天星。</p>
-              <div class="mc-stats">
-                <span>出勤 <b>25</b></span>
-                <span>发言 <b>682</b></span>
-              </div>
-            </article>
-            
-            <article class="medal-card fire">
-              <div class="mc-top">
-                <span class="mc-code">FIRE #09</span>
-                <span class="mc-icon" aria-hidden="true">🎯</span>
-              </div>
-              <div class="mc-player">阿江</div>
-              <h3 class="mc-title">哈德主理人·实名摇人王</h3>
-              <p class="mc-verdict">出战25场、发起6局，累计带过7位实名外援外加4次帮群友代报，一个人就是一支队伍。</p>
-              <div class="mc-stats">
-                <span>出勤 <b>25</b></span>
-                <span>发言 <b>460</b></span>
-              </div>
-            </article>
-            
-            <article class="medal-card stealth">
-              <div class="mc-top">
-                <span class="mc-code">STEALTH #11</span>
-                <span class="mc-icon" aria-hidden="true">🌙</span>
-              </div>
-              <div class="mc-player">静</div>
-              <h3 class="mc-title">深夜冲浪手·真假球头</h3>
-              <p class="mc-verdict">19场稳定出勤+967条群聊活跃，曾用一场“周五晚真假狗求杯”让全群陷入哲学沉思。</p>
-              <div class="mc-stats">
-                <span>出勤 <b>19</b></span>
-                <span>发言 <b>967</b></span>
-              </div>
-            </article>
-            
-            <article class="medal-card fire">
-              <div class="mc-top">
-                <span class="mc-code">FIRE #13</span>
-                <span class="mc-icon" aria-hidden="true">⚔️</span>
-              </div>
-              <div class="mc-player">蚊子</div>
-              <h3 class="mc-title">百万大军总教头</h3>
-              <p class="mc-verdict">18场出战活力拉满，更凭一己之力创下“蚊子+6”单场召唤6名神秘打野的群史最高摇人纪录。</p>
-              <div class="mc-stats">
-                <span>出勤 <b>18</b></span>
-                <span>发言 <b>451</b></span>
-              </div>
-            </article>
-            
-            <article class="medal-card fire">
-              <div class="mc-top">
-                <span class="mc-code">FIRE #12</span>
-                <span class="mc-icon" aria-hidden="true">🚪</span>
-              </div>
-              <div class="mc-player">朱章杰</div>
-              <h3 class="mc-title">压轴登场·关门大弟子</h3>
-              <p class="mc-verdict">18场出勤里整整7次作为全场最后一人压轴进名单，“🐷接了再说”，主打一个稳稳收尾。</p>
-              <div class="mc-stats">
-                <span>出勤 <b>18</b></span>
-                <span>发言 <b>188</b></span>
-              </div>
-            </article>
-            
-            <article class="medal-card meme">
-              <div class="mc-top">
-                <span class="mc-code">MEME #15</span>
-                <span class="mc-icon" aria-hidden="true">🎭</span>
-              </div>
-              <div class="mc-player">纪哥哥</div>
-              <h3 class="mc-title">百变马甲·黄金错位卡</h3>
-              <p class="mc-verdict">16场出勤换了N个接龙马甲，明明场次不少，却和13场的T.O全年仅同框1次，堪称最熟悉的陌生人。</p>
-              <div class="mc-stats">
-                <span>出勤 <b>16</b></span>
-                <span>发言 <b>364</b></span>
-              </div>
-            </article>
-            
-            <article class="medal-card stealth">
-              <div class="mc-top">
-                <span class="mc-code">STEALTH #14</span>
-                <span class="mc-icon" aria-hidden="true">🦥</span>
-              </div>
-              <div class="mc-player">无尾</div>
-              <h3 class="mc-title">球场隐身侠·表情包大户</h3>
-              <p class="mc-verdict">14场出勤搭配299张表情包，能用一张图解决的绝不打字，还与多位主力达成“擦肩而过”成就。</p>
-              <div class="mc-stats">
-                <span>出勤 <b>15</b></span>
-                <span>发言 <b>572</b></span>
-              </div>
-            </article>
-            
-            <article class="medal-card fire">
-              <div class="mc-top">
-                <span class="mc-code">FIRE #16</span>
-                <span class="mc-icon" aria-hidden="true">🥤</span>
-              </div>
-              <div class="mc-player">T.O</div>
-              <h3 class="mc-title">补水啦代言人·救场奇兵</h3>
-              <p class="mc-verdict">13场出勤拿下2次关键第10人救场，“TO不可能加班”，只要下班就能在天星看到他的身影。</p>
-              <div class="mc-stats">
-                <span>出勤 <b>13</b></span>
-                <span>发言 <b>163</b></span>
-              </div>
-            </article>
-            
-            <article class="medal-card meme">
-              <div class="mc-top">
-                <span class="mc-code">MEME #17</span>
-                <span class="mc-icon" aria-hidden="true">📜</span>
-              </div>
-              <div class="mc-player">长安</div>
-              <h3 class="mc-title">奉旨打球·家属批条持有者</h3>
-              <p class="mc-verdict">13场出战，凭一条 Hé(+1:准许长安打球) 成为年度最让人羡慕的男人，合法合规持证上场！</p>
-              <div class="mc-stats">
-                <span>出勤 <b>13</b></span>
-                <span>发言 <b>133</b></span>
-              </div>
-            </article>
-            
-            <article class="medal-card fire">
-              <div class="mc-top">
-                <span class="mc-code">FIRE #18</span>
-                <span class="mc-icon" aria-hidden="true">🧃</span>
-              </div>
-              <div class="mc-player">刘果</div>
-              <h3 class="mc-title">救场副队长·快乐气氛组</h3>
-              <p class="mc-verdict">“果汁”全年12场出勤就贡献了3次压哨第10人救场，外加35次哈哈大笑，球场快乐源泉。</p>
-              <div class="mc-stats">
-                <span>出勤 <b>12</b></span>
-                <span>发言 <b>314</b></span>
-              </div>
-            </article>
-            
-            <article class="medal-card meme">
-              <div class="mc-top">
-                <span class="mc-code">MEME #19</span>
-                <span class="mc-icon" aria-hidden="true">⭐</span>
-              </div>
-              <div class="mc-player">Patrick Star</div>
-              <h3 class="mc-title">派大星与K·双排固定队</h3>
-              <p class="mc-verdict">10场精准打卡，多次携带黄金搭档“+1:K”并肩作战，接龙里那串163unhappy签名极具辨识度。</p>
-              <div class="mc-stats">
-                <span>出勤 <b>10</b></span>
-                <span>发言 <b>224</b></span>
-              </div>
-            </article>
-            
-            <article class="medal-card fire">
-              <div class="mc-top">
-                <span class="mc-code">FIRE #20</span>
-                <span class="mc-icon" aria-hidden="true">💪</span>
-              </div>
-              <div class="mc-player">月德</div>
-              <h3 class="mc-title">不吃压力·前排冲锋官</h3>
-              <p class="mc-verdict">7场出勤里3次抢占前排捧场，“月德 爷们！不吃压力！！”，每次接龙口号都气势如虹。</p>
-              <div class="mc-stats">
-                <span>出勤 <b>7</b></span>
-                <span>发言 <b>165</b></span>
-              </div>
-            </article>
-            
-            <article class="medal-card stealth">
-              <div class="mc-top">
-                <span class="mc-code">STEALTH #21</span>
-                <span class="mc-icon" aria-hidden="true">🧱</span>
-              </div>
-              <div class="mc-player">大毛</div>
-              <h3 class="mc-title">左手将·直线拦网机器</h3>
-              <p class="mc-verdict">“只会左手、拦直线就完了”，7场实战加1次带外援REEE出征，人未到声先到的技术流代表。</p>
-              <div class="mc-stats">
-                <span>出勤 <b>7</b></span>
-                <span>发言 <b>154</b></span>
-              </div>
-            </article>
-            
-            <article class="medal-card meme">
-              <div class="mc-top">
-                <span class="mc-code">MEME #22</span>
-                <span class="mc-icon" aria-hidden="true">🍊</span>
-              </div>
-              <div class="mc-player">橙九</div>
-              <h3 class="mc-title">早起打卡人·川九分身</h3>
-              <p class="mc-verdict">6场出勤、8个清晨早八发言，不仅自己带外援MEE，还贴心帮纪哥哥代报占坑。</p>
-              <div class="mc-stats">
-                <span>出勤 <b>5</b></span>
-                <span>发言 <b>240</b></span>
-              </div>
-            </article>
-            
-            <article class="medal-card stealth">
-              <div class="mc-top">
-                <span class="mc-code">STEALTH #23</span>
-                <span class="mc-icon" aria-hidden="true">🧤</span>
-              </div>
-              <div class="mc-player">一鸣</div>
-              <h3 class="mc-title">灭霸响指·深夜潜行者</h3>
-              <p class="mc-verdict">顶着“灭霸”称号出战5场，却在群里悄悄贡献了223条发言与19次午夜冒泡，深藏功与名。</p>
-              <div class="mc-stats">
-                <span>出勤 <b>5</b></span>
-                <span>发言 <b>228</b></span>
-              </div>
-            </article>
-            
-            <article class="medal-card ssr">
-              <div class="mc-top">
-                <span class="mc-code">SSR #24</span>
-                <span class="mc-icon" aria-hidden="true">⛵</span>
-              </div>
-              <div class="mc-player">帆</div>
-              <h3 class="mc-title">迎帆启航·专属排面王</h3>
-              <p class="mc-verdict">虽然只出战3场，但直接拥有以自己名字命名的专属接龙《迎帆启航，地爆天星》，排面拉满！</p>
-              <div class="mc-stats">
-                <span>出勤 <b>3</b></span>
-                <span>发言 <b>173</b></span>
-              </div>
-            </article>
-            
-            <article class="medal-card ssr">
-              <div class="mc-top">
-                <span class="mc-code">SSR #25</span>
-                <span class="mc-icon" aria-hidden="true">✨</span>
-              </div>
-              <div class="mc-player">翘翘</div>
-              <h3 class="mc-title">限时回归版·远古球头</h3>
-              <p class="mc-verdict">早在7月就发起过16人大局的元老球头，下半年化身“限时回归版翘”，每次出现都是惊喜。</p>
-              <div class="mc-stats">
-                <span>出勤 <b>3</b></span>
-                <span>发言 <b>128</b></span>
-              </div>
-            </article>
-            
-            <article class="medal-card stealth">
-              <div class="mc-top">
-                <span class="mc-code">STEALTH #30</span>
-                <span class="mc-icon" aria-hidden="true">🎯</span>
-              </div>
-              <div class="mc-player">蓝蓝</div>
-              <h3 class="mc-title">百发百中·表情包狙击手</h3>
-              <p class="mc-verdict">2场出勤、106条发言里藏着104张表情包，纯文字仅2条，用最酷的姿态做最纯粹的斗图党。</p>
-              <div class="mc-stats">
-                <span>出勤 <b>2</b></span>
-                <span>发言 <b>242</b></span>
-              </div>
-            </article>
-            
-            <article class="medal-card ssr">
-              <div class="mc-top">
-                <span class="mc-code">SSR #27</span>
-                <span class="mc-icon" aria-hidden="true">🃏</span>
-              </div>
-              <div class="mc-player">常军</div>
-              <h3 class="mc-title">球场一霸·精准闪现卡</h3>
-              <p class="mc-verdict">2场精选出勤，在接龙里留下“没有坑的萝卜”同款皮肤与“球场一霸”传说，稀有度极高。</p>
-              <div class="mc-stats">
-                <span>出勤 <b>2</b></span>
-                <span>发言 <b>13</b></span>
-              </div>
-            </article>
-            
-            <article class="medal-card ssr">
-              <div class="mc-top">
-                <span class="mc-code">SSR #26</span>
-                <span class="mc-icon" aria-hidden="true">🎟</span>
-              </div>
-              <div class="mc-player">529</div>
-              <h3 class="mc-title">双抢救场·首局摇人先驱</h3>
-              <p class="mc-verdict">仅出战2场却全部拿满高光：2次前排捧场、2次压哨救场，还带上了全群第一位外援“宇乐”。</p>
-              <div class="mc-stats">
-                <span>出勤 <b>2</b></span>
-                <span>发言 <b>4</b></span>
-              </div>
-            </article>
-            
-            <article class="medal-card meme">
-              <div class="mc-top">
-                <span class="mc-code">MEME #28</span>
-                <span class="mc-icon" aria-hidden="true">🍜</span>
-              </div>
-              <div class="mc-player">想吃火鸡面</div>
-              <h3 class="mc-title">火鸡面教主·秒接达人</h3>
-              <p class="mc-verdict">2场出勤就有1次前排秒接，群聊169条活跃发言，让人每次看到名字都忍不住想点夜宵。</p>
-              <div class="mc-stats">
-                <span>出勤 <b>2</b></span>
-                <span>发言 <b>2</b></span>
-              </div>
-            </article>
-            
-            <article class="medal-card meme">
-              <div class="mc-top">
-                <span class="mc-code">MEME #29</span>
-                <span class="mc-icon" aria-hidden="true">👑</span>
-              </div>
-              <div class="mc-player">Hé</div>
-              <h3 class="mc-title">长安全球后援会长官</h3>
-              <p class="mc-verdict">虽只亲自下场1次，但凭2次硬核代报和那句封神的“准许长安打球”，稳坐年度名场面C位。</p>
-              <div class="mc-stats">
-                <span>出勤 <b>1</b></span>
-                <span>发言 <b>73</b></span>
-              </div>
-            </article>
-            
-            <article class="medal-card ssr">
-              <div class="mc-top">
-                <span class="mc-code">SSR #31</span>
-                <span class="mc-icon" aria-hidden="true">🌈</span>
-              </div>
-              <div class="mc-player">Sommm（</div>
-              <h3 class="mc-title">神秘压线SSR·一击脱离</h3>
-              <p class="mc-verdict">1场限定出勤即解锁“关门终结者”成就，在群里惜字如金，如同SSR卡牌般可遇不可求。</p>
-              <div class="mc-stats">
-                <span>出勤 <b>1</b></span>
-                <span>发言 <b>2</b></span>
-              </div>
-            </article>
-            </div>
-      <div class="wall-outro">
-        <b>2026 SEASON COMPLETE</b>
-        <span>下一年，继续求求，继续打球！</span>
-      </div>
-    </div>
-      <footer class="card-foot">
-        <div class="foot-left">DOG-BALL CUP · ISSUE 2026</div>
-        <div class="foot-dots"></div>
-        <div class="foot-right">PAGE 10 / 10</div>
-      </footer>
-    </section>
-    </main>
   <script>
-    if (new URLSearchParams(location.search).get('scale') === '2') document.documentElement.classList.add('scale-2');
+    (function () {
+      const RUNTIME = Object.assign(
+        { online: false, token: "", baseUrl: "" },
+        window.DASHBOARD_RUNTIME || {}
+      );
+      const PAYLOADS = window.DASHBOARD_PAYLOADS || {
+        reportText: "",
+        jsonText: ""
+      };
+      const EMBEDDED_DATA = window.PAGE_DATA;
+      let activeData = EMBEDDED_DATA;
+
+      function renderPage(D) {
+        if (!D) return;
+        activeData = D;
+        window.PAGE_DATA = D;
+
+        // 1. 顶部横幅
+        document.title = D.meta.pageTitle || D.meta.heroTitle;
+        const heroEl = document.getElementById("heroContainer");
+        heroEl.innerHTML = `
+          <div class="hero-title-group">
+            <h1 id="heroTitleTrigger">${D.meta.heroTitle}</h1>
+            <p class="hero-subtitle">${D.meta.heroSubtitle}</p>
+          </div>
+          <div class="hero-badges">
+            ${D.meta.badges.map(b => `<div class="pill-badge">${b.label} <span>${b.value}</span></div>`).join("")}
+          </div>
+        `;
+        // 2. 核心汇总指标
+        document.getElementById("statsContainer").innerHTML = D.summaryStats.map(s => `
+          <div class="stat-card">
+            <div class="stat-icon">${s.icon}</div>
+            <div class="stat-label">${s.label}</div>
+            <div class="stat-value">${s.value} <small>${s.unit}</small></div>
+            <div class="stat-desc">${s.desc}</div>
+          </div>
+        `).join("");
+
+        // 3. 球头榜
+        const maxHostCount = Math.max(...D.hostBoard.items.map(i => Number(i.count) || 0), 1);
+        document.getElementById("hostBoardContainer").innerHTML = `
+          <div class="board-header">
+            <h3>${D.hostBoard.title}</h3>
+            <span class="board-tag">${D.hostBoard.tag}</span>
+          </div>
+          <div class="rank-list">
+            ${D.hostBoard.items.map((item, idx) => {
+              const pct = item.percent !== undefined ? item.percent : Math.round((item.count / maxHostCount) * 100);
+              return `
+                <div class="rank-item">
+                  <div class="rank-num">${idx + 1}</div>
+                  <div class="rank-info">
+                    <div class="rank-top-line">
+                      <span class="rank-name">${item.name}</span>
+                      <span class="rank-score">${item.count} ${item.unit || "场"}</span>
+                    </div>
+                    <div class="progress-track"><div class="progress-bar" style="width: ${pct}%"></div></div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+
+        // 4. 铁人榜
+        document.getElementById("ironBoardContainer").innerHTML = `
+          <div class="board-header">
+            <h3>${D.ironBoard.title}</h3>
+            <span class="board-tag">${D.ironBoard.tag}</span>
+          </div>
+          <div class="iron-grid">
+            ${D.ironBoard.items.map((item, idx) => `
+              <div class="iron-item">
+                <div class="iron-left"><span class="iron-badge">#${idx + 1}</span><span class="rank-name">${item.name}</span></div>
+                <span class="iron-count">${item.count}</span>
+              </div>
+            `).join("")}
+          </div>
+          ${D.ironBoard.noteHtml ? `<div class="iron-note">${D.ironBoard.noteHtml}</div>` : ""}
+        `;
+
+        // 5. 闪电秒接榜
+        document.getElementById("fastBoardContainer").innerHTML = `
+          <div class="board-header">
+            <h3>${D.fastBoard.title}</h3>
+            <span class="board-tag">${D.fastBoard.tag}</span>
+          </div>
+          ${D.fastBoard.items.map((item, idx) => `
+            <div class="speed-card">
+              <div class="speed-top">
+                <span class="speed-name"><span class="rank-num" style="display:inline-flex">${idx + 1}</span> ${item.name}</span>
+                <span class="speed-highlight">${item.highlight}</span>
+              </div>
+              <div class="speed-meta">
+                <span>3分钟内秒接 <strong>${item.fastCount}</strong></span>
+                <span>参与 <strong>${item.joinCount}</strong></span>
+                <span>总中位 <strong>${item.median}</strong></span>
+              </div>
+            </div>
+          `).join("")}
+        `;
+
+        // 6. 佛系慢接榜
+        document.getElementById("slowBoardContainer").innerHTML = `
+          <div class="board-header">
+            <h3>${D.slowBoard.title}</h3>
+            <span class="board-tag">${D.slowBoard.tag}</span>
+          </div>
+          <div class="rank-list">
+            ${D.slowBoard.items.map((item, idx) => `
+              <div class="rank-item">
+                <div class="rank-num">${idx + 1}</div>
+                <div class="rank-info">
+                  <div class="rank-top-line">
+                    <span class="rank-name">${item.name} <small style="color:var(--cocoa-light)">${item.sub || ""}</small></span>
+                    <span class="rank-score">${item.score}</span>
+                  </div>
+                  <div class="progress-track"><div class="progress-bar" style="width: ${item.percent || 100}%"></div></div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+
+        // 7. 鸽王排行榜
+        document.getElementById("pigeonRankContainer").innerHTML = `
+          <div class="board-header">
+            <h3>${D.pigeonRankBoard.title}</h3>
+            <span class="board-tag">${D.pigeonRankBoard.tag}</span>
+          </div>
+          <div class="rank-list">
+            ${D.pigeonRankBoard.items.map((item, idx) => `
+              <div class="rank-item">
+                <div class="rank-num">${idx + 1}</div>
+                <div class="rank-info">
+                  <div class="rank-top-line">
+                    <span class="rank-name">${item.name}</span>
+                    <span class="pigeon-badge">${item.badge}</span>
+                  </div>
+                  <div style="font-size: 0.8rem; color: var(--cocoa-mid);">${item.detail}</div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+
+        // 8. 鸽子案发现场
+        document.getElementById("pigeonLogContainer").innerHTML = `
+          <div class="board-header">
+            <h3>${D.pigeonLogBoard.title}</h3>
+            <span class="board-tag">${D.pigeonLogBoard.tag}</span>
+          </div>
+          <div class="pigeon-log-list">
+            ${D.pigeonLogBoard.items.map(item => `
+              <div class="pigeon-log-item">
+                <div class="pigeon-date-title"><span class="date-tag">${item.date}</span> ${item.title}</div>
+                <div class="pigeon-names">
+                  ${item.names.map(n => `<span class="pigeon-chip">${n}</span>`).join("")}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+
+        // 9. 完整记录表与筛选
+        const records = D.records || [];
+        const highlightHost = D.meta.highlightHost || "λ";
+        document.getElementById("recordsSectionTitle").textContent = `${records.length} 场接龙完整台账`;
+        document.getElementById("footerNote").textContent = D.meta.footerNote || "";
+
+        const groupedCount = records.filter(r => r.grouped).length;
+        const pigeonSceneCount = records.filter(r => r.pigeon > 0).length;
+        const hostCount = records.filter(r => r.host === highlightHost).length;
+
+        const filterBtnsContainer = document.getElementById("filterBtnsContainer");
+        filterBtnsContainer.innerHTML = `
+          <button class="filter-btn active" data-filter="all">全部 (${records.length})</button>
+          <button class="filter-btn" data-filter="grouped">✓ 已成团 (${groupedCount})</button>
+          <button class="filter-btn" data-filter="pigeon">🕊️ 有鸽子 (${pigeonSceneCount})</button>
+          <button class="filter-btn" data-filter="host">${highlightHost}发起 (${hostCount})</button>
+        `;
+
+        const tbody = document.getElementById("recordsBody");
+        const filterBtns = filterBtnsContainer.querySelectorAll(".filter-btn");
+        const searchInput = document.getElementById("searchInput");
+
+        let currentFilter = "all";
+        let searchKeyword = searchInput.value.trim();
+
+        function renderTable() {
+          const filtered = records.filter(item => {
+            if (currentFilter === "grouped" && !item.grouped) return false;
+            if (currentFilter === "pigeon" && item.pigeon === 0) return false;
+            if (currentFilter === "host" && item.host !== highlightHost) return false;
+            if (searchKeyword) {
+              const kw = searchKeyword.toLowerCase();
+              return (
+                item.date.toLowerCase().includes(kw) ||
+                item.desc.toLowerCase().includes(kw) ||
+                item.host.toLowerCase().includes(kw)
+              );
+            }
+            return true;
+          });
+
+          tbody.innerHTML = filtered.map(item => {
+            const [finalNum, peakNum] = item.ratio.split("/");
+            const hostClass = item.host === highlightHost ? "initiator-chip bobo" : "initiator-chip";
+            const pigeonHtml = item.pigeon > 0
+              ? `<span class="pigeon-badge">${item.pigeon} 羽</span>`
+              : `<span class="status-no">0</span>`;
+            const groupedHtml = item.grouped
+              ? `<span class="status-ok">✓ 成团</span>`
+              : `<span class="status-no">—</span>`;
+
+            return `
+              <tr>
+                <td><span class="date-tag">${item.date}</span></td>
+                <td style="font-weight: 600;">${item.desc}</td>
+                <td><span class="${hostClass}">${item.host}</span></td>
+                <td class="count-ratio">${finalNum} <small>/ ${peakNum}</small></td>
+                <td>${pigeonHtml}</td>
+                <td>${groupedHtml}</td>
+                <td style="font-weight: 600; color: var(--cocoa-mid);">${item.median}</td>
+              </tr>
+            `;
+          }).join("");
+        }
+
+        filterBtns.forEach(btn => {
+          btn.onclick = () => {
+            filterBtns.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            currentFilter = btn.getAttribute("data-filter");
+            renderTable();
+          };
+        });
+
+        searchInput.oninput = e => {
+          searchKeyword = e.target.value.trim();
+          renderTable();
+        };
+
+        renderTable();
+      }
+
+      // 时长转为秒，用于计算慢接榜比例条
+      function durationToSeconds(str) {
+        let total = 0;
+        const d = str.match(/([\d.]+)\s*天/);
+        const h = str.match(/([\d.]+)\s*小时/);
+        const m = str.match(/([\d.]+)\s*分/);
+        const s = str.match(/([\d.]+)\s*秒/);
+        if (d) total += parseFloat(d[1]) * 86400;
+        if (h) total += parseFloat(h[1]) * 3600;
+        if (m) total += parseFloat(m[1]) * 60;
+        if (s) total += parseFloat(s[1]);
+        return total;
+      }
+
+      // 文本解析器
+      function parseReportText(raw) {
+        const text = raw.replace(/\uFFFC/g, "").replace(/\r\n/g, "\n");
+        const lines = text.split("\n");
+
+        const result = JSON.parse(JSON.stringify(activeData));
+        const records = [];
+        const hostItems = [];
+        const ironItems = [];
+        const fastItems = [];
+        const slowItems = [];
+        const pigeonRankItems = [];
+        const pigeonLogItems = [];
+
+        let section = "header";
+        let inTableBody = false;
+
+        let memberCount = "";
+        let totalCount = "";
+        let nativeCount = "";
+        let groupCount = "";
+        let groupRate = "";
+        let sumApply = "";
+        let sumPeak = "";
+        let sumValid = "";
+        let sumPigeon = "";
+        let sumPigeonGames = "";
+        let sumPigeonRate = "";
+        let avgRespRate = "";
+        let avgGroupRate = "";
+        let medRespVal = "";
+        let medRespUnit = "";
+        let avgRespVal = "";
+        let avgRespUnit = "";
+        let dateSpanText = "";
+
+        let hostTag = result.hostBoard.tag;
+        let fastTag = result.fastBoard.tag;
+        let pigeonRankTag = result.pigeonRankBoard.tag;
+
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i];
+          const trimmed = line.trim();
+          if (!trimmed) continue;
+
+          if (/^-{10,}$/.test(trimmed)) {
+            if (section === "header" || section === "table") {
+              inTableBody = !inTableBody;
+              section = inTableBody ? "table" : "afterTable";
+            }
+            continue;
+          }
+
+          if (inTableBody) {
+            const tailMatch = trimmed.match(/^(\d{2}-\d{2})\s+(.+?)\s+(\d+\/\d+)\s+(\d+)\s+(?:(✓)\s+)?(\S+)$/);
+            if (tailMatch) {
+              const date = tailMatch[1];
+              const middle = tailMatch[2];
+              const ratio = tailMatch[3];
+              const pigeon = parseInt(tailMatch[4], 10);
+              const grouped = Boolean(tailMatch[5]);
+              const median = tailMatch[6];
+
+              let desc = middle;
+              let host = "";
+              const multiSplit = middle.split(/\s{2,}/);
+              if (multiSplit.length >= 2) {
+                host = multiSplit.pop().trim();
+                desc = multiSplit.join(" ").trim();
+              } else {
+                const idx = middle.lastIndexOf(" ");
+                if (idx > 0) {
+                  desc = middle.slice(0, idx).trim();
+                  host = middle.slice(idx + 1).trim();
+                }
+              }
+              records.push({ date, desc, host, ratio, pigeon, grouped, median });
+            }
+            continue;
+          }
+
+          // 识别分区标题
+          if (trimmed.startsWith("汇总:")) { section = "summary"; continue; }
+          if (trimmed.startsWith("鸽子名单")) { section = "pigeonLog"; continue; }
+          if (trimmed.startsWith("球头榜")) {
+            section = "host";
+            const m = trimmed.match(/（(.+?)）/);
+            if (m) hostTag = m[1].replace(/Top(\d+)/i, "Top $1");
+            continue;
+          }
+          if (trimmed.startsWith("铁人榜")) { section = "iron"; continue; }
+          if (trimmed.startsWith("秒接榜")) {
+            section = "fast";
+            const m = trimmed.match(/（(.+?)）/);
+            if (m) fastTag = m[1].replace(/≥(\d+)\s*场/, "≥$1场");
+            continue;
+          }
+          if (trimmed.startsWith("最慢")) { section = "slow"; continue; }
+          if (trimmed.startsWith("鸽子榜")) {
+            section = "pigeonRank";
+            const m = trimmed.match(/（(.+?)）/);
+            if (m) pigeonRankTag = m[1].replace(/Top(\d+)/i, "Top $1");
+            continue;
+          }
+
+          // 按分区解析内容
+          if (section === "header") {
+            const mSpan = trimmed.match(/时间范围:\s*(.+?)\s{2,}/);
+            if (mSpan) dateSpanText = mSpan[1].trim();
+            const mMem = trimmed.match(/群成员:\s*(\d+\s*人)/);
+            if (mMem) memberCount = mMem[1].replace(/\s+/g, " ");
+            const mNat = trimmed.match(/原生\s*(\d+)/);
+            if (mNat) nativeCount = mNat[1];
+          } else if (section === "summary") {
+            const mTot = trimmed.match(/发起接龙总数\s+(\d+)\s*场（([^）]+)）.*?(\d+)\s*场（([\d.]+%)）/);
+            if (mTot) {
+              totalCount = mTot[1];
+              const mN = mTot[2].match(/原生\s*(\d+)/);
+              if (mN) nativeCount = mN[1];
+              groupCount = mTot[3];
+              groupRate = mTot[4];
+            }
+            const mCum = trimmed.match(/累计接龙人次\s+(\d+).*?历史总峰值人次\s+(\d+)/);
+            if (mCum) {
+              sumApply = mCum[1];
+              sumPeak = mCum[2];
+            }
+            const mVal = trimmed.match(/最终有效人次\s+(\d+)/);
+            if (mVal) sumValid = mVal[1];
+            const mPig = trimmed.match(/鸽子（接龙后取消）\s+(\d+)\s*次，涉及\s*(\d+)\s*场（鸽子率\s*([\d.]+%)）/);
+            if (mPig) {
+              sumPigeon = mPig[1];
+              sumPigeonGames = mPig[2];
+              sumPigeonRate = mPig[3];
+            }
+            const mResp = trimmed.match(/平均响应率\s+([\d.]+%)/);
+            if (mResp) avgRespRate = mResp[1];
+            const mAvgGrp = trimmed.match(/平均成团率\(满10\)\s+([\d.]+%)/);
+            if (mAvgGrp) avgGroupRate = mAvgGrp[1];
+            const mTime = trimmed.match(/中位数\s*([\d.]+)\s*(\S+)\s*\/\s*平均\s*([\d.]+)\s*(\S+)/);
+            if (mTime) {
+              medRespVal = mTime[1];
+              medRespUnit = mTime[2];
+              avgRespVal = mTime[3];
+              avgRespUnit = mTime[4];
+            }
+          } else if (section === "pigeonLog") {
+            const sepIdx = trimmed.lastIndexOf(": ");
+            const mDate = trimmed.match(/^(\d{2}-\d{2})\s+/);
+            if (mDate && sepIdx > 6) {
+              const date = mDate[1];
+              const title = trimmed.slice(date.length, sepIdx).trim();
+              const names = trimmed.slice(sepIdx + 2).split("、").map(s => s.trim()).filter(Boolean);
+              pigeonLogItems.push({ date, title, names });
+            }
+          } else if (section === "host") {
+            const m = trimmed.match(/^\d+\.\s+(.+?)\s+(\d+)\s*场/);
+            if (m) hostItems.push({ name: m[1].trim(), count: parseInt(m[2], 10), unit: "场" });
+          } else if (section === "iron") {
+            const m = trimmed.match(/^\d+\.\s+(.+?)\s+(\d+\/\d+\s*场)/);
+            if (m) ironItems.push({ name: m[1].trim(), count: m[2].replace(/\s+/g, " ") });
+          } else if (section === "fast") {
+            const m = trimmed.match(/^\d+\.\s+(.+?)\s+最快前3均值\s+(\S+)\s*\|\s*最快纪录\s+(\S+)\s*\|\s*3分钟内秒接\s+(\S+)\s*（共参与\s*(\d+\s*场)，总中位\s*([^）]+)）/);
+            if (m) {
+              fastItems.push({
+                name: m[1].trim(),
+                highlight: `最快前3均值 ${m[2]} · 纪录 ${m[3]}`,
+                fastCount: m[4].trim(),
+                joinCount: m[5].replace(/\s+/g, ""),
+                median: m[6].trim()
+              });
+            }
+          } else if (section === "slow") {
+            const m = trimmed.match(/^\d+\.\s+(.+?)\s+总中位\s+([^\s（]+)\s*（(\d+)\s*场）/);
+            if (m) {
+              const scoreRaw = m[2].trim();
+              const scoreFormatted = scoreRaw.replace(/([\d.]+)(天|小时|分|秒)/, "$1 $2");
+              slowItems.push({
+                name: m[1].trim(),
+                sub: `（参与 ${m[3]} 场）`,
+                score: `总中位 ${scoreFormatted}`,
+                seconds: durationToSeconds(scoreRaw)
+              });
+            }
+          } else if (section === "pigeonRank") {
+            const m = trimmed.match(/^\d+\.\s+(.+?)\s+(\d+\s*次)（([^）]+)）/);
+            if (m) {
+              pigeonRankItems.push({
+                name: m[1].trim(),
+                badge: m[2].replace(/\s+/g, " "),
+                detail: `案发日期：${m[3].trim()}`
+              });
+            }
+          }
+        }
+
+        if (records.length === 0) {
+          throw new Error("没有识别到接龙台账表格，请检查是否粘贴了完整统计文本");
+        }
+
+        // 计算日期跨度
+        let finalSpan = dateSpanText;
+        if (!finalSpan || finalSpan.includes("最早")) {
+          finalSpan = `${records[0].date} ~ ${records[records.length - 1].date}`;
+        }
+
+        result.meta.badges = [
+          { label: "📅 统计跨度", value: finalSpan },
+          { label: "👥 群成员", value: memberCount || result.meta.badges[1].value },
+          { label: "🏐 原生接龙", value: `${nativeCount || totalCount || records.length} 场` }
+        ];
+
+        result.summaryStats = [
+          { icon: "📣", label: "发起接龙总数", value: totalCount || String(records.length), unit: "场", desc: `成团（满10人）${groupCount || records.filter(r => r.grouped).length} 场 · ${groupRate || "-"}` },
+          { icon: "🙌", label: "最终有效人次", value: sumValid || "-", unit: "人次", desc: `累计报名 ${sumApply || "-"} · 历史总峰值 ${sumPeak || "-"}` },
+          { icon: "🔥", label: "平均成团率 (满10人)", value: avgGroupRate || "-", unit: "热度", desc: `单场平均群响应率 ${avgRespRate || "-"}` },
+          { icon: "⏱️", label: "中位响应时间", value: medRespVal || "-", unit: medRespUnit || "小时", desc: `剔除发起人 · 平均 ${avgRespVal || "-"} ${avgRespUnit || "小时"}` },
+          { icon: "🕊️", label: "累计鸽子次数", value: sumPigeon || "0", unit: "次", desc: `涉及 ${sumPigeonGames || "0"} 场接龙 · 鸽子率 ${sumPigeonRate || "0%"}` }
+        ];
+
+        if (hostItems.length) {
+          result.hostBoard = { title: "👑 球头榜", tag: hostTag, items: hostItems };
+        }
+        if (ironItems.length) {
+          const fullList = [];
+          ironItems.forEach((it, idx) => {
+            const m = it.count.match(/(\d+)\/(\d+)/);
+            if (m && m[1] === m[2]) {
+              fullList.push(`${it.name}（${m[1]}场${idx === 0 ? "全勤" : ""}零鸽）`);
+            }
+          });
+          result.ironBoard = {
+            title: "🦾 铁人榜",
+            tag: "最终留存 / 报名总场次 Top 10",
+            noteHtml: fullList.length ? `💡 <strong>全勤满贯选手：</strong>${fullList.join("、")}` : "",
+            items: ironItems
+          };
+        }
+        if (fastItems.length) {
+          result.fastBoard = { title: "⚡ 闪电秒接榜", tag: fastTag, items: fastItems };
+        }
+        if (slowItems.length) {
+          const maxSec = Math.max(...slowItems.map(s => s.seconds), 1);
+          result.slowBoard = {
+            title: "🦥 佛系慢接榜",
+            tag: "按总中位响应时间",
+            items: slowItems.map(s => ({
+              name: s.name,
+              sub: s.sub,
+              score: s.score,
+              percent: Math.round((s.seconds / maxSec) * 100)
+            }))
+          };
+        }
+        if (pigeonRankItems.length) {
+          result.pigeonRankBoard = { title: "🕊️ 鸽王排行榜", tag: pigeonRankTag, items: pigeonRankItems };
+        }
+        if (pigeonLogItems.length) {
+          result.pigeonLogBoard = {
+            title: "🔎 鸽子案发现场",
+            tag: `共 ${pigeonLogItems.length} 场出现退出记录`,
+            items: pigeonLogItems
+          };
+        }
+        result.records = records;
+
+        return result;
+      }
+
+      renderPage(activeData);
+    })();
   </script>
+
+  <script>
+    (function () {
+      const openButton = document.getElementById("openAnnualReportBtn");
+      const dialog = document.getElementById("annualReportDialog");
+      const closeButton = document.getElementById("closeAnnualReportBtn");
+      const frame = document.getElementById("annualReportFrame");
+
+      function openReport() {
+        if (!frame.dataset.loaded) {
+          frame.src = frame.dataset.src;
+          frame.dataset.loaded = "true";
+        }
+        if (!dialog.open) dialog.showModal();
+        document.body.classList.add("annual-report-open");
+      }
+
+      function closeReport() {
+        if (dialog.open) dialog.close();
+        document.body.classList.remove("annual-report-open");
+        openButton.focus({ preventScroll: true });
+      }
+
+      openButton.onclick = openReport;
+      closeButton.onclick = closeReport;
+      dialog.addEventListener("cancel", event => {
+        event.preventDefault();
+        closeReport();
+      });
+      dialog.addEventListener("close", () => {
+        document.body.classList.remove("annual-report-open");
+      });
+    })();
+  </script>
+
 </body>
 </html>
