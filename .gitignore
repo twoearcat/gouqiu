@@ -23,6 +23,10 @@ wechat*.json
 contacts*.json
 members*.json
 export*.json
+candidate_results.json
+candidates*.json
+confirmed_rules.json
+export_audit.json
 *.har
 *.csv
 *.xlsx
@@ -30,6 +34,14 @@ export*.json
 *.zip
 *.7z
 *.rar
+
+# Annual report intermediates and local review artifacts
+群年度报告.html
+群年度报告_长图.png
+*核对清单.md
+cards/
+scripts/.vendor/
+.vendor/
 
 # WeChat and browser state
 .wechat/

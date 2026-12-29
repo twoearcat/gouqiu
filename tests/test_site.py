@@ -146,6 +146,15 @@ class SiteBuildTests(unittest.TestCase):
         self.assertNotIn('<div class="sw-time">36<small>秒</small></div>', annual_report)
         self.assertNotIn('<div class="sw-time">68<small>分钟</small></div>', annual_report)
 
+    def test_readme_separates_dashboard_and_annual_report_updates(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("普通“更新数据”只更新", readme)
+        self.assertIn("不得运行年度报告脚本", readme)
+        self.assertIn("只有主人明确强调要更新年度报告时", readme)
+        self.assertIn(".\\scripts\\update-and-push.ps1 -Push", readme)
+        self.assertIn(".\\scripts\\update-annual-report.ps1 -Push", readme)
+        self.assertTrue((ROOT / "scripts" / "update-annual-report.ps1").is_file())
+
     def test_private_material_is_ignored_but_public_site_files_are_not(self):
         private_paths = (
             ".env",
@@ -155,6 +164,15 @@ class SiteBuildTests(unittest.TestCase):
             "dashboard-bundle-2026.json",
             "raw-report.json",
             "chat-export.json",
+            "candidate_results.json",
+            "confirmed_rules.json",
+            "export_audit.json",
+            "数据核对清单.md",
+            "奖项候选核对清单.md",
+            "群年度报告.html",
+            "群年度报告_长图.png",
+            "cards/01_封面.png",
+            "scripts/.vendor/playwright.py",
             "accounts/me.json",
             "profiles/Default/Cookies",
             ".wechat/session.db",

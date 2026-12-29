@@ -9,6 +9,22 @@
 
 推送到 `main` 后，GitHub Pages 会自动发布。通常等待 1 到 5 分钟，再用无痕窗口或强制刷新查看最新数据
 
+## Agent 触发词规则
+
+后续 agent 必须先按主人的原话判断要执行哪条流程，不能默认顺手更新年度报告
+
+| 主人原话 | 必须执行的流程 | 年度报告是否允许修改 |
+| --- | --- | --- |
+| “更新数据”“更新接龙数据”“刷新接龙统计” | 只运行 `.\scripts\update-and-push.ps1 -Push` | 不允许 |
+| “更新年度报告”“年度报告也更新”“全部更新”“连年度报告一起更新” | 运行 `.\scripts\update-annual-report.ps1 -Push` | 必须更新 |
+| “检查一下”“看看数据”“先别更新” | 只做只读检查 | 不允许 |
+
+普通“更新数据”只更新 `data/dashboard-data.json` 和首页 `index.html`，不得运行年度报告脚本，也不得修改 `annual-report/index.html`
+
+只有主人明确强调要更新年度报告时，才允许执行年度报告自动化流程。年度报告流程会同时刷新接龙统计并推送，确保主人打开网页就能看到完整的新版本
+
+如果年度报告生成出现“称号墙覆盖不一致”、成员身份冲突、源数据一致性失败或测试失败，agent 必须停下来报告具体原因，不能跳过检查，也不能手工修改最终 HTML 冒充生成结果
+
 ## 页面结构
 
 - `index.html`：公开接龙统计首页，不含复制、导出、返回选群等管理入口
@@ -29,13 +45,48 @@
 E:\wanjv\exports\2026狗球年度报告\index.html
 ```
 
-需要更新或修复年度报告时，先在原年度报告仓库完成修改并验证，再把它的 `index.html` 整文件复制到本仓库的 `annual-report/index.html`
+原年度报告目录是本地生成源，不是公开部署仓库。不要从这个目录执行 `git push`，因为它和公开仓库指向同一个远程，推送会覆盖当前接龙统计主页
 
-不要在两个目录里分别手工修数据，也不要用本仓库里的旧副本反向覆盖原年度报告。同步后应确认两个文件的 SHA-256 哈希完全一致，并运行测试中的年度报告口径检查
+只有主人明确要求更新年度报告时，运行
 
-## 后续 Agent 固定更新流程
+```powershell
+Set-Location E:\wanjv\狗求杯接龙统计
+.\scripts\update-annual-report.ps1 -Push
+```
 
-后续更新请直接按下面步骤执行
+这个脚本会自动完成
+
+- 检查公开仓库位于 `main`，且暂存区没有混入其他文件
+- 在原年度报告目录运行 `build_audit.py`
+- 运行 `build_candidates.py` 重新计算年度统计
+- 运行 `check_source_consistency.py` 检查关键事实
+- 运行 `build_report.py` 生成 `群年度报告.html`
+- 将 `群年度报告.html` 同步成原目录的 `index.html`
+- 整文件同步到本仓库的 `annual-report/index.html`
+- 校验两个年度报告文件的 SHA-256 完全一致
+- 运行公开站点测试和年度报告口径检查
+- 只提交 `annual-report/index.html`
+- 最后更新接龙统计并推送到 `origin/main`
+
+如果还需要重新导出十张分卡和年度长图，才额外传入
+
+```powershell
+.\scripts\update-annual-report.ps1 -ExportImages -Push
+```
+
+不要在公开仓库和原年度报告目录里分别手工改数据，也不要用公开仓库里的旧副本反向覆盖原年度报告
+
+## 普通更新数据
+
+主人只说“更新数据”或“更新接龙数据”时，只运行
+
+```powershell
+.\scripts\update-and-push.ps1 -Push
+```
+
+这条流程不会运行年度报告脚本，也不会修改 `annual-report/index.html`
+
+后续 agent 按下面步骤确认
 
 1. 先确认仓库和当前状态
 
@@ -125,10 +176,12 @@ $bundle = Join-Path $env:TEMP "gouqiu-bundle.json"
 
 - 原始微信群聊记录、联系人、成员 ID、原始消息和未经处理的提取结果
 - `dashboard bundle`、原始 JSON、CSV、Excel、压缩包和临时导出
+- `candidate_results.json`、`confirmed_rules.json`、`export_audit.json` 和年度报告中间文件
+- `数据核对清单.md`、`奖项候选核对清单.md`、`群年度报告.html`、年度长图和 `cards/`
 - `NewJielong.py` 及 `E:\wanjv\微信小玩具合集` 里的私人工具文件
 - `wechat-cli` 账号、数据库、缓存、登录态、Cookie 和浏览器配置
 - `.env`、密钥、证书、令牌、密码、日志和本地私有配置
-- `.tmp/`、`private/`、`local/`、`exports/`、`accounts/`、`profiles/` 等目录
+- `.tmp/`、`private/`、`local/`、`exports/`、`accounts/`、`profiles/`、`.vendor/` 等目录
 
 `.gitignore` 已经覆盖这些常见路径和文件类型，但它只是兜底，不是授权。不要使用 `git add -f` 强行加入被忽略文件
 
