@@ -47,6 +47,13 @@ if ($LASTEXITCODE -ne 0) {
 & git -C $root diff --quiet -- data/dashboard-data.json index.html
 if ($LASTEXITCODE -eq 0) {
     Write-Host "狗求杯接龙数据没有变化"
+    if ($Push) {
+        & git -C $root push
+        if ($LASTEXITCODE -ne 0) {
+            throw "推送到远程仓库失败"
+        }
+        Write-Host "已推送当前分支中尚未发布的提交"
+    }
     exit 0
 }
 
