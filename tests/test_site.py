@@ -132,12 +132,12 @@ class SiteBuildTests(unittest.TestCase):
             ROOT / "annual-report" / "index.html"
         ).read_text(encoding="utf-8")
         corrected_values = (
-            '<div class="ct-val">22,076</div>',
+            '<div class="ct-val">22,105</div>',
             '<div class="sw-time">77<small>秒</small></div>',
             '<div class="sw-time">73<small>分钟</small></div>',
             '<div class="ha-metric">1,614 条</div>',
             '<div class="ha-metric">495 张</div>',
-            "<span>发言 <b>1511</b></span>",
+            "<span>发言 <b>1517</b></span>",
             "<span>发言 <b>1614</b></span>",
         )
         for value in corrected_values:
