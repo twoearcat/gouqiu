@@ -1,4 +1,69 @@
+# Python and local tooling
 __pycache__/
 *.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Local bundles, raw exports, and temporary working material
 .tmp/
+tmp/
+local/
+private/
+exports/
+export-*/
+bundle*.json
+*-bundle.json
+dashboard-bundle*.json
+raw*.json
+report*.json
+chat*.json
+message*.json
+wechat*.json
+contacts*.json
+members*.json
+export*.json
+*.har
+*.csv
+*.xlsx
+*.xls
+*.zip
+*.7z
+*.rar
+
+# WeChat and browser state
+.wechat/
+wechat-export/
+wechat-cache/
+accounts/
+profiles/
+user-data/
+cookies*
+*.cookies
+
+# Logs, databases, and local notes
+logs/
+*.log
+*.db
+*.sqlite
+*.sqlite3
+
+# Credentials and secrets
+.env
+.env.*
+*.local
+*.local.*
+credentials*
+secrets/
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Editor and operating-system files
+.codex/
+.claude/
+.idea/
+.vscode/
 .DS_Store
+Thumbs.db

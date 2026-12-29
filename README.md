@@ -2,42 +2,136 @@
 
 这个仓库只发布 **狗球求求球杯** 的群接龙统计
 
-远程仓库：<https://github.com/twoearcat/gouqiu>
+- GitHub 仓库：<https://github.com/twoearcat/gouqiu>
+- GitHub Pages：<https://twoearcat.github.io/gouqiu/>
+- 默认分支：`main`
+- 远程地址：`origin https://github.com/twoearcat/gouqiu.git`
+
+推送到 `main` 后，GitHub Pages 会自动发布。通常等待 1 到 5 分钟，再用无痕窗口或强制刷新查看最新数据
 
 ## 页面结构
 
-- 首页 `index.html`：狗求杯接龙统计，不含复制、导出、返回选群等管理入口
+- `index.html`：公开接龙统计首页，不含复制、导出、返回选群等管理入口
 - 右下角入口：点击后在同一页面全屏打开年度报告
-- `annual-report/index.html`：年度报告通过独立 `iframe` 加载，CSS 和脚本不会互相污染
+- `annual-report/index.html`：年度报告，通过独立 `iframe` 加载，CSS 和脚本不会互相污染
 - `data/dashboard-data.json`：当前公开统计数据的唯一数据源
+- `site.config.json`：固定群名、站点标题和年度报告路径
+- `src/dashboard.template.html`：公开首页模板
+- `scripts/`：数据更新、首页构建和测试辅助脚本
 
-## 更新数据
+所有页面资源都使用相对路径，不能改成以 `/` 开头的根路径，因为 GitHub Pages 地址带有 `/gouqiu/` 子路径
 
-默认会调用旁边的 `E:\wanjv\微信小玩具合集\NewJielong.py`，并且不传群名，因此只会处理该脚本默认的狗求杯群
+## 后续 Agent 固定更新流程
+
+后续更新请直接按下面步骤执行
+
+1. 先确认仓库和当前状态
 
 ```powershell
-.\scripts\update-and-push.ps1
+Set-Location E:\wanjv\狗求杯接龙统计
+git status --short --branch
+git remote -v
 ```
 
-更新并明确要求推送
+如果发现与本次更新无关的修改，不要顺手提交，也不要使用 `git add -A` 或 `git add .`
+
+2. 更新狗求杯数据、重建首页、本地提交并推送
 
 ```powershell
 .\scripts\update-and-push.ps1 -Push
 ```
 
-指定日期或 `wechat-cli` 路径
+这个命令会调用旁边的 `E:\wanjv\微信小玩具合集\NewJielong.py`，并且故意不传群名，因此只会读取该脚本默认的狗求杯群
+
+它会依次完成
+
+- 读取最新微信接龙数据
+- 再次校验群名必须是“狗球求求球杯”
+- 更新 `data/dashboard-data.json`
+- 重新生成公开首页 `index.html`
+- 只暂存和提交这两个公开文件
+- 推送到 `origin/main`
+
+3. 检查本地结果
 
 ```powershell
-.\scripts\update-and-push.ps1 -Start 2026-01-01 -End 2026-12-31 -CliPath E:\wanjv\wechat-cli -Push
+git status --short --branch
+git log -1 --oneline
 ```
 
-也可以先准备好 `dashboard bundle` JSON，再导入更新
+正常情况下工作区干净，并显示本地分支已经与 `origin/main` 同步
+
+4. 检查 GitHub Pages
+
+等待 1 到 5 分钟后打开
+
+<https://twoearcat.github.io/gouqiu/>
+
+如果仍看到旧数据，先用强制刷新或无痕窗口排除浏览器缓存，再检查 GitHub 仓库的 Pages 部署状态
+
+## 常用参数
+
+指定 `wechat-cli` 路径
 
 ```powershell
-.\scripts\update-and-push.ps1 -Bundle .\bundle.json -Push
+.\scripts\update-and-push.ps1 -CliPath E:\wanjv\wechat-cli -Push
 ```
 
-脚本只会暂存并提交 `data/dashboard-data.json` 和 `index.html`。不加 `-Push` 时只留在本地，不会自动推送
+指定统计日期
+
+```powershell
+.\scripts\update-and-push.ps1 -Start 2026-01-01 -End 2026-12-31 -Push
+```
+
+只更新和本地提交，不推送
+
+```powershell
+.\scripts\update-and-push.ps1
+```
+
+也可以导入已经生成的 dashboard bundle
+
+```powershell
+$bundle = Join-Path $env:TEMP "gouqiu-bundle.json"
+.\scripts\update-and-push.ps1 -Bundle $bundle -Push
+```
+
+原始 bundle 应放在系统临时目录或仓库外。即使仓库已经忽略常见 bundle 文件名，也不要为了省事把原始微信导出放进仓库
+
+## 隐私与提交边界
+
+可以提交的内容只有
+
+- `index.html`
+- `data/dashboard-data.json`
+- `annual-report/index.html`，仅在年度报告内容确实需要更新时修改
+- `scripts/`、`tests/`、`src/`、`site.config.json`、`README.md` 等站点代码和说明
+
+公开页面本身会展示接龙统计和页面所需的成员显示名，这是该站点的公开数据范围
+
+以下内容不得提交
+
+- 原始微信群聊记录、联系人、成员 ID、原始消息和未经处理的提取结果
+- `dashboard bundle`、原始 JSON、CSV、Excel、压缩包和临时导出
+- `NewJielong.py` 及 `E:\wanjv\微信小玩具合集` 里的私人工具文件
+- `wechat-cli` 账号、数据库、缓存、登录态、Cookie 和浏览器配置
+- `.env`、密钥、证书、令牌、密码、日志和本地私有配置
+- `.tmp/`、`private/`、`local/`、`exports/`、`accounts/`、`profiles/` 等目录
+
+`.gitignore` 已经覆盖这些常见路径和文件类型，但它只是兜底，不是授权。不要使用 `git add -f` 强行加入被忽略文件
+
+提交前至少确认一次暂存文件
+
+```powershell
+git diff --cached --name-only
+```
+
+数据更新提交通常应该只出现
+
+```text
+data/dashboard-data.json
+index.html
+```
 
 ## 本地预览
 
@@ -45,9 +139,9 @@
 python -m http.server 8000
 ```
 
-然后打开 <http://127.0.0.1:8000/>
+打开 <http://127.0.0.1:8000/>
 
-## 重新生成首页
+## 单独重建首页
 
 ```powershell
 python .\scripts\build_site.py
@@ -58,5 +152,7 @@ python .\scripts\build_site.py
 ## 测试
 
 ```powershell
-python -m unittest discover -s tests
+python -m unittest discover -s tests -v
 ```
+
+测试会检查公开管理入口是否被移除、年度报告是否继续使用 `iframe`，以及隐私文件是否确实被 Git 忽略

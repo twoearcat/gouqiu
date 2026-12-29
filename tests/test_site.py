@@ -1,4 +1,5 @@
 import json
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -125,6 +126,75 @@ class SiteBuildTests(unittest.TestCase):
         )
         expected = render_site(self.template, data, self.config)
         self.assertEqual(committed, expected)
+
+    def test_private_material_is_ignored_but_public_site_files_are_not(self):
+        private_paths = (
+            ".env",
+            ".env.production",
+            ".tmp/session.json",
+            "bundle.json",
+            "dashboard-bundle-2026.json",
+            "raw-report.json",
+            "chat-export.json",
+            "accounts/me.json",
+            "profiles/Default/Cookies",
+            ".wechat/session.db",
+            "wechat-export/messages.json",
+            "cookies.txt",
+            "logs/update.log",
+            "cache.sqlite",
+            "secrets/token.txt",
+            "private.key",
+            "data-export.csv",
+            "archive.zip",
+        )
+        for path in private_paths:
+            completed = subprocess.run(
+                [
+                    "git",
+                    "-C",
+                    str(ROOT),
+                    "check-ignore",
+                    "-q",
+                    "--no-index",
+                    "--",
+                    path,
+                ],
+                check=False,
+            )
+            self.assertEqual(
+                completed.returncode,
+                0,
+                f"隐私路径没有被 .gitignore 忽略: {path}",
+            )
+
+        public_paths = (
+            "index.html",
+            "data/dashboard-data.json",
+            "annual-report/index.html",
+            "site.config.json",
+            "scripts/update_data.py",
+            "src/dashboard.template.html",
+        )
+        for path in public_paths:
+            completed = subprocess.run(
+                [
+                    "git",
+                    "-C",
+                    str(ROOT),
+                    "check-ignore",
+                    "-q",
+                    "--no-index",
+                    "--",
+                    path,
+                ],
+                check=False,
+            )
+            self.assertNotEqual(
+                completed.returncode,
+                0,
+                f"公开站点文件被 .gitignore 误伤: {path}",
+            )
 
 
 if __name__ == "__main__":
